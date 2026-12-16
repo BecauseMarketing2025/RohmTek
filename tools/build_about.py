@@ -99,18 +99,16 @@ STATS = [
     ('09', 'Industries served, from energy to art'),
 ]
 TEAM = [
-    dict(img='img/nathan-ganser.jpg', spec='Geoscience', name='Nathan Ganser', title='CEO & Co-founder', note='Forbes 30 Under 30 · Energy', bio='nathan'),
-    dict(img='img/milly-wright.jpg', spec='Chemostratigraphy', name='Milly Wright', title='Co-founder', note='20+ yrs in elemental analysis', bio='milly'),
-    dict(img='img/headshot-placeholder.jpg', spec='Finance &amp; administration', name='[Name]', title='Co-founder', note='', bio=''),
-    dict(img='img/headshot-placeholder.jpg', spec='[Specialty]', name='[Name]', title='Commercial Director', note='', bio=''),
-    dict(img='img/headshot-placeholder.jpg', spec='[Specialty]', name='[Name]', title='Director of Operations', note='', bio=''),
-    dict(img='img/headshot-placeholder.jpg', spec='[Specialty]', name='[Name]', title='Technical Director', note='', bio=''),
-    dict(img='img/headshot-placeholder.jpg', spec='X-ray diffraction', name='[Name]', title='[XRD lead · title]', note='', bio=''),
+    dict(img='img/nathan-ganser.jpg', spec='Geoscience', name='Nathan Ganser', title='CEO &amp; Co-founder', note='Forbes 30 Under 30 · Energy', bio='nathan'),
+    dict(img='img/milly-wright-2026.jpg', spec='Chemostratigraphy', name='Milly Wright', title='Co-founder &amp; Commercial Director', note='20+ yrs in inorganic geochemistry', bio='milly'),
+    dict(img='img/austin-morrell.jpg', spec='Geochemistry', name='Austin Morrell', title='Co-founder &amp; Technical Director', note='Technical lead since 2022', bio='austin'),
+    dict(img='img/michael-nieto.jpg', spec='Core &amp; lab operations', name='Michael Nieto', title='Co-founder &amp; Director of Operations', note='15 yrs in geoscience &amp; lab work', bio='michael'),
+    dict(img='img/jarred-garza.jpg', spec='Finance &amp; administration', name='Jarred Garza', title='Co-founder &amp; Director of Administration', note='10+ yrs in energy', bio='jarred'),
+    dict(img='img/edward-yao-2026.jpg', spec='Lab &amp; project delivery', name='Edward Yao', title='Director of Project Management', note='XRF · XRD · organic geochemistry', bio='edward'),
+    dict(img='img/giovanni-zanoni.jpg', spec='X-ray diffraction', name='Giovanni Zanoni', title='Sr. Technical Advisor &amp; XRD Analyst', note='600+ projects · 6,000 samples', bio='giovanni'),
 ]
-SCI = [
-    dict(img='img/edward-yao.jpg', spec='Project delivery', name='Edward Yao', title='Project Manager', focus='[One-line focus]'),
-] + [dict(img='img/headshot-placeholder.jpg', spec='[Specialty]', name='[Name]', title='[Scientist title]', focus='[One-line focus, e.g. instruments or methods]') for _ in range(3)]
-CREDS = ['Reynolds Cup 2024 · Top 10 in clays', 'Forbes 30 Under 30 · Energy (2016)', 'BS Geology · UT Austin', 'MS Geology · University of Houston', '[Accreditations / memberships]']
+SCI = []  # science team: add dict(img, spec, name, title, focus) entries to bring the section back
+CREDS = ['Reynolds Cup 2024 · Top 10 in clays', 'Past President · Gulf Coast Section SEPM', 'Forbes 30 Under 30 · Energy (2016)', '[Accreditations / memberships]']
 CASES = [
     ('img/ind-battery-web.jpg', 'Battery manufacturing', 'Black mass recycling QA/QC', 'Verifying purity and checking for contaminants so recycled material meets strict battery specs.', 'Tracer 5g · Alpha II FT-IR'),
     ('img/ind-semiconductor-web.jpg', 'Semiconductor', 'Incoming materials validation', 'Non-destructive, trace-element checks on incoming materials for quality and compliance.', 'Niton XL3t · S1 Titan'),
@@ -141,6 +139,7 @@ def sci_card(t, i):
     return (f'<figure class="tm-mini{" tm-mini-ph" if ph else ""} rv d{i % 4}"><div class="tm-mini-ph-wrap">{img}</div><figcaption><small>{t["spec"]}</small>'
             f'<b>{t["name"]}</b><span>{t["title"]}</span><em>{t["focus"]}</em></figcaption></figure>')
 rest_html = ''.join(sci_card(t, i) for i, t in enumerate(SCI))
+sci_block = (f'<h3 class="tm-sub rv">Science team</h3>\n    <div class="tm-grid tm-rest">{rest_html}</div>' if SCI else '')
 creds_html = ''.join(f'<span class="{"cr-ph" if c.startswith("[") else ""}">{c}</span>' for c in CREDS)
 f0 = CASES[0]
 cases_html = (f'<a class="case-feat rv" href="#quote"><div class="ph"><img src="{f0[0]}" alt="" loading="lazy"></div>'
@@ -215,13 +214,12 @@ MAIN = f'''<main id="top">
 
 <!-- ============ TEAM ============ -->
 <section class="sec ab-team" id="team" data-note>
-  <div class="note"><b>Team &amp; credentials · 11 people</b>Leadership (7): the three co-founders, including the finance &amp; administration co-founder, plus Commercial Director, Director of Operations, Technical Director and the XRD lead. Milly Wright is assumed to be the XRF lead; confirm her title. Science team (4): Edward Yao plus three scientists on compact cards. Grey headshots and [bracketed] text are placeholders until bios (60–90 words, third person) and matching headshots arrive.</div>
+  <div class="note"><b>Team &amp; credentials · 7 people</b>Names, titles, bios and headshots are from the client’s Team Bios document (Dec 2026). Nathan Ganser’s bio is the existing one from rohmtek.com. The Science team row is hidden until those names arrive. Credentials still to confirm: [Accreditations / memberships].</div>
   <div class="wrap">
     <div class="sec-head"><div><span class="eyebrow rv">Team &amp; credentials</span><h2 class="h2 rv d1">Scientists who answer the phone.</h2></div><p class="lede rv d2">When you call, you reach someone who has run the instrument and read the spectrum.</p></div>
     <h3 class="tm-sub rv">Leadership</h3>
     <div class="tm-grid tm-lead">{team_html}</div>
-    <h3 class="tm-sub rv">Science team</h3>
-    <div class="tm-grid tm-rest">{rest_html}</div>
+{sci_block}
     <div class="tm-creds rv"><span class="cr-l">Credentials</span>{creds_html}</div>
   </div>
   {bio_dlg}
@@ -415,6 +413,7 @@ section[id]{scroll-margin-top:124px}
 @media (max-width:1000px){.tm-rest{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:860px){.tm-lead .tm-card,.tm-lead .tm-card:nth-child(-n+3){grid-column:auto;aspect-ratio:4/4.8}.tm-lead .tm-card:first-child{grid-column:1/-1;aspect-ratio:4/3.4}.tm-lead .tm-card.tm-phimg{aspect-ratio:auto}.tm-card.tm-phimg figcaption{padding:0 14px 14px}}
 @media (max-width:560px){.tm-grid.tm-rest{grid-template-columns:1fr}}
+@media (max-width:560px){.tm-lead .tm-card:not(:first-child){aspect-ratio:3/4.7}.tm-lead .tm-card img{object-position:50% 12%}.tm-lead .tm-card em{display:none}.tm-lead .tm-card:nth-child(n+2) b{font-size:17px}.tm-lead .tm-card:nth-child(n+2) span{font-size:12.5px;line-height:1.35}}
 @media (max-width:860px){.ab-intro{grid-template-columns:1fr}.ab-vals{grid-template-columns:1fr}.ab-domore{grid-template-columns:1fr}.tm-grid{grid-template-columns:1fr 1fr}.tm-grid:not(.tm-rest) .tm-card:first-child{grid-column:1/-1;aspect-ratio:4/3.4}}
 @media (max-width:620px){.jr{grid-template-columns:1fr}.case-sm{grid-template-columns:1fr}.case-sm .ph{aspect-ratio:16/9}.tm-grid{gap:10px}.tm-card b{font-size:18px}.tm-card figcaption{left:14px;right:14px;bottom:14px}.abnav{top:56px}}
 '''
