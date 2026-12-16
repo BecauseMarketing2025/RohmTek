@@ -65,7 +65,7 @@ FTIR = split('ftir', 'ab-white', 'img/ftir-demo-10.jpg', 'Benchtop FT-IR spectro
 PHYS = split('physical', 'light', 'img/wip-rhob-demo-2.jpg', 'Analytical balance during a density measurement', 'Physical properties', 'When chemistry alone is not enough',
              'Physical property analysis.',
              '<p>From particle size and permeability and porosity to hardness and density, we measure how materials behave, not just what they are made of.</p>',
-             '<div class="chips"><span>Permeability &amp; porosity</span><span>Hardness</span><span>Particle size analysis (PSA)</span><span>Bulk density</span><span>Capillary suction time [confirm offered]</span></div>', flip=True)
+             '<div class="chips"><span>Permeability &amp; porosity</span><span>Hardness</span><span>Particle size analysis (PSA)</span><span>Bulk density</span><span>Capillary suction time</span></div>', flip=True)
 MICRO = split('micro', 'ab-white', 'img/microscope-demo-4.jpg', 'Geologist examining cuttings under a microscope', 'Microscopy', 'See beyond data',
               'Microscopy and petrographic analysis.',
               '<p>Experts, specialized scopes and scanning electron microscope services for visual inspection and chemical analysis: from photography and visual documentation to thin-section analysis and SEM with energy-dispersive X-ray spectroscopy and elemental mapping.</p>'
