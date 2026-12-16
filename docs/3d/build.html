@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tracer model builder</title>
+<style>html,body{margin:0;height:100%;background:#1b1d1e;overflow:hidden}canvas{display:block}#s{position:fixed;left:12px;top:10px;color:#cfd3d1;font:12px/1.4 monospace;z-index:2}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body><div id="s">building…</div>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
+
+const status=t=>document.getElementById('s').textContent=t;
+
+/* ---------- geometry helpers ---------- */
+function rrShape(w,h,r){const s=new THREE.Shape(),x=-w/2,y=-h/2;r=Math.min(r,w/2,h/2);
+  s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s}
+function rr(w,h,depth,r,bev=0.002,seg=3,curve=7){const g=new THREE.ExtrudeGeometry(rrShape(w,h,r),{depth,bevelEnabled:bev>0,bevelThickness:bev,bevelSize:bev,bevelSegments:seg,curveSegments:curve});g.translate(0,0,-depth/2);g.computeVertexNormals();return g}
+/* polygon with filleted corners (pts CCW, radii per corner) */
+function fillet(pts,rad){const s=new THREE.Shape(),n=pts.length,V=(a)=>new THREE.Vector2(a[0],a[1]);
+  for(let i=0;i<n;i++){const p=V(pts[i]),a=V(pts[(i-1+n)%n]),b=V(pts[(i+1)%n]),r=rad[i];
+    const pa=a.clone().sub(p).normalize().multiplyScalar(r).add(p),pb=b.clone().sub(p).normalize().multiplyScalar(r).add(p);
+    if(i===0)s.moveTo(pa.x,pa.y);else s.lineTo(pa.x,pa.y);s.quadraticCurveTo(p.x,p.y,pb.x,pb.y)}
+  s.closePath();return s}
+
+/* ---------- materials ---------- */
+const M={
+  body:new THREE.MeshStandardMaterial({name:'Housing grey',color:0xb3b5b6,roughness:.42,metalness:0}),
+  rubber:new THREE.MeshStandardMaterial({name:'Black rubber',color:0x151718,roughness:.86,metalness:0}),
+  bezel:new THREE.MeshStandardMaterial({name:'Gloss black bezel',color:0x0c0d0e,roughness:.28,metalness:.1}),
+  alu:new THREE.MeshStandardMaterial({name:'Brushed aluminum',color:0xd0d4d7,roughness:.3,metalness:.92}),
+  darkmetal:new THREE.MeshStandardMaterial({name:'Dark window',color:0x24272a,roughness:.35,metalness:.4}),
+  kapton:new THREE.MeshStandardMaterial({name:'Window film',color:0x9a8f6a,roughness:.25,metalness:0}),
+  button:new THREE.MeshStandardMaterial({name:'Button grey',color:0x8e9396,roughness:.4,metalness:.3}),
+  red:new THREE.MeshStandardMaterial({name:'Safety red',color:0xb3191f,roughness:.45}),
+};
+
+/* ---------- canvas textures ---------- */
+function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');draw(x,w,h);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+const asJpeg=t=>{t.userData.mimeType='image/jpeg';return t};
+const screenTex=canvasTex(480,640,(c,w,h)=>{
+  c.fillStyle='#f4f6f8';c.fillRect(0,0,w,h);
+  c.fillStyle='#1d2b4a';c.fillRect(0,0,w,26);c.fillStyle='#cfe0ff';c.font='16px Arial';c.fillText('Tracer 5g',10,19);c.textAlign='right';c.fillText('100%  ▮',w-10,19);c.textAlign='left';
+  c.fillStyle='#74dd4f';c.fillRect(14,40,w-28,96);c.fillStyle='#0b1a06';c.font='bold 44px Arial';c.textAlign='center';c.fillText('Ready to Test',w/2,103);
+  const tiles=[['APPLICATION','Spectrometer Mode'],['SETTINGS',''],['METHOD','GeoExploration'],['DISPLAY','(None)']];
+  tiles.forEach((t,i)=>{const x=14+(i%2)*((w-42)/2+14),y=152+Math.floor(i/2)*176,tw=(w-42)/2;c.fillStyle='#5b4cf0';c.fillRect(x,y,tw,160);
+    c.fillStyle='#fff';c.font='bold 26px Arial';c.fillText(t[0],x+tw/2,y+72);c.font='20px Arial';c.fillStyle='#d9d4ff';c.fillText(t[1],x+tw/2,y+102)});
+  ['Utilities','Edit Info','Logoff'].forEach((t,i)=>{const bw=(w-56)/3,x=14+i*(bw+14);c.fillStyle='#3b5bd6';c.fillRect(x,h-86,bw,62);c.fillStyle='#fff';c.font='bold 22px Arial';c.fillText(t,x+bw/2,h-48)});
+});
+const tracerTex=canvasTex(1024,256,(c,w,h)=>{
+  const g=c.createLinearGradient(40,0,320,0);g.addColorStop(0,'#c4161c');g.addColorStop(1,'#5a2a8c');
+  c.lineWidth=13;c.strokeStyle=g;c.beginPath();c.ellipse(150,140,128,52,-.32,Math.PI*.62,Math.PI*2.32);c.stroke();
+  c.fillStyle='#c4161c';c.beginPath();c.arc(62,92,15,0,Math.PI*2);c.fill();
+  c.fillStyle='#17191b';c.font='bold 196px "Arial Black", Arial, sans-serif';c.fillText('T',92,200);
+  c.font='bold 148px "Arial Black", Arial, sans-serif';c.fillText('RACER',222,200);
+});
+const brukerTex=canvasTex(512,256,(c,w,h)=>{
+  c.strokeStyle='#7fb2df';c.lineWidth=7;
+  [[-.5],[.5],[0]].forEach(([a])=>{c.beginPath();c.ellipse(256,124,210,58,a,0,Math.PI*2);c.stroke()});
+  c.fillStyle='#7fb2df';[[86,74],[430,170],[256,182]].forEach(([x,y])=>{c.beginPath();c.arc(x,y,13,0,Math.PI*2);c.fill()});
+  c.fillStyle='#1f4f9e';c.font='bold 86px Arial, sans-serif';c.textAlign='center';c.fillText('BRUKER',256,154);
+});
+const decalMat=(name,map)=>new THREE.MeshStandardMaterial({name,map,transparent:true,roughness:.5,metalness:0,polygonOffset:true,polygonOffsetFactor:-4,depthWrite:false});
+asJpeg(screenTex);
+const displayMat=new THREE.MeshStandardMaterial({name:'Display (lit)',map:screenTex,emissiveMap:screenTex,emissive:0xffffff,emissiveIntensity:1,roughness:.18,metalness:0});
+
+/* ---------- build ---------- */
+const tracer=new THREE.Group();tracer.name='Bruker Tracer 5g';
+const add=(geo,mat,name,parent=tracer)=>{const m=new THREE.Mesh(geo,mat);m.name=name;m.castShadow=true;m.receiveShadow=true;parent.add(m);return m};
+
+// main housing: side profile extruded across the width (x = nose direction, y = up)
+const P=[[.150,-.030],[.150,.078],[-.055,.100],[-.158,.004],[-.142,-.022],[-.020,-.046]];
+const R=[.012,.012,.016,.012,.012,.06];
+const W=.074,BV=.0085;
+const hg=new THREE.ExtrudeGeometry(fillet(P,R),{depth:W,bevelEnabled:true,bevelThickness:BV,bevelSize:BV,bevelSegments:6,curveSegments:16});
+hg.translate(0,0,-W/2);hg.computeVertexNormals();add(hg,M.body,'Housing');
+// sculpted lower side panel (the crease that runs from under the screen to the nose)
+M.lower=new THREE.MeshStandardMaterial({name:'Housing grey (lower)',color:0xa2a4a5,roughness:.46,metalness:0});
+const LP=[[.122,-.032],[.122,.006],[-.148,.016],[-.142,-.022],[-.020,-.046]],LR=[.006,.004,.01,.012,.06];
+const lg2=new THREE.ExtrudeGeometry(fillet(LP,LR),{depth:W+.003,bevelEnabled:true,bevelThickness:BV,bevelSize:BV*.92,bevelSegments:6,curveSegments:14});lg2.translate(0,0,-(W+.003)/2);lg2.computeVertexNormals();add(lg2,M.lower,'Housing lower panel');
+
+// top line helper (between nose top and screen top)
+const topY=x=>.078+(.150-x)*(.022/.205)+BV, topRot=Math.atan(-.022/.205); // top surface tilt
+
+// brushed aluminum nose cap + measurement window
+const nose=add(rr(.097,.124,.034,.016,.004),M.alu,'Nose cap');nose.rotation.y=Math.PI/2;nose.position.set(.143,.024,0);
+const band=add(rr(.099,.127,.004,.017,.001),M.rubber,'Nose seal');band.rotation.y=Math.PI/2;band.position.set(.124,.024,0);
+const win=add(rr(.062,.052,.003,.008,.001),M.darkmetal,'Measurement window frame');win.rotation.y=Math.PI/2;win.position.set(.1645,.030,0);
+const film=add(rr(.024,.018,.002,.003,.0005),M.kapton,'Measurement window');film.rotation.y=Math.PI/2;film.position.set(.1665,.030,0);
+[[-.034,.064],[.034,.064],[-.034,-.006],[.034,-.006]].forEach(([z,y],i)=>{const sc=add(new THREE.CylinderGeometry(.0025,.0025,.002,16),M.darkmetal,'Nose screw '+i);sc.rotation.z=Math.PI/2;sc.position.set(.1652,y,z)});
+
+// ribbed black grip strip and aluminum insert on top
+const stripX=.005,stripL=.12;const strip=add(rr(stripL,.006,.052,.003,.0015),M.rubber,'Top grip base');strip.position.set(stripX,topY(stripX)+.002,0);strip.rotation.z=topRot;
+for(let i=0;i<11;i++){const x=stripX-stripL/2+.008+i*.0104;const r=add(rr(.005,.007,.05,.002,.001,2,3),M.rubber,'Top grip rib '+i);r.position.set(x,topY(x)+.0065,0);r.rotation.z=strip.rotation.z}
+const ins=add(rr(.04,.004,.06,.006,.0015),M.alu,'Top aluminum insert');ins.position.set(.098,topY(.098)+.0005,0);ins.rotation.z=strip.rotation.z;
+
+// rear screen: bezel, lit display, buttons (on the slanted rear face)
+const a=new THREE.Vector2(...P[2]),b=new THREE.Vector2(...P[3]);
+const d=b.clone().sub(a).normalize(),n=new THREE.Vector3(d.y,-d.x,0);const mid=a.clone().add(b).multiplyScalar(.5);
+const scr=new THREE.Group();scr.name='Screen assembly';tracer.add(scr);
+const base=new THREE.Vector3(mid.x,mid.y,0).addScaledVector(n,BV+.003);scr.position.copy(base);scr.lookAt(base.clone().add(n));
+add(rr(.072,.112,.008,.011,.003),M.bezel,'Screen bezel',scr);
+const disp=add(new THREE.PlaneGeometry(.054,.072),displayMat,'Display',scr);disp.position.set(0,.002,.0074);disp.castShadow=false;
+[[.049,'Power button'],[-.046,'Trigger-lock button']].forEach(([y,nm])=>{const bt=add(rr(.02,.0075,.003,.0037,.0012),M.button,nm,scr);bt.position.set(0,y,.0072)});
+
+// tilted handle with battery, trigger, safety tab, strap and lanyard
+const hand=new THREE.Group();hand.name='Handle assembly';hand.position.set(-.036,-.018,0);hand.rotation.z=-.25;tracer.add(hand);
+const hgeo=rr(.052,.058,.155,.021,.007,4,9);hgeo.translate(0,0,.0775);hgeo.rotateX(Math.PI/2);add(hgeo,M.body,'Handle',hand);
+add(rr(.058,.006,.062,.01,.002),M.alu,'Battery ring',hand).position.set(-.003,-.163,0);
+const bat=add(rr(.078,.042,.068,.012,.005),M.rubber,'Battery pack',hand);bat.position.set(-.008,-.185,0);
+add(rr(.012,.012,.03,.004,.0015),M.button,'Battery latch',hand).position.set(-.049,-.18,0);
+const trig=add(rr(.012,.03,.02,.005,.002),M.rubber,'Trigger',hand);trig.position.set(.03,-.03,0);trig.rotation.z=.1;
+add(rr(.008,.012,.014,.003,.001),M.red,'Safety latch',hand).position.set(.027,-.006,0);
+const strap=add(rr(.038,.112,.007,.009,.002),M.rubber,'Grip strap',hand);strap.position.set(-.002,-.08,.039);
+add(rr(.03,.016,.01,.004,.0015),M.rubber,'Strap buckle',hand).position.set(-.002,-.026,.043);
+
+
+// logos on both sides (Tracer near the nose, Bruker toward the back)
+const sideZ=W/2+BV+.0006,sideZlow=(W+.003)/2+BV+.0006;
+[1,-1].forEach(s=>{
+  const t=add(new THREE.PlaneGeometry(.112,.028),decalMat('Tracer logo',tracerTex),s>0?'Tracer logo R':'Tracer logo L');t.position.set(.05,.05,s*sideZ);if(s<0)t.rotation.y=Math.PI;t.castShadow=false;
+  const k=add(new THREE.PlaneGeometry(.05,.025),decalMat('Bruker logo',brukerTex),s>0?'Bruker logo R':'Bruker logo L');k.position.set(-.058,.05,s*sideZ);if(s<0)k.rotation.y=Math.PI;k.castShadow=false;
+});
+
+// stand it upright on the ground, centered
+const box=new THREE.Box3().setFromObject(tracer),c=box.getCenter(new THREE.Vector3());
+tracer.children.forEach(o=>{o.position.x-=c.x;o.position.z-=c.z;o.position.y-=box.min.y});
+
+/* ---------- preview scene ---------- */
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x1b1d1e);scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+scene.add(tracer);
+const cam=new THREE.PerspectiveCamera(32,innerWidth/innerHeight,.01,10);cam.position.set(-.55,.38,.5);
+const ctl=new OrbitControls(cam,renderer.domElement);ctl.target.set(0,.15,0);ctl.enableDamping=true;
+window.__cam=cam;window.__ctl=ctl;
+renderer.setAnimationLoop(()=>{ctl.update();renderer.render(scene,cam)});
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+
+/* ---------- export GLB and save it next to this page ---------- */
+const size=new THREE.Box3().setFromObject(tracer).getSize(new THREE.Vector3());
+status(`built · ${tracer.children.length} parts · ${(size.x*100).toFixed(1)}×${(size.y*100).toFixed(1)}×${(size.z*100).toFixed(1)} cm · exporting…`);
+new GLTFExporter().parse(tracer,async glb=>{
+  const r=await fetch('/save?name=tracer.glb',{method:'POST',body:glb});
+  status(`built · ${(size.x*100).toFixed(1)}×${(size.y*100).toFixed(1)}×${(size.z*100).toFixed(1)} cm · ${r.ok?await r.text():'save failed '+r.status}`);
+  window.__saved=r.ok;
+},e=>{status('export error: '+e);window.__saved=false},{binary:true});
+</script>
+</body></html>

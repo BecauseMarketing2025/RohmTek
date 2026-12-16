@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tracer 3D Viewer</title>
+<meta name="description" content="Interactive 3D model of the Bruker Tracer 5g handheld XRF: drag to rotate, scroll or pinch to zoom.">
+<style>
+:root{--bg:#0b0d0c;--panel:#141716;--line:rgba(255,255,255,.12);--text:#f2f4f3;--mute:#a3a8a5;--green:#23bf25}
+:root[data-theme="light"]{--bg:#0b0d0c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0d0c}}
+:root[data-theme="dark"]{--bg:#0b0d0c}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:400 14px/1.5 "Open Sans",system-ui,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 42%,#262a28 0,#141716 45%,#0b0d0c 100%)}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#stage canvas:active{cursor:grabbing}
+.hud{position:fixed;left:16px;right:16px;top:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none;z-index:2}
+.title small{display:block;font:500 11px/1 "Roboto Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:6px}
+.title b{font:700 clamp(18px,2.4vw,26px)/1.1 Roboto,system-ui,sans-serif}
+.btns{display:flex;gap:8px;pointer-events:auto}
+.btns button{all:unset;cursor:pointer;font:600 12.5px/1 "Open Sans",system-ui,sans-serif;color:var(--text);border:1px solid var(--line);border-radius:99px;padding:9px 13px;background:rgba(20,23,22,.7);backdrop-filter:blur(6px)}
+.btns button:hover{border-color:var(--green)}
+.btns button[aria-pressed="true"]{background:var(--green);color:#04140a;border-color:var(--green)}
+.btns button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.hint{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);font:500 11.5px/1 "Roboto Mono",ui-monospace,monospace;letter-spacing:.08em;color:var(--mute);background:rgba(20,23,22,.7);border:1px solid var(--line);border-radius:99px;padding:9px 14px;white-space:nowrap;z-index:2;transition:opacity .6s}
+.hint.gone{opacity:0}
+#load{position:fixed;inset:0;display:grid;place-items:center;font:500 12px/1 "Roboto Mono",monospace;letter-spacing:.12em;color:var(--mute);z-index:3;pointer-events:none}
+@media (max-width:520px){.btns button{padding:8px 10px;font-size:12px}.hint{font-size:10.5px}}
+/* embed mode (inside the Bruker page): zoom by buttons, page scroll untouched */
+.zoom{display:none}
+html.embed .zoom{display:inline-flex}
+html.embed #stage{background:radial-gradient(ellipse at 50% 46%,#262a28 0,#141716 50%,#0b0d0c 100%)}
+html.embed #stage canvas{touch-action:pan-y}
+html.embed .title{display:none}
+html.embed .hud{justify-content:flex-end}
+.btns a{all:unset;cursor:pointer;font:600 12.5px/1 "Open Sans",system-ui,sans-serif;color:var(--text);border:1px solid var(--line);border-radius:99px;padding:9px 13px;background:rgba(20,23,22,.7);backdrop-filter:blur(6px)}
+.btns a:hover{border-color:var(--green)}
+.btns a:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.btns .zoom{width:34px;padding:9px 0;justify-content:center;font-size:15px}
+</style>
+</head><body>
+<div id="stage"></div>
+<div class="hud">
+  <div class="title"><small>Bruker · Handheld XRF</small><b>Tracer 5g</b></div>
+  <div class="btns"><button type="button" class="zoom" id="zout" aria-label="Zoom out">−</button><button type="button" class="zoom" id="zin" aria-label="Zoom in">+</button><button type="button" id="spin" aria-pressed="true">Auto-rotate</button><button type="button" id="reset">Reset view</button><a class="zoom" id="full" href="tracer-viewer.html" target="_blank" rel="noopener" style="width:auto;padding:9px 13px;font-size:12.5px">Full screen ↗</a></div>
+</div>
+<div class="hint" id="hint">Drag to rotate · Scroll or pinch to zoom</div>
+<div id="load">LOADING MODEL…</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const EMBED=new URLSearchParams(location.search).has('embed');
+if(EMBED){document.documentElement.classList.add('embed');document.getElementById('hint').textContent='Drag to rotate · + and − to zoom'}
+const stage=document.getElementById('stage');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(stage.clientWidth,stage.clientHeight);
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;stage.appendChild(renderer.domElement);
+
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(-.6,1.4,.8);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
+Object.assign(key.shadow.camera,{left:-.4,right:.4,top:.4,bottom:-.4,near:.1,far:4});key.shadow.radius=6;key.shadow.bias=-.0004;scene.add(key);
+const rim=new THREE.DirectionalLight(0x9fe8a0,.6);rim.position.set(.8,.5,-.9);scene.add(rim);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(.6,64),new THREE.ShadowMaterial({opacity:.35}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+
+const cam=new THREE.PerspectiveCamera(30,stage.clientWidth/stage.clientHeight,.01,20);
+const HOME={pos:new THREE.Vector3(-.62,.42,.62),target:new THREE.Vector3(0,.17,0)};
+cam.position.copy(HOME.pos);
+const ctl=new OrbitControls(cam,renderer.domElement);
+ctl.target.copy(HOME.target);ctl.enableDamping=true;ctl.dampingFactor=.07;ctl.rotateSpeed=.8;ctl.zoomSpeed=.9;
+ctl.enablePan=false;ctl.minDistance=.35;ctl.maxDistance=2.2;ctl.minPolarAngle=.15;ctl.maxPolarAngle=Math.PI*.56;
+ctl.autoRotate=true;ctl.autoRotateSpeed=1.4;
+if(EMBED)ctl.enableZoom=false;
+/* button zoom: ease the camera distance toward a goal */
+let zGoal=null;const zoomBy=f=>{const d=cam.position.distanceTo(ctl.target);zGoal=Math.min(ctl.maxDistance,Math.max(ctl.minDistance,(zGoal??d)*f))};
+document.getElementById('zin').addEventListener('click',()=>zoomBy(.8));
+document.getElementById('zout').addEventListener('click',()=>zoomBy(1.25));
+
+/* pause auto-rotate while the viewer is interacting, resume after a short idle */
+const spinBtn=document.getElementById('spin');let wantSpin=true,idle;
+const setSpin=v=>{wantSpin=v;ctl.autoRotate=v;spinBtn.setAttribute('aria-pressed',v)};
+ctl.addEventListener('start',()=>{ctl.autoRotate=false;clearTimeout(idle);document.getElementById('hint').classList.add('gone')});
+ctl.addEventListener('end',()=>{clearTimeout(idle);idle=setTimeout(()=>{if(wantSpin)ctl.autoRotate=true},3500)});
+spinBtn.addEventListener('click',()=>setSpin(!wantSpin));
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)setSpin(false);
+
+/* smooth reset */
+let tween=null;
+document.getElementById('reset').addEventListener('click',()=>{zGoal=null;tween={t:0,fp:cam.position.clone(),ft:ctl.target.clone()}});
+
+/* the GLB ships as a base64 module (artifacts don't serve .glb); it is the same file as 3d/tracer.glb */
+import('./3d/tracer-glb.js').then(({default:b64})=>{
+  const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+  new GLTFLoader().parse(bin.buffer,'',g=>{
+    const m=g.scene;m.traverse(o=>{if(o.isMesh){o.castShadow=!o.material.transparent&&!/Display/.test(o.name);o.receiveShadow=true}});
+    scene.add(m);document.getElementById('load').remove();
+  },()=>{document.getElementById('load').textContent='COULD NOT LOAD THE MODEL'});
+}).catch(()=>{document.getElementById('load').textContent='COULD NOT LOAD THE MODEL'});
+
+const ease=t=>1-Math.pow(1-t,3);
+renderer.setAnimationLoop(()=>{
+  if(tween){tween.t=Math.min(1,tween.t+.035);const k=ease(tween.t);cam.position.lerpVectors(tween.fp,HOME.pos,k);ctl.target.lerpVectors(tween.ft,HOME.target,k);if(tween.t>=1)tween=null}
+  if(zGoal!=null&&!tween){const v=cam.position.clone().sub(ctl.target),d=v.length(),n=d+(zGoal-d)*.15;cam.position.copy(ctl.target).addScaledVector(v.normalize(),n);if(Math.abs(zGoal-n)<.002)zGoal=null}
+  ctl.update();renderer.render(scene,cam);
+});
+new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;cam.aspect=w/h;cam.updateProjectionMatrix();renderer.setSize(w,h)}).observe(stage);
+</script>
+</body></html>
