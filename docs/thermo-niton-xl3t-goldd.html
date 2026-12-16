@@ -2758,7 +2758,7 @@ $('#notesBtn').addEventListener('click',e=>{const on=document.body.classList.tog
 (async()=>{
   const btn=document.getElementById('fbBtn'),help=document.getElementById('fbHelp');if(!btn)return;
   let cm=null;try{cm=window.claude&&typeof window.claude.use==='function'?await window.claude.use('comments'):null}catch(e){cm=null}
-  if(!cm)return; /* no commenting in this view (opened outside claude.ai, or the viewer cannot comment) */
+  if(!cm){btn.remove();if(help)help.remove();return} /* no commenting in this view (opened outside claude.ai, or the viewer cannot comment): hide the button */
   const NAMES={services:'What we do',equipment:'Rental fleet',finder:'Instrument finder',why:'Why RohmTek',fleet:'Pulse fleet map',process:'How it works',industries:'Industries',about:'Team',resources:'Resources',faq:'FAQ',quote:'Quote form'};
   const nameOf=sec=>{if(sec.classList.contains('hero'))return 'Hero';if(sec.classList.contains('eqh'))return 'Rentals hero';if(sec.classList.contains('proof'))return 'Stats bar';if(sec.classList.contains('final'))return 'Final call to action';if(sec.classList.contains('vals-sec'))return 'Why rent';
     if(NAMES[sec.id])return NAMES[sec.id];const h=sec.querySelector('h1,h2');return h?h.textContent.trim().slice(0,40):'this section'};
