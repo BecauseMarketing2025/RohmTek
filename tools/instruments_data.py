@@ -89,7 +89,7 @@ INSTR = {
              (ISSUE_Q, ISSUE_A)]),
     'vanta': dict(
         slug='olympus-vanta-m', tag='Fast, durable handheld XRF for field and industrial environments.',
-        desc='Built for real-world conditions, the Vanta Demo delivers rapid, reliable elemental analysis with a rugged design ready for extreme heat, cold, moisture and dust. Ideal for mining, scrap, manufacturing QA and environmental fieldwork.',
+        desc='Built for real-world conditions, the Vanta M delivers rapid, reliable elemental analysis with a rugged design ready for extreme heat, cold, moisture and dust. Ideal for mining, scrap, manufacturing QA and environmental fieldwork.',
         why='',
         specs=[('Excitation', '8–50 kV (Rh and W)'), ('Detection', 'Large-area silicon drift detector (SDD) with graphene window'), ('Collimator spot size', '3 mm or 8 mm'),
                ('Spectral range', 'Mg–Y (with alloy and light-element capabilities) [confirm]'), ('Build', 'Handheld XRF'), ('Weight', '3.75 lbs (with battery)'),
@@ -100,7 +100,7 @@ INSTR = {
               ('Environmental site assessments', 'Screen for heavy metals in soil, sediment or waste during cleanup and remediation.'),
               ('Academic & government fieldwork', 'Field-hardened for remote research settings where accuracy and durability matter most.'),
               ('Construction material verification', 'Confirm alloy composition and material integrity on site for safety, compliance and build quality.')],
-        faq=[('Can I use it outdoors?', 'Yes. The Vanta Demo is engineered for extreme temperatures and rugged environments.'),
+        faq=[('Can I use it outdoors?', 'Yes. The Vanta M is engineered for extreme temperatures and rugged environments.'),
              ('Is software included?', 'Yes. It comes with Olympus software for easy data synchronization and export.'),
              ('Is it safe to use?', 'Yes. It complies with relevant safety standards and includes user instructions, radiation certification and support for safe operation.'),
              ('What sets it apart?', 'Upgraded ergonomics, advanced connectivity and faster processing, in a highly durable shell.'),

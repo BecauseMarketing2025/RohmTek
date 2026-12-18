@@ -2018,7 +2018,7 @@ if(!location.hash){try{history.scrollRestoration='manual'}catch(e){}let moved=fa
 const PRODUCTS=[
   {id:'tracer',mfr:'Bruker',name:'Tracer 5g',cat:'xrf',catL:'Handheld XRF',img:'img/xrf-tracer-5.jpg',d:'Handheld XRF for elemental analysis in the field or mounted in a benchtop stand.'},
   {id:'titan',mfr:'Bruker',name:'S1 Titan',cat:'xrf',catL:'Handheld XRF',img:'img/titan-demo-5.jpg',d:'Handheld XRF for fast elemental screening of rock, soil and alloys.'},
-  {id:'vanta',mfr:'Olympus',name:'Vanta Demo',cat:'xrf',catL:'Handheld XRF',img:'img/xrf-vanta-demo-02.jpg',d:'Rugged handheld XRF for mining, geochemistry and environmental work.'},
+  {id:'vanta',mfr:'Olympus',name:'Vanta M',cat:'xrf',catL:'Handheld XRF',img:'img/xrf-vanta-demo-02.jpg',d:'Rugged handheld XRF for mining, geochemistry and environmental work.'},
   {id:'alpha',mfr:'Bruker',name:'Alpha II FT-IR',cat:'ftir',catL:'FT-IR',img:'img/ftir-demo-04.jpg',d:'Portable FT-IR spectrometer for lab-grade material and polymer identification.'},
   {id:'ctx',mfr:'Bruker',name:'CTX',cat:'xrf',catL:'Benchtop XRF',img:'img/ctx-lab.webp',d:'Benchtop XRF analyzer with safe closed-beam tech for solids, liquids and powders.'},
   {id:'niton',mfr:'Thermo',name:'Niton XL3t GOLDD+',cat:'xrf',catL:'Handheld XRF',img:'img/niton-lab.webp',d:'High-performance handheld XRF for real-time analysis.'},
@@ -2037,11 +2037,11 @@ const PDP={tracer:'bruker-tracer-5g.html',titan:'bruker-s1-titan.html',ctx:'bruk
 const pimg=(p,alt='')=>p.shot?`<img class="shot" src="${p.shot}" alt="${alt}" loading="lazy">`:p.img?`<img src="${p.img}" alt="${alt}" loading="lazy">`:'';
 const INDUSTRIES=[
   {n:'Oil & Gas',mi:'img/ind-oil-gas-web.jpg',img:'img/ind-oil-gas-web.jpg',t:'Characterize cuttings and core faster, from wellsite to lab.',p:'Elemental and mineralogical data to support geosteering, formation evaluation and completions decisions.',eq:['Bruker Tracer 5g','Bruker S1 Titan','NER TinyPerm3'],m:['XRD','XRF','TOC','Sample Prep']},
-  {n:'Mining & Critical Minerals',mi:'img/ind-mining-web.jpg',img:'img/ind-mining-web.jpg',t:'Screen samples in the field and confirm in the lab.',p:'Portable XRF for grade control and exploration, with lab methods for mineralogy and assay support.',eq:['Olympus Vanta Demo','Bruker S1 Titan','Thermo Niton XL3t'],m:['XRD','XRF','Sample Prep']},
+  {n:'Mining & Critical Minerals',mi:'img/ind-mining-web.jpg',img:'img/ind-mining-web.jpg',t:'Screen samples in the field and confirm in the lab.',p:'Portable XRF for grade control and exploration, with lab methods for mineralogy and assay support.',eq:['Olympus Vanta M','Bruker S1 Titan','Thermo Niton XL3t'],m:['XRD','XRF','Sample Prep']},
   {n:'Geothermal',mi:'img/ind-geothermal-web.jpg',img:'img/ind-geothermal-web.jpg',t:'Understand the rock before you drill deeper.',p:'Mineralogy, alteration and permeability data to support geothermal resource assessment.',eq:['NER TinyPerm3','Bruker Tracer 5g'],m:['XRD','XRF','Microscopy']},
   {n:'Carbon Capture & Storage',mi:'img/ind-carbon-web.jpg',img:'img/ind-carbon-web.jpg',t:'Characterize reservoirs and seals for storage.',p:'Mineralogical and petrophysical data to support site characterization and monitoring.',eq:['NER TinyPerm3','Bruker Alpha II FT-IR'],m:['XRD','TOC','Density']},
   {n:'Metals & Alloys',mi:'img/ind-metals-web.jpg',img:'img/ind-metals-web.jpg',t:'Verify composition and hardness on the spot.',p:'Positive material identification and hardness testing for incoming inspection and QA.',eq:['Thermo Niton XL3t','Equotip Piccolo 2'],m:['XRF']},
-  {n:'Agriculture & Environmental',mi:'img/ind-agriculture-web.jpg',img:'img/ind-agriculture-web.jpg',t:'Screen soils and materials for elemental content.',p:'Field XRF and lab analysis for environmental assessment and soil studies.',eq:['Olympus Vanta Demo','Bruker S1 Titan'],m:['XRF','TOC','FT-IR']},
+  {n:'Agriculture & Environmental',mi:'img/ind-agriculture-web.jpg',img:'img/ind-agriculture-web.jpg',t:'Screen soils and materials for elemental content.',p:'Field XRF and lab analysis for environmental assessment and soil studies.',eq:['Olympus Vanta M','Bruker S1 Titan'],m:['XRF','TOC','FT-IR']},
   {n:'Art & Archaeology',mi:'img/ind-art-web.jpg',img:'img/ind-art-web.jpg',t:'Non-destructive analysis for irreplaceable objects.',p:'Portable XRF and FT-IR help identify pigments, metals and materials without sampling.',eq:['Bruker Tracer 5g','Bruker Alpha II FT-IR'],m:['XRF','FT-IR']},
   {n:'Battery Manufacturing',mi:'img/ind-battery-web.jpg',img:'img/ind-battery-web.jpg',t:'Characterize materials across the supply chain.',p:'Black mass recycling QA/QC, rare earth element detection in cathode material, FT-IR analysis of binder chemistries and surface hardness testing.',eq:['Bruker Tracer 5g','Bruker Alpha II FT-IR','Equotip Piccolo 2'],m:['XRD','XRF']},
   {n:'Semiconductor',mi:'img/ind-semiconductor-web.jpg',img:'img/ind-semiconductor-web.jpg',t:'Material verification for precision manufacturing.',p:'Spot-check elemental analysis of alloys, thin material integrity testing and incoming materials validation.',eq:['Thermo Niton XL3t','Bruker S1 Titan','Equotip Piccolo 2'],m:['FT-IR','XRF']}
@@ -2564,7 +2564,7 @@ const PT_RANGE={
   titan:{n:'Bruker S1 Titan',a:11,b:92,note:'Calibrations for alloys, geochemistry and more.'},
   ctx:{n:'Bruker CTX',a:11,b:92,note:'Closed-beam benchtop for solids, liquids and powders.'},
   niton:{n:'Thermo Niton XL3t GOLDD+',a:12,b:92,note:'Up to 30 elements per test, depending on the calibration.'},
-  vanta:{n:'Olympus Vanta Demo',a:12,b:39,note:'Range as listed on RohmTek’s spec sheet.'}};
+  vanta:{n:'Olympus Vanta M',a:12,b:39,note:'Range as listed on RohmTek’s spec sheet.'}};
 function ptPos(z){ /* [row, column] in an 18-column table; lanthanides and actinides on rows 9 and 10 */
   if(z===1)return[1,1];if(z===2)return[1,18];
   if(z<=10)return[2,z<=4?z-2:z+8];if(z<=18)return[3,z<=12?z-10:z];

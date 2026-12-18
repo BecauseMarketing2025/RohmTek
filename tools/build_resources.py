@@ -30,7 +30,7 @@ R = [
     dict(t='case', title='Cuttings and core, from job site to lab', d='Elemental and mineralogical data to support geosteering, formation evaluation and completions.', img='img/ind-oil-gas-web.jpg', topics=['xrf', 'lab', 'physical'], meta='Oil & gas', href='about.html#cases'),
 ]
 SHOT = {'tracer': 'shot-tracer', 'titan': 'shot-titan', 'ctx': 'shot-ctx', 'alpha': 'shot-alpha', 'vanta': 'shot-vanta', 'tinyperm': 'shot-tinyperm', 'niton': 'shot-niton', 'equotip': 'shot-equotip', 'mm400': 'shot-mm400'}
-NAMES = {'tracer': 'Bruker Tracer 5g', 'titan': 'Bruker S1 Titan', 'ctx': 'Bruker CTX', 'alpha': 'Bruker Alpha II FT-IR', 'vanta': 'Olympus Vanta Demo', 'tinyperm': 'NER TinyPerm3', 'niton': 'Thermo Niton XL3t GOLDD+', 'equotip': 'Equotip Piccolo 2', 'mm400': 'Retsch MM 400 Mixer Mill'}
+NAMES = {'tracer': 'Bruker Tracer 5g', 'titan': 'Bruker S1 Titan', 'ctx': 'Bruker CTX', 'alpha': 'Bruker Alpha II FT-IR', 'vanta': 'Olympus Vanta M', 'tinyperm': 'NER TinyPerm3', 'niton': 'Thermo Niton XL3t GOLDD+', 'equotip': 'Equotip Piccolo 2', 'mm400': 'Retsch MM 400 Mixer Mill'}
 TOP = {'tracer': ['xrf'], 'titan': ['xrf'], 'ctx': ['xrf'], 'vanta': ['xrf'], 'niton': ['xrf'], 'alpha': ['ftir'], 'tinyperm': ['physical'], 'equotip': ['physical'], 'mm400': ['lab']}
 for k, c in INSTR.items():
     R.append(dict(t='spec', title=f'{NAMES[k]} specifications', d=c['tag'][0].upper() + c['tag'][1:], img=f'img/{SHOT[k]}.webp', topics=TOP[k] + ['rental'], meta=f'{len(c["specs"])} specs', href=f'{c["slug"]}.html#specs', shot=True))
