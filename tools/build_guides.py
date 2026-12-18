@@ -53,7 +53,7 @@ def page(g):
     for s in g['related']:
         r = BY[s]
         rel += f'<a class="ar-rel" href="{s}"><div class="ar-rel-ph"><img src="{r["img"]}" alt="" loading="lazy"></div><div><span class="eyebrow">Guide · {r["topic"]}</span><b>{r["h1"]}</b><span class="txt-link">Read the guide →</span></div></a>'
-    rel += '<a class="ar-rel ar-rel-lib" href="resources.html#library"><div><span class="eyebrow">Resource library</span><b>Specs, tools, videos and quick answers</b><span class="txt-link">Browse all resources →</span></div></a>'
+    rel += '<a class="ar-rel ar-rel-lib" href="resources.html#library"><div class="ar-rel-ph"><img src="img/starsteer-2.jpg" alt="" loading="lazy"></div><div><span class="eyebrow">Resource library</span><b>Specs, tools, videos and quick answers</b><span class="txt-link">Browse all resources →</span></div></a>'
     keep = [x[0] for x in secs] + ['faq']
     mins = max(1, round(words(g) / 220))
     keys = ''.join(f'<li>{t}</li>' for t in g['takeaways'])
@@ -184,8 +184,8 @@ CSS = LG_CSS + r'''
 .ar-rel-ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ar-rel>div:last-child{padding:18px 20px;display:grid;gap:8px;align-content:start}
 .ar-rel b{font:700 19px/1.25 var(--f-display)}
-.ar-rel-lib{background:var(--ink);color:var(--white);grid-template-rows:1fr}
-.ar-rel-lib>div:last-child{align-content:end;padding:26px 22px}
+.ar-rel-lib{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.ar-rel-lib .ar-rel-ph img{object-position:55% 38%}
 .ar-rel-lib .eyebrow,.ar-rel-lib .txt-link{color:var(--green)}
 @media (max-width:900px){.arh-grid{grid-template-columns:1fr}.arh-ph{aspect-ratio:16/10}.ar-rels{grid-template-columns:1fr}}
 @media (max-width:560px){.ar-sec p,.ar-sec ul li{font-size:16.5px}.ar-sign{grid-template-columns:1fr}.ar-sign img{width:84px}.ar-q summary{font-size:16px}}
