@@ -105,7 +105,7 @@ TEAM = [
     dict(img='img/michael-nieto.jpg', spec='Core &amp; lab operations', name='Michael Nieto', title='Co-founder &amp; Director of Operations', note='15 yrs in geoscience &amp; lab work', bio='michael'),
     dict(img='img/jarred-garza.jpg', spec='Finance &amp; administration', name='Jarred Garza', title='Co-founder &amp; Director of Administration', note='10+ yrs in energy', bio='jarred'),
     dict(img='img/edward-yao-2026.jpg', spec='Lab &amp; project delivery', name='Edward Yao', title='Director of Project Management', note='XRF · XRD · organic geochemistry', bio='edward'),
-    dict(img='img/giovanni-zanoni.jpg', spec='X-ray diffraction', name='Giovanni Zanoni', title='Sr. Technical Advisor &amp; XRD Analyst', note='600+ projects · 6,000 samples', bio='giovanni'),
+    dict(img='img/giovanni-zanoni-2026.jpg', spec='X-ray diffraction', name='Giovanni Zanoni', title='Sr. Technical Advisor &amp; XRD Analyst', note='600+ projects · 6,000 samples', bio='giovanni'),
 ]
 SCI = []  # science team: add dict(img, spec, name, title, focus) entries to bring the section back
 CREDS = ['Reynolds Cup 2024 · Top 10 in clays', 'Past President · Gulf Coast Section SEPM', 'Forbes 30 Under 30 · Energy (2016)', '[Accreditations / memberships]']
