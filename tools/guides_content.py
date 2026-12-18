@@ -52,7 +52,7 @@ XRF = dict(
 </ul>
 <p>US EPA Method 6200, the standard field-portable XRF method for soils and sediments, makes the same point: detection limits depend on the analyte, the type of detector and the type of excitation source. The method also positions field XRF as a screening tool, to be used together with confirmatory laboratory analysis.</p>
 <p>In practice, ask for performance data on a matrix like yours, and if your decision sits close to a regulatory or contractual limit, plan to confirm a share of the results in the lab. RohmTek's <a href="lab.html#elemental">laboratory elemental analysis</a> can sit alongside field XRF for that purpose.</p>'''),
-        ('samples', 'Look hard at your samples', '''
+        ('your-samples', 'Look hard at your samples', '''
 <figure class="ar-fig"><img src="img/xrf-pressed-pellet-01.jpg" alt="Hydraulic press used to make pressed pellets for XRF analysis"><figcaption>Pressing powders into pellets gives XRF a flat, dense and consistent surface to measure.</figcaption></figure>
 <p>XRF reads the surface layer of whatever is in front of the window. That makes the condition of the sample one of the biggest drivers of data quality. Field guidance for portable XRF on soils lists moisture, particle size, uniformity, homogeneity and surface condition as factors that affect results.</p>
 <p>Think about how your material will be presented:</p>
@@ -270,7 +270,7 @@ PREP = dict(
         'XRD needs a fine, randomly oriented powder. Clay work needs its own preparation steps.',
     ],
     sections=[
-        ('why', 'A measurement is only as good as the sample', '''
+        ('representative', 'A measurement is only as good as the sample', '''
 <p>An XRF analyzer reads a spot a few millimetres across. An X-ray diffractometer measures a few grams of powder or less. Those results are then used to describe a core, a stockpile, a shipment or a whole formation. Every step between collecting the material and putting it in front of the instrument either keeps the sample representative or moves it away from the truth.</p>
 <p>That is why preparation often matters as much as the instrument. Errors introduced in sampling and preparation cannot be corrected by a better detector or a longer count, and they do not show up as obvious warnings in the data. They just make the numbers wrong.</p>
 <p>At RohmTek, every analysis starts with preparation, from <b>sieving and splitting to grinding and pelletizing</b>, so each method begins with clean, consistent starting conditions. Here is why each step matters.</p>'''),
