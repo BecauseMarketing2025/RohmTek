@@ -12,9 +12,9 @@ TYPES = [('guide', 'Guides'), ('explainer', 'Explainers'), ('tool', 'Tools'), ('
 TOPICS = [('xrf', 'XRF'), ('ftir', 'FT-IR'), ('physical', 'Permeability & hardness'), ('lab', 'Lab services'), ('pulse', 'Pulse & data'), ('rental', 'Renting equipment')]
 
 R = [
-    dict(t='guide', title='How to choose the right XRF analyzer for your application', d='What to weigh before you rent or buy: the elements you care about, your sample types, detection needs and how the data will be used.', img='img/xrf-tracer-3.jpg', topics=['xrf', 'rental'], meta='Guide', soon=True),
-    dict(t='guide', title='Renting versus purchasing analytical equipment', d='When renting makes sense, when buying does, and what to ask either way.', img='img/xrf-titan-kit-3.jpg', topics=['rental'], meta='Guide', soon=True),
-    dict(t='guide', title='Why sample preparation decides the quality of your data', d='Clean, consistent starting conditions are where defensible results begin.', img='img/sieve-and-split-2.jpg', topics=['lab'], meta='Guide', soon=True),
+    dict(t='guide', title='How to choose the right XRF analyzer for your application', d='What to weigh before you rent or buy: the elements you care about, your sample types, detection needs and how the data will be used.', img='img/xrf-tracer-3.jpg', topics=['xrf', 'rental'], meta='Guide', href='guide-choosing-xrf-analyzer.html'),
+    dict(t='guide', title='Renting versus purchasing analytical equipment', d='When renting makes sense, when buying does, and what to ask either way.', img='img/xrf-titan-kit-3.jpg', topics=['rental'], meta='Guide', href='guide-rent-vs-buy-analytical-equipment.html'),
+    dict(t='guide', title='Why sample preparation decides the quality of your data', d='Clean, consistent starting conditions are where defensible results begin.', img='img/sieve-and-split-2.jpg', topics=['lab'], meta='Guide', href='guide-sample-preparation.html'),
     dict(t='explainer', title='FT-IR vs XRF: what’s the difference?', d='FT-IR reads molecular structure from how bonds absorb infrared light; XRF identifies elemental composition from the X-rays a material emits.', img='img/ftir-demo-13.jpg', topics=['ftir', 'xrf'], meta='Quick answer', href='bruker-alpha-ii.html#ifaq', feat2=True),
     dict(t='explainer', title='Does my state require radiation compliance for XRF?', d='Most places in the US and Canada regulate X-ray tools. RohmTek helps you through reciprocity or filing, and provides radiation safety training.', img='img/xrf-demo.jpg', topics=['xrf', 'rental'], meta='Quick answer', href='equipment.html#faq'),
     dict(t='explainer', title='Do rentals come calibrated?', d='Every rental arrives calibrated and certified, and we can build custom calibrations on rental instruments using your reference materials.', img='img/titan-demo-5.jpg', topics=['rental', 'xrf'], meta='Quick answer', href='about.html#faq'),
@@ -49,7 +49,7 @@ MAIN = (hero('Resources', 'Resources',
              'img/xrf-tracer-3.jpg',
              stats=[(str(len(R)), 'Resources in the library'), (str(counts['spec']), 'Instrument spec sheets'), (str(counts['tool']), 'Interactive tools'), (str(counts['case']), 'Case studies')], pos='65% 45%')
         + f'''<section class="rs-bar" id="library" aria-label="Filter resources" data-note>
-  <div class="note"><b>Resource library</b>Items link to real content already on the site (instrument specs, tools, FAQs, videos, case-study project types). The three long-form guides are drafts and marked "Coming soon". Type, topic, sort and search combine; the URL keeps the type so links can point at, say, #library?type=video.</div>
+  <div class="note"><b>Resource library</b>Items link to real content already on the site (instrument specs, tools, FAQs, videos, case-study project types). The three long-form guides are full articles with cited references. Type, topic, sort and search combine; the URL keeps the type so links can point at, say, #library?type=video.</div>
   <div class="wrap rs-bar-in">
     <div class="rs-ctl">
       <label class="search rs-q"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="rsQ" type="search" placeholder="Search guides, specs, videos…" aria-label="Search resources"></label>

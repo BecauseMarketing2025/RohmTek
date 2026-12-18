@@ -125,11 +125,12 @@ CSS = r'''
 @media (max-width:560px){.lg-sec p{font-size:16px}}
 '''
 
-page('privacy-policy.html', 'Privacy Policy', 'Privacy Policy',
-     'How RohmTek collects, uses and protects your personal information when you visit our website.',
-     PRIVACY, ('terms-of-use.html', 'Terms of Use'),
-     'Copy as published on rohmtek.com/privacy-policy (last updated 10 April 2024), restyled. The current policy does not yet describe what data is collected or how it is used, shared and stored; have counsel review before launch.')
-page('terms-of-use.html', 'Terms of Use', 'Terms of Use',
-     'The terms that govern your access to and use of the RohmTek website.',
-     TERMS, ('privacy-policy.html', 'Privacy Policy'),
-     'Copy as published on rohmtek.com/terms-of-use (last updated 10 April 2024), restyled. The live page contains only the acceptance clause; its [PRIVACY POLICY URL] placeholder now links to the privacy page. Have counsel supply the full terms before launch.')
+if __name__ == '__main__':
+    page('privacy-policy.html', 'Privacy Policy', 'Privacy Policy',
+         'How RohmTek collects, uses and protects your personal information when you visit our website.',
+         PRIVACY, ('terms-of-use.html', 'Terms of Use'),
+         'Copy as published on rohmtek.com/privacy-policy (last updated 10 April 2024), restyled. The current policy does not yet describe what data is collected or how it is used, shared and stored; have counsel review before launch.')
+    page('terms-of-use.html', 'Terms of Use', 'Terms of Use',
+         'The terms that govern your access to and use of the RohmTek website.',
+         TERMS, ('privacy-policy.html', 'Privacy Policy'),
+         'Copy as published on rohmtek.com/terms-of-use (last updated 10 April 2024), restyled. The live page contains only the acceptance clause; its [PRIVACY POLICY URL] placeholder now links to the privacy page. Have counsel supply the full terms before launch.')

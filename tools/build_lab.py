@@ -80,7 +80,7 @@ MICRO = split('micro', 'ab-white', 'img/microscope-demo-4.jpg', 'Geologist exami
               '<div class="chips"><span>Core description</span><span>Thin section analysis</span><span>SEM-EDS &amp; elemental mapping</span><span>Photography &amp; documentation</span></div>')
 PREP = split('prep', 'light', 'img/sieve-and-split-2.jpg', 'Technician sieving a sample onto a scale', 'Sample preparation', 'Clean starting conditions',
              'Every analysis starts with the prep.',
-             '<p>Your materials are prepped with care so every analysis begins with clean, consistent starting conditions, from sieving and splitting to grinding and pelletizing.</p>',
+             '<p>Your materials are prepped with care so every analysis begins with clean, consistent starting conditions, from sieving and splitting to grinding and pelletizing.</p><p><a class="txt-link" href="guide-sample-preparation.html">Read the guide: why sample preparation decides the quality of your data →</a></p>',
              '<div class="chips"><span>Sieving</span><span>Splitting</span><span>Grinding</span><span>Pelletizing</span></div>', flip=True)
 
 EXPERT = '''<section class="sec dark gridded" id="expertise" data-note>
