@@ -51,17 +51,17 @@ MAIN = (hero('Resources', 'Resources',
         + f'''<section class="rs-bar" id="library" aria-label="Filter resources" data-note>
   <div class="note"><b>Resource library</b>Items link to real content already on the site (instrument specs, tools, FAQs, videos, case-study project types). The three long-form guides are drafts and marked "Coming soon". Type, topic, sort and search combine; the URL keeps the type so links can point at, say, #library?type=video.</div>
   <div class="wrap rs-bar-in">
-    <div class="filters" role="group" aria-label="Filter by type" id="rsTypes">{chips}</div>
     <div class="rs-ctl">
-      <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="rsQ" type="search" placeholder="Search" aria-label="Search resources"></label>
-      <label class="rs-sel"><span>Topic</span><select id="rsTopic" aria-label="Filter by topic">{topic_opts}</select></label>
-      <label class="rs-sel"><span>Sort</span><select id="rsSort" aria-label="Sort resources"><option value="rec">Recommended</option><option value="az">A–Z</option><option value="type">By type</option></select></label>
+      <label class="search rs-q"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="rsQ" type="search" placeholder="Search guides, specs, videos…" aria-label="Search resources"></label>
+      <label class="rs-sel"><span>Topic</span><select id="rsTopic" aria-label="Filter by topic">{topic_opts}</select><svg class="rs-chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 3l4 4 4-4"/></svg></label>
+      <label class="rs-sel"><span>Sort</span><select id="rsSort" aria-label="Sort resources"><option value="rec">Recommended</option><option value="az">A–Z</option><option value="type">By type</option></select><svg class="rs-chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 3l4 4 4-4"/></svg></label>
+      <div class="rs-meta"><span id="rsCount" aria-live="polite"></span><button class="rs-clear" id="rsClear" type="button" hidden>Clear filters</button></div>
     </div>
+    <div class="filters" role="group" aria-label="Filter by type" id="rsTypes">{chips}</div>
   </div>
 </section>
 <section class="sec rs-sec">
   <div class="wrap">
-    <div class="rs-meta"><span id="rsCount" aria-live="polite"></span><button class="rs-clear" id="rsClear" type="button" hidden>Clear filters</button></div>
     <div class="rs-feat" id="rsFeat"></div>
     <div class="rs-grid" id="rsGrid"></div>
     <div class="rs-empty" id="rsEmpty" hidden><b>No resources match.</b><p>Try another type or topic, or <a href="#quote">ask a specialist</a>.</p></div>
@@ -121,6 +121,7 @@ JS = r'''
 '''
 
 CSS = r'''
+
 /* ================= Resources page ================= */
 .rs-bar{position:sticky;top:64px;z-index:35;background:rgba(246,246,245,.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--grey)}
 .rs-bar-in{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-block:12px}
@@ -173,6 +174,35 @@ a.rc:hover .rc-play{transform:scale(1.08)}
 @media (max-width:1100px){.rs-grid{grid-template-columns:1fr 1fr}.rs-feat{grid-template-columns:1fr}.rc.big{flex-direction:column}.rc.big .rc-ph{min-height:0;aspect-ratio:16/9;flex:none}}
 @media (max-width:760px){.rs-bar-in{flex-direction:column;align-items:stretch}.rs-bar .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.rs-bar .filters::-webkit-scrollbar{display:none}.rs-bar .chip{flex:none}.rs-ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;width:100%}.rs-ctl .search{grid-column:1/-1;width:100%;min-width:0}.rs-sel{min-width:0}.rs-sel select{min-width:0}.rs-ctl .search input{width:100%}.rs-sel span{display:none}.rs-sel select{width:100%}.rs-bar{position:static}}
 @media (max-width:620px){.rs-grid{grid-template-columns:1fr}.rs-bar{top:56px}}
+
+/* Resources toolbar v2: search-first row, chips below, count inline */
+.rs-bar .rs-bar-in{display:grid;grid-template-columns:1fr;gap:12px;padding-block:14px 12px;flex-direction:initial;align-items:initial}
+.rs-bar .rs-ctl{display:flex;flex-wrap:nowrap;gap:10px;align-items:center;width:100%}
+.rs-bar .rs-q{flex:1 1 auto;max-width:520px;height:44px}
+.rs-bar .rs-q input{width:100%;font-size:15px}
+.rs-bar .rs-sel{position:relative;display:block;flex:none}
+.rs-bar .rs-sel span{position:absolute;left:16px;top:50%;transform:translateY(-50%);font:500 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);pointer-events:none;display:block}
+.rs-bar .rs-sel select{appearance:none;-webkit-appearance:none;height:44px;border-radius:99px;border:1px solid var(--grey-2);background:var(--white);padding:0 38px 0 70px;font:500 14px/1 var(--f-body);color:var(--ink);cursor:pointer;max-width:260px;width:auto}
+.rs-bar .rs-sel select:hover{border-color:var(--ink)}
+.rs-bar .rs-sel select:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.rs-bar .rs-chev{position:absolute;right:16px;top:50%;width:10px;height:10px;transform:translateY(-50%);pointer-events:none;color:var(--ink)}
+.rs-bar .rs-meta{margin:0 0 0 auto;display:flex;gap:12px;align-items:center;white-space:nowrap;font:500 12.5px/1 var(--f-mono);letter-spacing:.04em;color:var(--mute)}
+.rs-bar .rs-clear{all:unset;cursor:pointer;color:var(--green-ink);font:600 13px/1 var(--f-body);text-decoration:underline;text-underline-offset:3px}
+.rs-bar .filters{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;overflow:visible}
+.rs-bar + .rs-sec{padding-top:clamp(24px,3vw,36px)}
+@media (max-width:900px){
+  .rs-bar .rs-ctl{flex-wrap:wrap}
+  .rs-bar .rs-q{flex:1 1 100%;max-width:none}
+  .rs-bar .rs-sel{flex:1 1 0;min-width:0}
+  .rs-bar .rs-sel select{width:100%;max-width:none}
+  .rs-bar .rs-meta{flex:1 1 100%;margin:0;justify-content:space-between}
+  .rs-bar .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
+  .rs-bar .filters::-webkit-scrollbar{display:none}
+  .rs-bar .chip{flex:none;white-space:nowrap}
+  .rs-bar .rs-sel span{display:none}
+  .rs-bar .rs-sel select{padding-left:16px}
+}
+.rs-bar .chip{white-space:nowrap}
 '''
 
 build('resources.html', 'Resources | RohmTek', 'Guides, explainers, tools, instrument spec sheets, case studies and videos from RohmTek’s scientists and field team.',

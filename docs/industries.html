@@ -161,6 +161,12 @@ p{margin:0}
 .tech p{font-size:12.5px;color:var(--mute-d);line-height:1.5}
 .tech-grid{grid-column:1/5;display:grid;grid-template-columns:repeat(4,1fr);gap:20px 18px}
 .mega-ind{grid-template-columns:1fr 1fr 1fr 340px}
+.mega-pulse{grid-template-columns:1fr 1fr 380px}
+.pl-link{display:flex;gap:14px;align-items:center;padding:12px;border-radius:var(--r);text-decoration:none;color:#dfe3e1}
+.pl-link:hover,.pl-link:focus-visible{background:var(--char-2);color:var(--white)}
+.pl-link i{width:40px;height:34px;flex:none;border:1px solid var(--line-d);border-radius:6px;display:grid;place-items:center;font:500 10.5px/1 var(--f-mono);color:var(--green);font-style:normal}
+.pl-link b{display:block;font:500 14.5px/1.3 var(--f-body)}
+.pl-link small{display:block;font-size:12.5px;line-height:1.35;color:var(--mute-d);margin-top:2px}
 .ind-link{display:flex;gap:14px;align-items:center;padding:12px;border-radius:var(--r);text-decoration:none;font:500 14.5px/1.3 var(--f-body);color:#dfe3e1}
 .ind-link:hover{background:var(--char-2);color:var(--white)}
 .ind-link i{width:34px;height:34px;flex:none;border:1px solid var(--line-d);border-radius:6px;display:grid;place-items:center;font:500 11px/1 var(--f-mono);color:var(--green);font-style:normal}
@@ -1145,7 +1151,7 @@ dialog.bio .eqd-ph img.use{object-position:50% 25%}
 
 /* ===== Scan cursor: the hero's HUD frame follows the mouse over photos ===== */
 @media (hover:hover) and (pointer:fine){
-  .svc,.spot-ph,.why-media,.ps,.pc,.ed-feat .ph,.ed-sm .ph,.mega-feature,.split-ph,.tm-card,.case-feat .ph,.case-sm .ph,.rel-ph,.pd-media,.bk-ph,.its .it,.xrd-gal figure,.pmod-shot,.pqc-shot,.pflow,.tech .ph,.mp .ph,.rec .ph,.eqc-ph,.rc-ph,.fq-help{cursor:none}
+  .svc,.spot-ph,.why-media,.ps,.pc,.ed-feat .ph,.ed-sm .ph,.mega-feature,.split-ph,.tm-card,.case-feat,.case-sm,.ed-feat,.ed-sm,.rel,.pd-media,.bk-ph,.its .it,.xrd-gal figure,.pmod-shot,.pqc-shot,.pflow,.tech,.mp,.rec,.eqc-ph,.rc,.fq-help{cursor:none}
 }
 .scan-cur{position:fixed;left:0;top:0;width:82px;height:60px;margin:-30px 0 0 -41px;pointer-events:none;z-index:300;opacity:0;transform:translate(-200px,-200px);transition:opacity .2s;background:rgba(35,191,37,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
 .scan-cur.on{opacity:1}
@@ -1730,7 +1736,7 @@ section[id],[id].pg-anchor{scroll-margin-top:124px}
       <ul class="nav">
         <li><a class="nav-btn" href="equipment.html" aria-haspopup="true" aria-expanded="false" aria-controls="m-eq" data-mega="m-eq">Equipment <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 3l4 4 4-4"/></svg></a></li>
         <li><a class="nav-btn" href="lab.html" aria-haspopup="true" aria-expanded="false" aria-controls="m-lab" data-mega="m-lab">Lab Services <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 3l4 4 4-4"/></svg></a></li>
-        <li><a class="nav-btn" href="pulse.html">Pulse Data</a></li>
+        <li><a class="nav-btn" href="pulse.html" aria-haspopup="true" aria-expanded="false" aria-controls="m-pulse" data-mega="m-pulse">Pulse Data <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 3l4 4 4-4"/></svg></a></li>
         <li><a class="nav-btn" href="#top" aria-haspopup="true" aria-expanded="false" aria-controls="m-ind" data-mega="m-ind">Industries <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 3l4 4 4-4"/></svg></a></li>
         <li><a class="nav-btn" href="about.html" aria-haspopup="true" aria-expanded="false" aria-controls="m-about" data-mega="m-about">Company <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 3l4 4 4-4"/></svg></a></li>
       </ul>
@@ -1805,6 +1811,26 @@ section[id],[id].pg-anchor{scroll-margin-top:124px}
     </div>
   </div>
 
+  <!-- Mega: Pulse Data -->
+  <div class="mega" id="m-pulse" role="region" aria-label="Pulse Data menu">
+    <div class="wrap mega-pulse">
+      <div><h4>Platform</h4>
+        <a class="pl-link" href="pulse.html" data-img="img/starsteer.jpg" data-t="Track instruments, check QC and get well and core data your team can trust, in one portal."><i>OVR</i><span><b>Pulse overview</b><small>What Pulse does and who it is for</small></span></a>
+        <a class="pl-link" href="pulse.html#modules" data-img="img/pulse-scans.jpg" data-t="Six modules in one portal: fleet, QC, well and core data, corrections and SRM checks."><i>MOD</i><span><b>Inside Pulse</b><small>Fleet, QC, well and core data, SRM</small></span></a>
+        <a class="pl-link" href="pulse.html#qc" data-img="img/pulse-scan-detail.jpg" data-t="Good, Attention or Rescan on every reading, with the reason spelled out and fixes without rescanning."><i>QC</i><span><b>QC review</b><small>Every scan checked as it arrives</small></span></a>
+      </div>
+      <div><h4>Workflow</h4>
+        <a class="pl-link" href="pulse.html#how" data-img="img/pulse-flow.png" data-t="Scan at the wellsite, check in Pulse, deliver by email (CSV + LAS) or to Rogii Solo Cloud."><i>FLOW</i><span><b>How it works</b><small>Wellsite to your team</small></span></a>
+        <a class="pl-link" href="pulse.html#fleet" data-img="img/kit-2.jpg" data-t="See where each RohmTek instrument last reported and what it is working on."><i>MAP</i><span><b>Fleet map</b><small>Where every instrument is working</small></span></a>
+        <a class="pl-link" href="pulse.html#quote" data-img="img/rt-helmet.jpg" data-t="Tell us about your wells and team. We will show you Pulse on your own data."><i>ASK</i><span><b>Ask about Pulse</b><small>Set it up for your project</small></span></a>
+      </div>
+      <a class="mega-feature" href="pulse.html">
+        <img src="img/pulse-scans.jpg" alt="Pulse Recent Scans dashboard with QC status on each reading" width="1800" height="1147" loading="lazy" decoding="async">
+        <div><span class="eyebrow">Pulse Data</span><b>Your project data, delivered with Pulse.</b><span class="txt-link">Explore Pulse →</span></div>
+      </a>
+    </div>
+  </div>
+
   <!-- Mega: Industries -->
   <div class="mega" id="m-ind" role="region" aria-label="Industries menu">
     <div class="wrap mega-ind">
@@ -1864,7 +1890,7 @@ section[id],[id].pg-anchor{scroll-margin-top:124px}
     <details><summary>Lab Services</summary><div class="d-list"><a href="lab.html#xrd">X-ray Diffraction (XRD)</a><a href="lab.html#elemental">X-ray Fluorescence (XRF)</a><a href="lab.html#toc">Total Organic Carbon (TOC)</a><a href="lab.html#ftir">FT-IR Spectroscopy</a><a href="lab.html#prep">Sample Preparation</a><a href="lab.html">All lab services →</a></div></details>
     <details><summary>Industries</summary><div class="d-list"><a href="#oil-gas">Oil &amp; Gas</a><a href="#mining">Mining &amp; Critical Minerals</a><a href="#geothermal">Geothermal</a><a href="#carbon">Carbon Capture &amp; Storage</a><a href="#metals">Metals &amp; Alloys</a><a href="#top">All industries →</a></div></details>
     <details><summary>Company</summary><div class="d-list"><a href="about.html">About RohmTek</a><a href="about.html#team">Team &amp; Credentials</a><a href="about.html#cases">Case Studies</a><a class="dr-bk" href="bruker.html" style="color:var(--green)">Bruker Distributor</a><a href="about.html#events">Events</a><a href="resources.html">Resources</a><a href="about.html#faq">FAQ</a><a href="about.html#quote">Contact</a></div></details>
-    <div class="d-list" style="padding-top:12px"><a href="pulse.html">Pulse Data Delivery</a></div>
+    <details><summary>Pulse Data</summary><div class="d-list"><a href="pulse.html#modules">Inside Pulse</a><a href="pulse.html#qc">QC review</a><a href="pulse.html#how">How it works</a><a href="pulse.html#fleet">Fleet map</a><a href="pulse.html#quote">Ask about Pulse</a><a href="pulse.html">Pulse overview →</a></div></details>
   </div>
   <div class="drawer-cta">
     <a class="btn" href="#quote">Request a Quote →</a>
@@ -2220,6 +2246,8 @@ $$('.ind-link').forEach(a=>a.addEventListener('click',()=>selectInd(+a.dataset.i
       html:cap(a.querySelector('code').textContent,a.querySelector('b').textContent,a.querySelector('p').textContent,'Start a lab request →')}}
     a=el.closest('.ind-link');
     if(a){const d=INDUSTRIES[+a.dataset.ind];if(!d)return null;return {img:d.mi||d.img,href:a.getAttribute('href'),html:cap('Industries',d.n,d.t,'See applications →')}}
+    a=el.closest('.pl-link');
+    if(a)return {img:a.dataset.img,href:a.getAttribute('href'),html:cap('Pulse Data',a.querySelector('b').textContent,a.dataset.t,'Open →')};
     a=el.closest('.simple-link');
     if(a){const t=a.querySelector('b').textContent,v=CO[t];if(!v)return null;const img=v.img||v;
       return {img,shot:!!v.shot,href:a.getAttribute('href'),html:cap('Company',t,a.querySelector('span').textContent,'Learn more →')}}
@@ -2465,14 +2493,14 @@ $('#nl').addEventListener('submit',e=>{e.preventDefault();const i=$('#nl input')
 
 /* ---------- Scan cursor over photos (mouse/trackpad only) ---------- */
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){
-  const SEL='.svc,.spot-ph,.why-media,.ps,.pc,.ed-feat .ph,.ed-sm .ph,.mega-feature,.split-ph,.tm-card,.case-feat .ph,.case-sm .ph,.rel-ph,.pd-media,.bk-ph,.its .it,.xrd-gal figure,.pmod-shot,.pqc-shot,.pflow,.tech .ph,.mp .ph,.rec .ph,.eqc-ph,.rc-ph,.fq-help';
+  const SEL='.svc,.spot-ph,.why-media,.ps,.pc,.ed-feat .ph,.ed-sm .ph,.mega-feature,.split-ph,.tm-card,.case-feat,.case-sm,.ed-feat,.ed-sm,.rel,.pd-media,.bk-ph,.its .it,.xrd-gal figure,.pmod-shot,.pqc-shot,.pflow,.tech,.mp,.rec,.eqc-ph,.rc,.fq-help';
   const sc=document.createElement('div');sc.className='scan-cur';sc.setAttribute('aria-hidden','true');
   sc.innerHTML='<i></i><i></i><i></i><i></i><span class="sc-line"></span><b></b><em></em>';document.body.appendChild(sc);
   const tag=$('b',sc),xy=$('em',sc);
   const label=t=>{if(t.matches('.svc'))return t.querySelector('h3').textContent;
     if(t.matches('.spot-ph')){const p=PRODUCTS.find(x=>x.id===curEq);return p?p.name:'Instrument'}
     if(t.matches('.ps'))return 'Step '+t.querySelector('.ps-n').textContent;
-    if(t.matches('.why-media'))return 'Why RohmTek';if(t.matches('.pc'))return 'Specialist';
+    if(t.matches('.why-media'))return 'Why RohmTek';if(t.matches('.pc,.tm-card')){const n=t.querySelector('figcaption b');if(n){const w=n.textContent.trim().split(/\s+/);return w.length>1?w[0][0]+'. '+w.slice(1).join(' '):w[0]}return 'Specialist'}
     if(t.matches('.mega-feature'))return 'RohmTek';
     const q=(el,s)=>{const n=el&&el.querySelector(s);return n&&n.textContent.trim()};
     let v=t.dataset.scan||q(t,'.tag,figcaption,.tm-name,h3')||q(t.closest('a,article,figure,li'),'h3,h4,figcaption,b,strong')||q(t.closest('section'),'.eyebrow');

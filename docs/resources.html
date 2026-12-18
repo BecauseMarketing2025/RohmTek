@@ -161,6 +161,12 @@ p{margin:0}
 .tech p{font-size:12.5px;color:var(--mute-d);line-height:1.5}
 .tech-grid{grid-column:1/5;display:grid;grid-template-columns:repeat(4,1fr);gap:20px 18px}
 .mega-ind{grid-template-columns:1fr 1fr 1fr 340px}
+.mega-pulse{grid-template-columns:1fr 1fr 380px}
+.pl-link{display:flex;gap:14px;align-items:center;padding:12px;border-radius:var(--r);text-decoration:none;color:#dfe3e1}
+.pl-link:hover,.pl-link:focus-visible{background:var(--char-2);color:var(--white)}
+.pl-link i{width:40px;height:34px;flex:none;border:1px solid var(--line-d);border-radius:6px;display:grid;place-items:center;font:500 10.5px/1 var(--f-mono);color:var(--green);font-style:normal}
+.pl-link b{display:block;font:500 14.5px/1.3 var(--f-body)}
+.pl-link small{display:block;font-size:12.5px;line-height:1.35;color:var(--mute-d);margin-top:2px}
 .ind-link{display:flex;gap:14px;align-items:center;padding:12px;border-radius:var(--r);text-decoration:none;font:500 14.5px/1.3 var(--f-body);color:#dfe3e1}
 .ind-link:hover{background:var(--char-2);color:var(--white)}
 .ind-link i{width:34px;height:34px;flex:none;border:1px solid var(--line-d);border-radius:6px;display:grid;place-items:center;font:500 11px/1 var(--f-mono);color:var(--green);font-style:normal}
@@ -1145,7 +1151,7 @@ dialog.bio .eqd-ph img.use{object-position:50% 25%}
 
 /* ===== Scan cursor: the hero's HUD frame follows the mouse over photos ===== */
 @media (hover:hover) and (pointer:fine){
-  .svc,.spot-ph,.why-media,.ps,.pc,.ed-feat .ph,.ed-sm .ph,.mega-feature,.split-ph,.tm-card,.case-feat .ph,.case-sm .ph,.rel-ph,.pd-media,.bk-ph,.its .it,.xrd-gal figure,.pmod-shot,.pqc-shot,.pflow,.tech .ph,.mp .ph,.rec .ph,.eqc-ph,.rc-ph,.fq-help{cursor:none}
+  .svc,.spot-ph,.why-media,.ps,.pc,.ed-feat .ph,.ed-sm .ph,.mega-feature,.split-ph,.tm-card,.case-feat,.case-sm,.ed-feat,.ed-sm,.rel,.pd-media,.bk-ph,.its .it,.xrd-gal figure,.pmod-shot,.pqc-shot,.pflow,.tech,.mp,.rec,.eqc-ph,.rc,.fq-help{cursor:none}
 }
 .scan-cur{position:fixed;left:0;top:0;width:82px;height:60px;margin:-30px 0 0 -41px;pointer-events:none;z-index:300;opacity:0;transform:translate(-200px,-200px);transition:opacity .2s;background:rgba(35,191,37,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
 .scan-cur.on{opacity:1}
@@ -1682,6 +1688,7 @@ section[id],[id].pg-anchor{scroll-margin-top:124px}
 @media (max-width:860px){.split{grid-template-columns:1fr}.split.flip .split-ph{order:0}}
 @media (max-width:620px){.steps4{grid-template-columns:1fr}.steps4 li{border-left:0!important;padding-left:0!important}.abnav{top:56px}}
 
+
 /* ================= Resources page ================= */
 .rs-bar{position:sticky;top:64px;z-index:35;background:rgba(246,246,245,.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--grey)}
 .rs-bar-in{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-block:12px}
@@ -1735,6 +1742,35 @@ a.rc:hover .rc-play{transform:scale(1.08)}
 @media (max-width:760px){.rs-bar-in{flex-direction:column;align-items:stretch}.rs-bar .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.rs-bar .filters::-webkit-scrollbar{display:none}.rs-bar .chip{flex:none}.rs-ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;width:100%}.rs-ctl .search{grid-column:1/-1;width:100%;min-width:0}.rs-sel{min-width:0}.rs-sel select{min-width:0}.rs-ctl .search input{width:100%}.rs-sel span{display:none}.rs-sel select{width:100%}.rs-bar{position:static}}
 @media (max-width:620px){.rs-grid{grid-template-columns:1fr}.rs-bar{top:56px}}
 
+/* Resources toolbar v2: search-first row, chips below, count inline */
+.rs-bar .rs-bar-in{display:grid;grid-template-columns:1fr;gap:12px;padding-block:14px 12px;flex-direction:initial;align-items:initial}
+.rs-bar .rs-ctl{display:flex;flex-wrap:nowrap;gap:10px;align-items:center;width:100%}
+.rs-bar .rs-q{flex:1 1 auto;max-width:520px;height:44px}
+.rs-bar .rs-q input{width:100%;font-size:15px}
+.rs-bar .rs-sel{position:relative;display:block;flex:none}
+.rs-bar .rs-sel span{position:absolute;left:16px;top:50%;transform:translateY(-50%);font:500 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);pointer-events:none;display:block}
+.rs-bar .rs-sel select{appearance:none;-webkit-appearance:none;height:44px;border-radius:99px;border:1px solid var(--grey-2);background:var(--white);padding:0 38px 0 70px;font:500 14px/1 var(--f-body);color:var(--ink);cursor:pointer;max-width:260px;width:auto}
+.rs-bar .rs-sel select:hover{border-color:var(--ink)}
+.rs-bar .rs-sel select:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.rs-bar .rs-chev{position:absolute;right:16px;top:50%;width:10px;height:10px;transform:translateY(-50%);pointer-events:none;color:var(--ink)}
+.rs-bar .rs-meta{margin:0 0 0 auto;display:flex;gap:12px;align-items:center;white-space:nowrap;font:500 12.5px/1 var(--f-mono);letter-spacing:.04em;color:var(--mute)}
+.rs-bar .rs-clear{all:unset;cursor:pointer;color:var(--green-ink);font:600 13px/1 var(--f-body);text-decoration:underline;text-underline-offset:3px}
+.rs-bar .filters{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;overflow:visible}
+.rs-bar + .rs-sec{padding-top:clamp(24px,3vw,36px)}
+@media (max-width:900px){
+  .rs-bar .rs-ctl{flex-wrap:wrap}
+  .rs-bar .rs-q{flex:1 1 100%;max-width:none}
+  .rs-bar .rs-sel{flex:1 1 0;min-width:0}
+  .rs-bar .rs-sel select{width:100%;max-width:none}
+  .rs-bar .rs-meta{flex:1 1 100%;margin:0;justify-content:space-between}
+  .rs-bar .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
+  .rs-bar .filters::-webkit-scrollbar{display:none}
+  .rs-bar .chip{flex:none;white-space:nowrap}
+  .rs-bar .rs-sel span{display:none}
+  .rs-bar .rs-sel select{padding-left:16px}
+}
+.rs-bar .chip{white-space:nowrap}
+
 /* SEO: keyword line inside the h1 that looks like the old eyebrow */
 .abh h1>small.eyebrow{display:flex;margin:-14px 0 14px}
 .pdh h1>small.eyebrow{display:flex;margin:0 0 14px}
@@ -1767,7 +1803,7 @@ a.rc:hover .rc-play{transform:scale(1.08)}
       <ul class="nav">
         <li><a class="nav-btn" href="equipment.html" aria-haspopup="true" aria-expanded="false" aria-controls="m-eq" data-mega="m-eq">Equipment <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 3l4 4 4-4"/></svg></a></li>
         <li><a class="nav-btn" href="lab.html" aria-haspopup="true" aria-expanded="false" aria-controls="m-lab" data-mega="m-lab">Lab Services <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 3l4 4 4-4"/></svg></a></li>
-        <li><a class="nav-btn" href="pulse.html">Pulse Data</a></li>
+        <li><a class="nav-btn" href="pulse.html" aria-haspopup="true" aria-expanded="false" aria-controls="m-pulse" data-mega="m-pulse">Pulse Data <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 3l4 4 4-4"/></svg></a></li>
         <li><a class="nav-btn" href="industries.html" aria-haspopup="true" aria-expanded="false" aria-controls="m-ind" data-mega="m-ind">Industries <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 3l4 4 4-4"/></svg></a></li>
         <li><a class="nav-btn" href="about.html" aria-haspopup="true" aria-expanded="false" aria-controls="m-about" data-mega="m-about">Company <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 3l4 4 4-4"/></svg></a></li>
       </ul>
@@ -1842,6 +1878,26 @@ a.rc:hover .rc-play{transform:scale(1.08)}
     </div>
   </div>
 
+  <!-- Mega: Pulse Data -->
+  <div class="mega" id="m-pulse" role="region" aria-label="Pulse Data menu">
+    <div class="wrap mega-pulse">
+      <div><h4>Platform</h4>
+        <a class="pl-link" href="pulse.html" data-img="img/starsteer.jpg" data-t="Track instruments, check QC and get well and core data your team can trust, in one portal."><i>OVR</i><span><b>Pulse overview</b><small>What Pulse does and who it is for</small></span></a>
+        <a class="pl-link" href="pulse.html#modules" data-img="img/pulse-scans.jpg" data-t="Six modules in one portal: fleet, QC, well and core data, corrections and SRM checks."><i>MOD</i><span><b>Inside Pulse</b><small>Fleet, QC, well and core data, SRM</small></span></a>
+        <a class="pl-link" href="pulse.html#qc" data-img="img/pulse-scan-detail.jpg" data-t="Good, Attention or Rescan on every reading, with the reason spelled out and fixes without rescanning."><i>QC</i><span><b>QC review</b><small>Every scan checked as it arrives</small></span></a>
+      </div>
+      <div><h4>Workflow</h4>
+        <a class="pl-link" href="pulse.html#how" data-img="img/pulse-flow.png" data-t="Scan at the wellsite, check in Pulse, deliver by email (CSV + LAS) or to Rogii Solo Cloud."><i>FLOW</i><span><b>How it works</b><small>Wellsite to your team</small></span></a>
+        <a class="pl-link" href="pulse.html#fleet" data-img="img/kit-2.jpg" data-t="See where each RohmTek instrument last reported and what it is working on."><i>MAP</i><span><b>Fleet map</b><small>Where every instrument is working</small></span></a>
+        <a class="pl-link" href="pulse.html#quote" data-img="img/rt-helmet.jpg" data-t="Tell us about your wells and team. We will show you Pulse on your own data."><i>ASK</i><span><b>Ask about Pulse</b><small>Set it up for your project</small></span></a>
+      </div>
+      <a class="mega-feature" href="pulse.html">
+        <img src="img/pulse-scans.jpg" alt="Pulse Recent Scans dashboard with QC status on each reading" width="1800" height="1147" loading="lazy" decoding="async">
+        <div><span class="eyebrow">Pulse Data</span><b>Your project data, delivered with Pulse.</b><span class="txt-link">Explore Pulse →</span></div>
+      </a>
+    </div>
+  </div>
+
   <!-- Mega: Industries -->
   <div class="mega" id="m-ind" role="region" aria-label="Industries menu">
     <div class="wrap mega-ind">
@@ -1901,7 +1957,7 @@ a.rc:hover .rc-play{transform:scale(1.08)}
     <details><summary>Lab Services</summary><div class="d-list"><a href="lab.html#xrd">X-ray Diffraction (XRD)</a><a href="lab.html#elemental">X-ray Fluorescence (XRF)</a><a href="lab.html#toc">Total Organic Carbon (TOC)</a><a href="lab.html#ftir">FT-IR Spectroscopy</a><a href="lab.html#prep">Sample Preparation</a><a href="lab.html">All lab services →</a></div></details>
     <details><summary>Industries</summary><div class="d-list"><a href="industries.html#oil-gas">Oil &amp; Gas</a><a href="industries.html#mining">Mining &amp; Critical Minerals</a><a href="industries.html#geothermal">Geothermal</a><a href="industries.html#carbon">Carbon Capture &amp; Storage</a><a href="industries.html#metals">Metals &amp; Alloys</a><a href="industries.html">All industries →</a></div></details>
     <details><summary>Company</summary><div class="d-list"><a href="about.html">About RohmTek</a><a href="about.html#team">Team &amp; Credentials</a><a href="about.html#cases">Case Studies</a><a class="dr-bk" href="bruker.html" style="color:var(--green)">Bruker Distributor</a><a href="about.html#events">Events</a><a href="#top">Resources</a><a href="about.html#faq">FAQ</a><a href="about.html#quote">Contact</a></div></details>
-    <div class="d-list" style="padding-top:12px"><a href="pulse.html">Pulse Data Delivery</a></div>
+    <details><summary>Pulse Data</summary><div class="d-list"><a href="pulse.html#modules">Inside Pulse</a><a href="pulse.html#qc">QC review</a><a href="pulse.html#how">How it works</a><a href="pulse.html#fleet">Fleet map</a><a href="pulse.html#quote">Ask about Pulse</a><a href="pulse.html">Pulse overview →</a></div></details>
   </div>
   <div class="drawer-cta">
     <a class="btn" href="#quote">Request a Quote →</a>
@@ -1923,17 +1979,17 @@ a.rc:hover .rc-play{transform:scale(1.08)}
 <section class="rs-bar" id="library" aria-label="Filter resources" data-note>
   <div class="note"><b>Resource library</b>Items link to real content already on the site (instrument specs, tools, FAQs, videos, case-study project types). The three long-form guides are drafts and marked "Coming soon". Type, topic, sort and search combine; the URL keeps the type so links can point at, say, #library?type=video.</div>
   <div class="wrap rs-bar-in">
-    <div class="filters" role="group" aria-label="Filter by type" id="rsTypes"><button class="chip on" type="button" data-t="all">All <span class="ct">25</span></button><button class="chip" type="button" data-t="guide">Guides <span class="ct">3</span></button><button class="chip" type="button" data-t="explainer">Explainers <span class="ct">4</span></button><button class="chip" type="button" data-t="tool">Tools <span class="ct">3</span></button><button class="chip" type="button" data-t="spec">Spec sheets <span class="ct">9</span></button><button class="chip" type="button" data-t="case">Case studies <span class="ct">4</span></button><button class="chip" type="button" data-t="video">Videos <span class="ct">2</span></button></div>
     <div class="rs-ctl">
-      <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="rsQ" type="search" placeholder="Search" aria-label="Search resources"></label>
-      <label class="rs-sel"><span>Topic</span><select id="rsTopic" aria-label="Filter by topic"><option value="all">All topics</option><option value="xrf">XRF</option><option value="ftir">FT-IR</option><option value="physical">Permeability & hardness</option><option value="lab">Lab services</option><option value="pulse">Pulse & data</option><option value="rental">Renting equipment</option></select></label>
-      <label class="rs-sel"><span>Sort</span><select id="rsSort" aria-label="Sort resources"><option value="rec">Recommended</option><option value="az">A–Z</option><option value="type">By type</option></select></label>
+      <label class="search rs-q"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="rsQ" type="search" placeholder="Search guides, specs, videos…" aria-label="Search resources"></label>
+      <label class="rs-sel"><span>Topic</span><select id="rsTopic" aria-label="Filter by topic"><option value="all">All topics</option><option value="xrf">XRF</option><option value="ftir">FT-IR</option><option value="physical">Permeability & hardness</option><option value="lab">Lab services</option><option value="pulse">Pulse & data</option><option value="rental">Renting equipment</option></select><svg class="rs-chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 3l4 4 4-4"/></svg></label>
+      <label class="rs-sel"><span>Sort</span><select id="rsSort" aria-label="Sort resources"><option value="rec">Recommended</option><option value="az">A–Z</option><option value="type">By type</option></select><svg class="rs-chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 3l4 4 4-4"/></svg></label>
+      <div class="rs-meta"><span id="rsCount" aria-live="polite"></span><button class="rs-clear" id="rsClear" type="button" hidden>Clear filters</button></div>
     </div>
+    <div class="filters" role="group" aria-label="Filter by type" id="rsTypes"><button class="chip on" type="button" data-t="all">All <span class="ct">25</span></button><button class="chip" type="button" data-t="guide">Guides <span class="ct">3</span></button><button class="chip" type="button" data-t="explainer">Explainers <span class="ct">4</span></button><button class="chip" type="button" data-t="tool">Tools <span class="ct">3</span></button><button class="chip" type="button" data-t="spec">Spec sheets <span class="ct">9</span></button><button class="chip" type="button" data-t="case">Case studies <span class="ct">4</span></button><button class="chip" type="button" data-t="video">Videos <span class="ct">2</span></button></div>
   </div>
 </section>
 <section class="sec rs-sec">
   <div class="wrap">
-    <div class="rs-meta"><span id="rsCount" aria-live="polite"></span><button class="rs-clear" id="rsClear" type="button" hidden>Clear filters</button></div>
     <div class="rs-feat" id="rsFeat"></div>
     <div class="rs-grid" id="rsGrid"></div>
     <div class="rs-empty" id="rsEmpty" hidden><b>No resources match.</b><p>Try another type or topic, or <a href="#quote">ask a specialist</a>.</p></div>
@@ -2177,6 +2233,8 @@ $$('.ind-link').forEach(a=>a.addEventListener('click',()=>selectInd(+a.dataset.i
       html:cap(a.querySelector('code').textContent,a.querySelector('b').textContent,a.querySelector('p').textContent,'Start a lab request →')}}
     a=el.closest('.ind-link');
     if(a){const d=INDUSTRIES[+a.dataset.ind];if(!d)return null;return {img:d.mi||d.img,href:a.getAttribute('href'),html:cap('Industries',d.n,d.t,'See applications →')}}
+    a=el.closest('.pl-link');
+    if(a)return {img:a.dataset.img,href:a.getAttribute('href'),html:cap('Pulse Data',a.querySelector('b').textContent,a.dataset.t,'Open →')};
     a=el.closest('.simple-link');
     if(a){const t=a.querySelector('b').textContent,v=CO[t];if(!v)return null;const img=v.img||v;
       return {img,shot:!!v.shot,href:a.getAttribute('href'),html:cap('Company',t,a.querySelector('span').textContent,'Learn more →')}}
@@ -2422,14 +2480,14 @@ $('#nl').addEventListener('submit',e=>{e.preventDefault();const i=$('#nl input')
 
 /* ---------- Scan cursor over photos (mouse/trackpad only) ---------- */
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){
-  const SEL='.svc,.spot-ph,.why-media,.ps,.pc,.ed-feat .ph,.ed-sm .ph,.mega-feature,.split-ph,.tm-card,.case-feat .ph,.case-sm .ph,.rel-ph,.pd-media,.bk-ph,.its .it,.xrd-gal figure,.pmod-shot,.pqc-shot,.pflow,.tech .ph,.mp .ph,.rec .ph,.eqc-ph,.rc-ph,.fq-help';
+  const SEL='.svc,.spot-ph,.why-media,.ps,.pc,.ed-feat .ph,.ed-sm .ph,.mega-feature,.split-ph,.tm-card,.case-feat,.case-sm,.ed-feat,.ed-sm,.rel,.pd-media,.bk-ph,.its .it,.xrd-gal figure,.pmod-shot,.pqc-shot,.pflow,.tech,.mp,.rec,.eqc-ph,.rc,.fq-help';
   const sc=document.createElement('div');sc.className='scan-cur';sc.setAttribute('aria-hidden','true');
   sc.innerHTML='<i></i><i></i><i></i><i></i><span class="sc-line"></span><b></b><em></em>';document.body.appendChild(sc);
   const tag=$('b',sc),xy=$('em',sc);
   const label=t=>{if(t.matches('.svc'))return t.querySelector('h3').textContent;
     if(t.matches('.spot-ph')){const p=PRODUCTS.find(x=>x.id===curEq);return p?p.name:'Instrument'}
     if(t.matches('.ps'))return 'Step '+t.querySelector('.ps-n').textContent;
-    if(t.matches('.why-media'))return 'Why RohmTek';if(t.matches('.pc'))return 'Specialist';
+    if(t.matches('.why-media'))return 'Why RohmTek';if(t.matches('.pc,.tm-card')){const n=t.querySelector('figcaption b');if(n){const w=n.textContent.trim().split(/\s+/);return w.length>1?w[0][0]+'. '+w.slice(1).join(' '):w[0]}return 'Specialist'}
     if(t.matches('.mega-feature'))return 'RohmTek';
     const q=(el,s)=>{const n=el&&el.querySelector(s);return n&&n.textContent.trim()};
     let v=t.dataset.scan||q(t,'.tag,figcaption,.tm-name,h3')||q(t.closest('a,article,figure,li'),'h3,h4,figcaption,b,strong')||q(t.closest('section'),'.eyebrow');
