@@ -9,7 +9,7 @@ from instruments_data import INSTR
 
 F = 'bruker.html'
 KEEP = ['lineup', 'explore', 'ways', 'compare', 'quote']
-CLAIM = 'RohmTek is the exclusive U.S. distributor for Bruker handheld products.'  # confirmed by the RohmTek team
+CLAIM = 'RohmTek is a Certified Bruker Distributor.'  # confirmed by the RohmTek team
 
 LINE = [  # id, maker+name, category, studio shot, PDP, measures, form factor
     ('tracer', 'Tracer 5g', 'Handheld XRF', 'img/shot-tracer.webp', 'bruker-tracer-5g.html', 'Elements, Na to U', 'Handheld or benchtop stand'),
@@ -42,7 +42,7 @@ rows = [('Type', [l[2] for l in LINE]), ('Measures', [l[5] for l in LINE]), ('Fo
 thead = '<tr><th scope="col"><span class="sr">Spec</span></th>' + ''.join(f'<th scope="col"><a href="{l[4]}">{l[1]}</a></th>' for l in LINE) + '</tr>'
 tbody = ''.join('<tr><th scope="row">' + k + '</th>' + ''.join(f'<td>{v}</td>' for v in vals) + '</tr>' for k, vals in rows)
 
-MAIN = (hero('Bruker', 'Exclusive U.S. distributor',
+MAIN = (hero('Bruker', 'Certified Bruker Distributor',
              'Bruker instruments, <span>through RohmTek.</span>',
              CLAIM + ' Rent, buy or get support for Bruker XRF and FT-IR analyzers from one team in Houston, backed by specialists with hands-on experience.',
              f'<a class="btn" href="#lineup">See the Bruker lineup {ARR}</a><a class="btn ghost" href="#quote" data-qtype="purchase">Ask about buying</a>',
@@ -76,7 +76,7 @@ MAIN = (hero('Bruker', 'Exclusive U.S. distributor',
     <div class="sec-head"><div><span class="eyebrow rv">One partner for Bruker</span><h2 class="h2 rv d1">Rent it, buy it, or get help with it.</h2></div></div>
     <div class="bw">
       <div class="bw-c rv"><b>01</b><h3>Rent</h3><p>Request any Bruker instrument from our fleet. A specialist confirms the setup and calibration before it ships.</p><a class="bw-go" href="#quote" data-qtype="rental">Request a rental →</a></div>
-      <div class="bw-c rv d1"><b>02</b><h3>Buy</h3><p>Buying a new Bruker handheld? Buy it through the exclusive U.S. distributor, with a specialist to help you choose the right setup.</p><a class="bw-go" href="#quote" data-qtype="purchase">Ask about buying →</a></div>
+      <div class="bw-c rv d1"><b>02</b><h3>Buy</h3><p>Buying a new Bruker handheld? Buy it through a Certified Bruker Distributor, with a specialist to help you choose the right setup.</p><a class="bw-go" href="#quote" data-qtype="purchase">Ask about buying →</a></div>
       <div class="bw-c rv d2"><b>03</b><h3>Support</h3><p>Custom calibrations built from your reference materials, method help, and 24/7 troubleshooting for rental equipment.</p><a class="bw-go" href="#quote" data-qtype="support">Get support →</a></div>
     </div>
   </div>
@@ -90,9 +90,9 @@ MAIN = (hero('Bruker', 'Exclusive U.S. distributor',
 </section>
 ''' + slice_quote(F, KEEP))
 
-assert MAIN.count('<h1><small class="eyebrow">Exclusive U.S. distributor</small>') == 1
-MAIN = MAIN.replace('<h1><small class="eyebrow">Exclusive U.S. distributor</small>',
-    '<div class="bk-lock"><img src="img/bruker-logo-white.svg" alt="Bruker"><span>Exclusive U.S. distributor<br>Bruker handhelds</span></div>\n    <h1>', 1)
+assert MAIN.count('<h1><small class="eyebrow">Certified Bruker Distributor</small>') == 1
+MAIN = MAIN.replace('<h1><small class="eyebrow">Certified Bruker Distributor</small>',
+    '<div class="bk-lock"><img src="img/bruker-logo-white.svg" alt="Bruker"><span>Certified<br>Bruker Distributor</span></div>\n    <h1>', 1)
 
 CSS = r'''
 /* ================= Bruker page ================= */
