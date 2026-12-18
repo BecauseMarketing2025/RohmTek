@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sitekit import SITE, build, hero, section_bar, slice_quote, slice_fleet
 
 F = 'pulse.html'
-KEEP = ['modules', 'how', 'fleet', 'quote']
+KEEP = ['modules', 'qc', 'how', 'fleet', 'quote']
 clip = 'data:video/mp4;base64,' + base64.b64encode(open(os.path.join(SITE, 'video', 'pulse-hero.mp4'), 'rb').read()).decode()
 
 MODS = [
@@ -34,32 +34,77 @@ MAIN = (hero('Pulse Data', 'Pulse data delivery',
              'img/starsteer.jpg', video=clip,
              stats=[('52', 'Instruments tracked (sample data)'), ('10', 'Active regions (sample data)'),
                     ('6', 'Modules in one portal'), ('24/7', 'Troubleshooting for rental equipment')], pos='60% 40%')
-        + section_bar([('modules', 'Inside Pulse'), ('how', 'How it works'), ('fleet', 'Fleet map')], ('quote', 'Ask about Pulse'))
+        
+        ).replace('<h1><small class="eyebrow">Pulse data delivery</small>', '<div class="pl-lock"><img src="img/pulse-lockup-tagline-a.png" alt="RohmTek Pulse: data portal for XRF insight" width="1400" height="273"></div>\n    <h1>', 1) + (
+        section_bar([('modules', 'Inside Pulse'), ('qc', 'QC review'), ('how', 'How it works'), ('fleet', 'Fleet map')], ('quote', 'Ask about Pulse'))
         + f'''<section class="sec ab-white" id="modules" data-note>
   <div class="note"><b>Inside Pulse · draft copy</b>Module names come from the Pulse interface; the one-line descriptions are drafts for the Pulse team to confirm.</div>
   <div class="wrap">
     <div class="sec-head"><div><span class="eyebrow rv">Inside Pulse</span><h2 class="h2 rv d1">One portal, from instrument to answer.</h2></div><p class="lede rv d2">Everything your team needs to trust the numbers, in the same place they review them.</p></div>
     <div class="pmod-wrap">
-      <div class="pmod-shot rv"><img src="img/starsteer-2.jpg" alt="Well log data on screen in the Pulse portal" loading="lazy"><span class="tag">Well / Core view</span></div>
+      <div class="pmod-shot rv"><img src="img/pulse-scans.jpg" alt="Pulse Recent Scans screen: each scan listed with depth, mode, a Good, Attention or Rescan QC flag, a message and element ratios" loading="lazy" width="1800" height="1147"><span class="tag">Recent scans</span></div>
       <div class="mods">{mods_html}</div>
     </div>
   </div>
 </section>
+<section class="sec light" id="qc" data-note>
+  <div class="note"><b>QC review · from the Pulse screens</b>Screenshots supplied by RohmTek (sample well data). Copy describes only what the screens show.</div>
+  <div class="wrap pqc">
+    <div class="pqc-t">
+      <span class="eyebrow rv">QC review</span>
+      <h2 class="h2 rv d1">Every scan, checked as it arrives.</h2>
+      <p class="lede rv d2">Pulse flags each reading while the sample is still at the rig, so a bad scan gets fixed before it becomes a bad decision.</p>
+      <ul class="pqc-l rv d2">
+        <li><span class="qf qf-g">Good</span><span class="qf qf-a">Attention</span><span class="qf qf-r">Rescan</span><p>A clear QC status on every scan, with the reason spelled out.</p></li>
+        <li><b>Fix it without rescanning</b><p>Wrong depth or reference? Correct it with a click, no rescan needed.</p></li>
+        <li><b>Notes from the field</b><p>The mudlogger can add a note to any scan, so the office sees what happened and why.</p></li>
+        <li><b>Scan info at a glance</b><p>Time, well, instrument and sample type for every reading, in English or Español.</p></li>
+      </ul>
+    </div>
+    <figure class="pqc-shot rv d1"><img src="img/pulse-scan-detail.jpg" alt="Pulse scan detail: a Rescan flag for high barium, scan info with well and instrument, and a mudlogger note saying the sample is being rewashed" loading="lazy" width="1800" height="1351"></figure>
+  </div>
+</section>
 <section class="sec dark gridded" id="how" data-note>
-  <div class="note"><b>How it works · draft</b>A plain-language flow for review; confirm the steps with the Pulse team.</div>
+  <div class="note"><b>How it works · from the Pulse diagram</b>Scan, check, deliver: the flow diagram supplied by RohmTek. On phones the same three steps show as text.</div>
   <div class="wrap">
-    <div class="sec-head"><div><span class="eyebrow rv">How it works</span><h2 class="h2 rv d1">From the job site to your team.</h2></div></div>
-    <ol class="steps4 rv">
-      <li><b>01</b><span>Measure</span><p>A RohmTek instrument runs in the field or lab, calibrated for your project.</p></li>
-      <li><b>02</b><span>Sync</span><p>Readings and the instrument’s location report to Pulse as they come in.</p></li>
-      <li><b>03</b><span>Check</span><p>QC, reference-material checks and corrections are applied and tracked.</p></li>
-      <li><b>04</b><span>Deliver</span><p>Your team reviews well and core data in one place, and shares or downloads it.</p></li>
+    <div class="sec-head"><div><span class="eyebrow rv">How it works</span><h2 class="h2 rv d1">From the wellsite to your team.</h2></div><p class="lede rv d2 pflow-m">Same instrument, same checks, same data, whichever mudlogging company is on the rig.</p></div>
+    <figure class="pflow rv"><img src="img/pulse-flow.png" alt="" loading="lazy" width="2200" height="1039"></figure>
+    <ol class="pflow-txt">
+      <li><b>01 · Scan</b><span>At the wellsite</span><p>The mudlogger scans cuttings on a rented RohmTek XRF as the well is drilled.</p></li>
+      <li><b>02 · Check</b><span>RohmTek Pulse</span><p>Each scan is checked as it arrives. A bad one is flagged while the sample is still at the rig.</p></li>
+      <li><b>03 · Deliver</b><span>To your team</span><p>Elements and a mineral model, sent automatically while the well is drilling, by email (CSV + LAS) or to Rogii Solo Cloud.</p></li>
     </ol>
   </div>
 </section>
 ''' + slice_fleet(F, KEEP) + '''''' + slice_quote(F, KEEP))
 
 CSS = r'''
+
+/* Pulse brand + screens */
+.pl-lock{margin-bottom:10px}.pl-lock img{height:clamp(52px,6vw,78px);width:auto;display:block}
+.pmod-shot img{object-position:0 0}
+#modules .pmod-shot .tag{top:auto;bottom:14px;background:var(--green);color:#04140a}
+.pflow-m{display:none}
+.pqc{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(28px,5vw,72px);align-items:center}
+.pqc-l{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--grey)}
+.pqc-l li{padding:16px 0;border-bottom:1px solid var(--grey);display:grid;gap:6px}
+.pqc-l b{font:700 17px/1.3 var(--f-display)}
+.pqc-l p{margin:0;color:var(--mute);font-size:15px}
+.pqc-l li:first-child{grid-template-columns:auto auto auto 1fr;align-items:center;column-gap:8px}
+.pqc-l li:first-child p{grid-column:1/-1}
+.qf{font:600 12px/1 var(--f-body);padding:6px 10px;border-radius:999px;color:#0b0f0c;justify-self:start}
+.qf-g{background:#2bc34a}.qf-a{background:#f5a524}.qf-r{background:#e5484d;color:#fff}
+.pqc-shot{margin:0;border-radius:var(--r-lg);overflow:hidden;background:#0d1420;box-shadow:0 30px 60px rgba(0,0,0,.18)}
+.pqc-shot img{display:block;width:100%;height:auto}
+.pflow{margin:0;border-radius:var(--r-lg);overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.pflow img{display:block;width:100%;height:auto}
+.pflow-txt{display:none;list-style:none;margin:0;padding:0;gap:12px}
+.pflow-txt li{border:1px solid rgba(255,255,255,.12);border-radius:var(--r-lg);padding:18px;display:grid;gap:6px}
+.pflow-txt b{font:500 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+.pflow-txt span{font:700 19px/1.2 var(--f-display);color:var(--white)}
+.pflow-txt p{margin:0;color:#b9c0bc;font-size:14.5px}
+@media (max-width:1000px){.pqc{grid-template-columns:1fr}}
+@media (max-width:700px){.pflow{display:none}.pflow-txt{display:grid}.pflow-m{display:block}}
 /* ================= Pulse page ================= */
 .ab-white{background:var(--white)}
 .pmod-wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;align-items:stretch}
