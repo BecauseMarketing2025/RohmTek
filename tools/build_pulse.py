@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sitekit import SITE, build, hero, section_bar, slice_quote, slice_fleet
 
 F = 'pulse.html'
-KEEP = ['modules', 'how', 'fleet', 'login', 'quote']
+KEEP = ['modules', 'how', 'fleet', 'quote']
 clip = 'data:video/mp4;base64,' + base64.b64encode(open(os.path.join(SITE, 'video', 'pulse-hero.mp4'), 'rb').read()).decode()
 
 MODS = [
@@ -30,11 +30,11 @@ mods_html = ''.join(f'<article class="mod rv d{i % 3}"><span class="mod-ic">{ICO
 MAIN = (hero('Pulse Data', 'Pulse data delivery',
              'Your project data, <span>delivered with Pulse.</span>',
              'Track your instruments, check QC and get well and core data your team can trust, all in one portal. Pulse moves data from the job site to your team as it comes in.',
-             '<a class="btn" href="#quote">Ask about Pulse <span class="arr">→</span></a><a class="btn ghost" href="#login">Client login</a>',
+             '<a class="btn" href="#quote">Ask about Pulse <span class="arr">→</span></a>',
              'img/starsteer.jpg', video=clip,
              stats=[('52', 'Instruments tracked (sample data)'), ('10', 'Active regions (sample data)'),
                     ('6', 'Modules in one portal'), ('24/7', 'Troubleshooting for rental equipment')], pos='60% 40%')
-        + section_bar([('modules', 'Inside Pulse'), ('how', 'How it works'), ('fleet', 'Fleet map'), ('login', 'Client login')], ('quote', 'Ask about Pulse'))
+        + section_bar([('modules', 'Inside Pulse'), ('how', 'How it works'), ('fleet', 'Fleet map')], ('quote', 'Ask about Pulse'))
         + f'''<section class="sec ab-white" id="modules" data-note>
   <div class="note"><b>Inside Pulse · draft copy</b>Module names come from the Pulse interface; the one-line descriptions are drafts for the Pulse team to confirm.</div>
   <div class="wrap">
@@ -57,14 +57,7 @@ MAIN = (hero('Pulse Data', 'Pulse data delivery',
     </ol>
   </div>
 </section>
-''' + slice_fleet(F, KEEP) + '''<section class="sec ab-white" id="login" data-note>
-  <div class="note"><b>Client login</b>Point the login button at the live Pulse sign-in address.</div>
-  <div class="wrap">
-    <div class="band rv"><div><h2>Already a Pulse client?</h2><p>Log in to see your fleet, QC and project data. New to Pulse? Ask which rentals and lab programs include it.</p></div>
-      <div class="acts"><a class="btn" href="#login">Log in to Pulse <span class="arr">→</span></a><a class="btn ghost" href="#quote">Ask about Pulse</a></div></div>
-  </div>
-</section>
-''' + slice_quote(F, KEEP))
+''' + slice_fleet(F, KEEP) + '''''' + slice_quote(F, KEEP))
 
 CSS = r'''
 /* ================= Pulse page ================= */
