@@ -123,6 +123,7 @@ p{margin:0}
 .cat-list{display:grid;gap:2px;align-content:start}
 .cat-list button{all:unset;cursor:pointer;padding:11px 14px;border-radius:var(--r);font:500 14.5px/1.2 var(--f-body);color:#d4d8d6;display:flex;justify-content:space-between;gap:8px}
 .cat-list button span{font:400 12px/1.2 var(--f-mono);color:var(--mute-d)}
+.cat-list button.cat-bk{color:var(--green);margin-top:6px;position:relative}.cat-list button.cat-bk::before{content:"";position:absolute;left:14px;right:14px;top:-4px;height:1px;background:rgba(255,255,255,.08)}
 .cat-list button:hover,.cat-list button.on{background:var(--char-2);color:var(--white)}
 .cat-list button.on{box-shadow:inset 2px 0 0 var(--green)}
 .cat-list button:focus-visible{outline:2px solid var(--green)}
@@ -1690,6 +1691,7 @@ section[id],[id].pg-anchor{scroll-margin-top:124px}
           <button data-c="perm">Permeability <span>01</span></button>
           <button data-c="hard">Hardness <span>01</span></button>
           <button data-c="prep">Sample prep <span>01</span></button>
+          <button data-c="bruker" class="cat-bk">Bruker <span>04</span></button>
         </div>
       </div>
       <div>
@@ -2068,7 +2070,7 @@ $$('.mega a').forEach(a=>a.addEventListener('click',closeMega));
 
 /* mega equipment grid */
 function renderMega(c='all'){
-  $('#megaProds').innerHTML=PRODUCTS.map(p=>`<a class="mp ${c!=='all'&&p.cat!==c?'dim':''}" href="${PDP[p.id]||'equipment.html'}" data-pid="${p.id}">
+  $('#megaProds').innerHTML=PRODUCTS.map(p=>`<a class="mp ${c==='bruker'?(p.mfr!=='Bruker'?'dim':''):(c!=='all'&&p.cat!==c?'dim':'')}" href="${PDP[p.id]||'equipment.html'}" data-pid="${p.id}">
     <div class="ph">${pimg(p,p.mfr+' '+p.name)}</div>
     <small>${p.mfr.toUpperCase()}</small><b>${p.name}${b3d(p)}</b></a>`).join('');
   $$('#megaProds a').forEach(a=>a.addEventListener('click',closeMega));
@@ -2086,7 +2088,8 @@ $$('.ind-link').forEach(a=>a.addEventListener('click',()=>selectInd(+a.dataset.i
     ftir:['img/ftir-demo-04.jpg','FT-IR','Benchtop FT-IR for molecular and mineral identification.'],
     perm:['img/tinyperm-lab.webp','Permeability','Portable air permeameters for core, slabs and outcrop.'],
     hard:['img/tiny-perm-06.jpg','Hardness','Portable rebound hardness testing for metals and rock.'],
-    prep:['img/sieve-and-split-2.jpg','Sample prep','Grinding and preparation equipment for XRF and XRD samples.']};
+    prep:['img/sieve-and-split-2.jpg','Sample prep','Grinding and preparation equipment for XRF and XRD samples.'],
+    bruker:['img/xrf-tracer-5.jpg','Bruker instruments','Bruker XRF and FT-IR instruments to rent or buy. RohmTek is a Certified Bruker Distributor.']};
   const CO={'About RohmTek':'img/rt-helmet.jpg','Team & Credentials':'img/kit-2.jpg','Case Studies':'img/starsteer.jpg','Bruker Distributor':{img:'img/bruker-logo.svg',shot:true},
     'Resources':'img/xrf-tracer-3.jpg','Events':'img/kit-6.jpg','FAQ':'img/ey-smiling.jpg','Contact':'img/titan-demo-8.jpg'};
   const cap=(eb,b,p,link)=>`<span class="eyebrow">${eb}</span><b>${b}</b>${p?`<p>${p}</p>`:''}<span class="txt-link">${link}</span>`;
@@ -2095,8 +2098,8 @@ $$('.ind-link').forEach(a=>a.addEventListener('click',()=>selectInd(+a.dataset.i
     if(a){const p=PRODUCTS.find(x=>x.id===a.dataset.pid);if(!p)return null;
       return {img:p.img||p.shot,shot:!p.img,href:a.getAttribute('href'),html:cap(`${p.mfr} · ${p.catL}`,p.name,p.d,'View instrument →')}}
     a=el.closest('#megaCats button[data-c]');
-    if(a){const c=CAT[a.dataset.c];if(!c)return null;const n=PRODUCTS.filter(x=>x.cat===a.dataset.c).length;
-      return {img:c[0],href:'#equipment',html:cap(`${n} instrument${n>1?'s':''}`,c[1],c[2],'Browse the fleet →')}}
+    if(a){const k=a.dataset.c,c=CAT[k];if(!c)return null;const bk=k==='bruker',n=PRODUCTS.filter(x=>bk?x.mfr==='Bruker':x.cat===k).length;
+      return {img:c[0],href:bk?'bruker.html':'#equipment',html:cap(`${n} instrument${n>1?'s':''}`,c[1],c[2],bk?'Explore Bruker →':'Browse the fleet →')}}
     a=el.closest('.tech');
     if(a){const im=a.querySelector('img');return {img:im.getAttribute('src'),href:a.getAttribute('href'),
       html:cap(a.querySelector('code').textContent,a.querySelector('b').textContent,a.querySelector('p').textContent,'Start a lab request →')}}
