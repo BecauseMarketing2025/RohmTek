@@ -1620,6 +1620,14 @@ section[id],[id].pg-anchor{scroll-margin-top:124px}
 @media (max-width:860px){.split{grid-template-columns:1fr}.split.flip .split-ph{order:0}}
 @media (max-width:620px){.steps4{grid-template-columns:1fr}.steps4 li{border-left:0!important;padding-left:0!important}.abnav{top:56px}}
 
+.xrd-gal{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:12px;margin-top:28px}
+.xrd-gal figure{position:relative;margin:0;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:3/4;background:#000}
+.xrd-gal figure:first-child{aspect-ratio:auto}
+.xrd-gal img{width:100%;height:100%;object-fit:cover;display:block}
+.xrd-gal figcaption{position:absolute;left:10px;bottom:10px;font:500 10px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;background:rgba(0,0,0,.72);color:#fff;padding:6px 8px;border-radius:3px}
+@media (max-width:860px){.xrd-gal{grid-template-columns:1fr 1fr}.xrd-gal figure:first-child{grid-column:1/-1;aspect-ratio:16/10}}
+.split-ph img.split-inset{position:absolute;right:14px;bottom:14px;width:26%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:var(--r);border:3px solid var(--white);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+#physical .split-ph img{object-position:60% 50%}
 /* ================= Lab page ================= */
 .ab-white{background:var(--white)}
 .discs{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
@@ -1745,7 +1753,7 @@ section[id],[id].pg-anchor{scroll-margin-top:124px}
         <a class="tech" href="#toc"><div class="ph"><img src="img/toc-leco-crucible.jpg" alt="LECO crucible during TOC analysis" width="1600" height="2400" loading="lazy" decoding="async"><code>TOC</code></div><b>Total Organic Carbon</b><p>Source-rock and organic content screening.</p></a>
         <a class="tech" href="#ftir"><div class="ph"><img src="img/ftir-demo-04.jpg" alt="Benchtop FT-IR spectrometer" width="1600" height="1067" loading="lazy" decoding="async"><code>FT-IR</code></div><b>FT-IR Spectroscopy</b><p>Molecular and mineral identification.</p></a>
         <a class="tech" href="#prep"><div class="ph"><img src="img/sieve-and-split-2.jpg" alt="Technician sieving a sample onto a scale" width="1600" height="1067" loading="lazy" decoding="async"><code>PREP</code></div><b>Sample Preparation</b><p>Sieving, splitting, grinding, pelletizing.</p></a>
-        <a class="tech" href="#physical"><div class="ph"><img src="img/wip-rhob-demo-2.jpg" alt="Analytical balance in density measurement" width="1600" height="1067" loading="lazy" decoding="async"><code>RHOB</code></div><b>Density Measurement</b><p>Bulk density as part of physical property analysis.</p></a>
+        <a class="tech" href="#physical"><div class="ph"><img src="img/wip-rhob-jar.jpg" alt="Gloved hand holding a sample jar with settled sediment for bulk density testing" width="1600" height="1066" loading="lazy" decoding="async"><code>RHOB</code></div><b>Density Measurement</b><p>Bulk density as part of physical property analysis.</p></a>
         <a class="tech" href="#physical"><div class="ph"><img src="img/cst-demo-1.jpg" alt="Beaker of fluid during CST testing" width="1600" height="1067" loading="lazy" decoding="async"><code>CST</code></div><b>Capillary Suction Time</b><p>Fluid compatibility and clay swelling screening.</p></a>
         <a class="tech" href="#micro"><div class="ph"><img src="img/microscope-demo-4.jpg" alt="Geologist examining cuttings under a microscope" width="1600" height="1067" loading="lazy" decoding="async"><code>MICRO</code></div><b>Microscopy &amp; Description</b><p>Core description, thin sections and SEM with elemental mapping.</p></a>
       </div>
@@ -1861,6 +1869,12 @@ section[id],[id].pg-anchor{scroll-margin-top:124px}
     <article class="rv"><h3>Full service clay speciation</h3><p>Multi-step sample preparation methods to isolate, characterize and quantify clays and other amorphous materials.</p></article>
     <article class="rv d1"><h3>Produced materials</h3><p>From geological specimens and ores to metals, thin films, construction materials and chemical compounds, characterized by crystalline structure and composition.</p></article>
   </div>
+  <div class="wrap xrd-gal" aria-label="Inside the XRD lab">
+    <figure class="rv"><img src="img/xrd-d8-10.jpg" alt="Inside a Bruker D8 diffractometer, X-ray tube and detector lit around the sample stage" loading="lazy"><figcaption>Bruker D8</figcaption></figure>
+    <figure class="rv d1"><img src="img/xrd-d8-loaded-sample-05.jpg" alt="Hand placing a powder sample holder onto the D8 sample stage" loading="lazy"><figcaption>Loading a sample</figcaption></figure>
+    <figure class="rv d2"><img src="img/xrd-d2-loaded-sample-04.jpg" alt="Analyst holding a prepared sample holder at the open diffractometer" loading="lazy"><figcaption>Prepared mount</figcaption></figure>
+    <figure class="rv d3"><img src="img/xrd-clay-prep-01.jpg" alt="Clay sample tubes in a rack beside a dispersion probe" loading="lazy"><figcaption>Clay separation</figcaption></figure>
+  </div>
 </section>
 <section class="sec ab-white" id="elemental" data-note>
   <div class="wrap split">
@@ -1870,7 +1884,7 @@ section[id],[id].pg-anchor{scroll-margin-top:124px}
 </section>
 <section class="sec light" id="toc" data-note>
   <div class="wrap split flip">
-    <div class="split-ph rv"><img src="img/toc-leco-crucible.jpg" alt="Crucible for carbon analysis" loading="lazy" width="933" height="1400"><span class="tag">Carbon · Pyrolysis</span></div>
+    <div class="split-ph rv"><img src="img/toc-loading.jpg" alt="A ceramic crucible being loaded into the LECO carbon analyzer under its ring light" loading="lazy"><img class="split-inset" src="img/toc-leco-crucible.jpg" alt="The crucible glowing as the sample combusts" loading="lazy" width="933" height="1400"><span class="tag">Carbon · Pyrolysis</span></div>
     <div class="split-tx rv d1"><span class="eyebrow">Industry standard carbon analysis</span><h2 class="h2">Carbon content, and thermal maturity.</h2><p>Trusted analysis that supports confident interpretation of carbon content and composition, using a LECO C744 Carbon Analyzer in house. Programmed pyrolysis on the Wildcat HAWK assesses hydrocarbon potential and thermal maturity.</p><div class="two-col"><div><span class="chip-k">LECO C744</span><ul class="bul"><li>Total organic carbon (TOC)</li><li>Total inorganic carbon (TIC)</li><li>Total carbon (TC)</li></ul></div><div><span class="chip-k">HAWK programmed pyrolysis</span><ul class="bul"><li>Volatile hydrocarbons (S1, δS1, δS2)</li><li>Remaining generative potential (S2)</li><li>Thermal maturity (Tmax)</li></ul></div></div></div>
   </div>
 </section>
@@ -1882,7 +1896,7 @@ section[id],[id].pg-anchor{scroll-margin-top:124px}
 </section>
 <section class="sec light" id="physical" data-note>
   <div class="wrap split flip">
-    <div class="split-ph rv"><img src="img/wip-rhob-demo-2.jpg" alt="Analytical balance during a density measurement" loading="lazy" width="1600" height="1067"><span class="tag">Physical properties</span></div>
+    <div class="split-ph rv"><img src="img/wip-rhob-tech.jpg" alt="Lab technician holding sample jars over a water bath during a bulk density measurement" loading="lazy"><span class="tag">Physical properties</span></div>
     <div class="split-tx rv d1"><span class="eyebrow">When chemistry alone is not enough</span><h2 class="h2">Physical property analysis.</h2><p>From particle size and permeability and porosity to hardness and density, we measure how materials behave, not just what they are made of.</p><div class="chips"><span>Permeability &amp; porosity</span><span>Hardness</span><span>Particle size analysis (PSA)</span><span>Bulk density</span><span>Capillary suction time</span></div></div>
   </div>
 </section>

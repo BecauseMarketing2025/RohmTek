@@ -20,10 +20,11 @@ disc_html = ''.join(
     for i, (t, a, cs) in enumerate(DISC))
 
 
-def split(id_, cls, img, alt, tag, eyebrow, h2, body, extra='', flip=False):
+def split(id_, cls, img, alt, tag, eyebrow, h2, body, extra='', flip=False, inset=None):
+    ins = f'<img class="split-inset" src="{inset[0]}" alt="{inset[1]}" loading="lazy">' if inset else ''
     return f'''<section class="sec {cls}" id="{id_}" data-note>
   <div class="wrap split{' flip' if flip else ''}">
-    <div class="split-ph rv"><img src="{img}" alt="{alt}" loading="lazy"><span class="tag">{tag}</span></div>
+    <div class="split-ph rv"><img src="{img}" alt="{alt}" loading="lazy">{ins}<span class="tag">{tag}</span></div>
     <div class="split-tx rv d1"><span class="eyebrow">{eyebrow}</span><h2 class="h2">{h2}</h2>{body}{extra}</div>
   </div>
 </section>
@@ -45,6 +46,12 @@ XRD = f'''<section class="sec dark gridded" id="xrd" data-note>
     <article class="rv"><h3>Full service clay speciation</h3><p>Multi-step sample preparation methods to isolate, characterize and quantify clays and other amorphous materials.</p></article>
     <article class="rv d1"><h3>Produced materials</h3><p>From geological specimens and ores to metals, thin films, construction materials and chemical compounds, characterized by crystalline structure and composition.</p></article>
   </div>
+  <div class="wrap xrd-gal" aria-label="Inside the XRD lab">
+    <figure class="rv"><img src="img/xrd-d8-10.jpg" alt="Inside a Bruker D8 diffractometer, X-ray tube and detector lit around the sample stage" loading="lazy"><figcaption>Bruker D8</figcaption></figure>
+    <figure class="rv d1"><img src="img/xrd-d8-loaded-sample-05.jpg" alt="Hand placing a powder sample holder onto the D8 sample stage" loading="lazy"><figcaption>Loading a sample</figcaption></figure>
+    <figure class="rv d2"><img src="img/xrd-d2-loaded-sample-04.jpg" alt="Analyst holding a prepared sample holder at the open diffractometer" loading="lazy"><figcaption>Prepared mount</figcaption></figure>
+    <figure class="rv d3"><img src="img/xrd-clay-prep-01.jpg" alt="Clay sample tubes in a rack beside a dispersion probe" loading="lazy"><figcaption>Clay separation</figcaption></figure>
+  </div>
 </section>
 '''
 
@@ -53,16 +60,16 @@ ELEM = split('elemental', 'ab-white', 'img/xrf-pressed-pellet-01.jpg', 'Pressing
              '<p>We determine elemental assemblages and concentrations in fluids, powders and solid materials including rock, ore, metals and other inorganic materials.</p>',
              '<div class="modes"><div><b>Commercially focused</b><p>Automated processes reduce the cost per analysis and turnaround time for programs on a budget.</p></div><div><b>Research grade</b><p>Specialized and custom calibrations and methods for high-end datasets when precision and accuracy matter.</p></div></div>'
              '<span class="chip-k">Range of services</span><div class="chips"><span>pXRF</span><span>ED-XRF</span><span>ICP-MS</span><span>ICP-OES</span><span>CHNS/O</span><span>Ion chromatography</span><span>Combustion elemental analysis</span></div>')
-TOC = split('toc', 'light', 'img/toc-leco-crucible.jpg', 'Crucible for carbon analysis', 'Carbon · Pyrolysis', 'Industry standard carbon analysis',
+TOC = split('toc', 'light', 'img/toc-loading.jpg', 'A ceramic crucible being loaded into the LECO carbon analyzer under its ring light', 'Carbon · Pyrolysis', 'Industry standard carbon analysis',
             'Carbon content, and thermal maturity.',
             '<p>Trusted analysis that supports confident interpretation of carbon content and composition, using a LECO C744 Carbon Analyzer in house. Programmed pyrolysis on the Wildcat HAWK assesses hydrocarbon potential and thermal maturity.</p>',
             '<div class="two-col"><div><span class="chip-k">LECO C744</span><ul class="bul"><li>Total organic carbon (TOC)</li><li>Total inorganic carbon (TIC)</li><li>Total carbon (TC)</li></ul></div>'
-            '<div><span class="chip-k">HAWK programmed pyrolysis</span><ul class="bul"><li>Volatile hydrocarbons (S1, δS1, δS2)</li><li>Remaining generative potential (S2)</li><li>Thermal maturity (Tmax)</li></ul></div></div>', flip=True)
+            '<div><span class="chip-k">HAWK programmed pyrolysis</span><ul class="bul"><li>Volatile hydrocarbons (S1, δS1, δS2)</li><li>Remaining generative potential (S2)</li><li>Thermal maturity (Tmax)</li></ul></div></div>', flip=True, inset=('img/toc-leco-crucible.jpg', 'The crucible glowing as the sample combusts'))
 FTIR = split('ftir', 'ab-white', 'img/ftir-demo-10.jpg', 'Benchtop FT-IR spectrometer', 'FT-IR', 'Quality',
              'Accurate FT-IR for quality assurance.',
              '<p>Fourier transform infrared spectroscopy identifies chemical compounds for quality assurance, quantification and verification of raw materials across industrial applications.</p>'
              '<p>Our R&amp;D team develops custom FT-IR libraries for material identification, complementing inorganic and organic techniques for faster, more reproducible datasets.</p>')
-PHYS = split('physical', 'light', 'img/wip-rhob-demo-2.jpg', 'Analytical balance during a density measurement', 'Physical properties', 'When chemistry alone is not enough',
+PHYS = split('physical', 'light', 'img/wip-rhob-tech.jpg', 'Lab technician holding sample jars over a water bath during a bulk density measurement', 'Physical properties', 'When chemistry alone is not enough',
              'Physical property analysis.',
              '<p>From particle size and permeability and porosity to hardness and density, we measure how materials behave, not just what they are made of.</p>',
              '<div class="chips"><span>Permeability &amp; porosity</span><span>Hardness</span><span>Particle size analysis (PSA)</span><span>Bulk density</span><span>Capillary suction time</span></div>', flip=True)
@@ -141,6 +148,14 @@ MAIN = (hero('Laboratory Services', 'Laboratory services',
 ''' + XRD + ELEM + TOC + FTIR + PHYS + MICRO + PREP + EXPERT + PROCESS + FAQ + slice_quote(F, KEEP))
 
 CSS = r'''
+.xrd-gal{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:12px;margin-top:28px}
+.xrd-gal figure{position:relative;margin:0;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:3/4;background:#000}
+.xrd-gal figure:first-child{aspect-ratio:auto}
+.xrd-gal img{width:100%;height:100%;object-fit:cover;display:block}
+.xrd-gal figcaption{position:absolute;left:10px;bottom:10px;font:500 10px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;background:rgba(0,0,0,.72);color:#fff;padding:6px 8px;border-radius:3px}
+@media (max-width:860px){.xrd-gal{grid-template-columns:1fr 1fr}.xrd-gal figure:first-child{grid-column:1/-1;aspect-ratio:16/10}}
+.split-ph img.split-inset{position:absolute;right:14px;bottom:14px;width:26%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:var(--r);border:3px solid var(--white);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+#physical .split-ph img{object-position:60% 50%}
 /* ================= Lab page ================= */
 .ab-white{background:var(--white)}
 .discs{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
