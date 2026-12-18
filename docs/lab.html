@@ -1145,7 +1145,7 @@ dialog.bio .eqd-ph img.use{object-position:50% 25%}
 
 /* ===== Scan cursor: the hero's HUD frame follows the mouse over photos ===== */
 @media (hover:hover) and (pointer:fine){
-  .svc,.spot-ph,.why-media,.ps,.pc,.ed-feat .ph,.ed-sm .ph,.mega-feature{cursor:none}
+  .svc,.spot-ph,.why-media,.ps,.pc,.ed-feat .ph,.ed-sm .ph,.mega-feature,.split-ph,.tm-card,.case-feat .ph,.case-sm .ph,.rel-ph,.pd-media,.bk-ph,.its .it,.xrd-gal figure,.pmod-shot,.pqc-shot,.pflow,.tech .ph,.mp .ph,.rec .ph,.eqc-ph,.rc-ph,.fq-help{cursor:none}
 }
 .scan-cur{position:fixed;left:0;top:0;width:82px;height:60px;margin:-30px 0 0 -41px;pointer-events:none;z-index:300;opacity:0;transform:translate(-200px,-200px);transition:opacity .2s;background:rgba(35,191,37,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
 .scan-cur.on{opacity:1}
@@ -1428,6 +1428,68 @@ html,body{overflow-x:clip}
   .js .rv{opacity:1;transform:none}
   .hero-media img{transform:none!important}
 }
+
+/* ===== Accessibility widget + modes ===== */
+.a11y{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:90;font-family:var(--f-body)}
+.a11y-fab{width:58px;height:58px;border-radius:50%;border:3px solid #fff;background:var(--green);color:#04140a;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.12);transition:transform .2s var(--ease)}
+.a11y-fab:hover{transform:scale(1.06)}
+.a11y-fab svg{width:30px;height:30px}
+.a11y-min{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;border:2px solid #fff;background:var(--ink);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.a11y-min svg,.a11y-pill svg.pl{width:11px;height:11px}
+.a11y-pill{display:none;align-items:center;gap:8px;height:44px;padding:0 14px 0 12px;border-radius:99px 0 0 99px;border:3px solid #fff;border-right:0;background:var(--green);color:#04140a;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.a11y-pill svg{width:22px;height:22px}
+.a11y.is-min{right:0}
+.a11y.is-min .a11y-fab,.a11y.is-min .a11y-min{display:none}
+.a11y.is-min .a11y-pill{display:flex}
+.a11y-panel{position:absolute;right:0;bottom:72px;width:min(360px,calc(100vw - 32px));max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);overflow:auto;overscroll-behavior:contain;background:#fff;color:var(--ink);border:3px solid var(--green);border-radius:18px;padding:18px 16px 14px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.a11y-panel[hidden]{display:none}
+.a11y-hd{display:flex;align-items:center;gap:12px}
+.a11y-hd .ic{width:42px;height:42px;border-radius:50%;background:var(--green);color:#04140a;display:grid;place-items:center;flex:none}
+.a11y-hd .ic svg{width:24px;height:24px}
+.a11y-hd h2{font:700 21px/1.1 var(--f-display);margin:0;letter-spacing:-.01em}
+.a11y-x{margin-left:auto;width:40px;height:40px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);font:400 24px/1 var(--f-body);cursor:pointer;display:grid;place-items:center}
+.a11y-x:hover{background:var(--grey)}
+.a11y-sub{margin:8px 2px 12px;font-size:14px;color:#3d4240}
+.a11y-opts{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.a11y-opt{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--paper);border:2px solid var(--grey);border-radius:12px;padding:11px 12px 11px 14px;cursor:pointer;color:var(--ink);font:inherit}
+.a11y-opt:hover{border-color:var(--grey-2)}
+.a11y-opt b{display:block;font:700 15px/1.25 var(--f-display)}
+.a11y-opt small{display:block;font-size:12.5px;line-height:1.35;color:#4a4f4d;margin-top:2px}
+.a11y-opt .st{margin-left:auto;flex:none;min-width:44px;text-align:center;font:700 12px/1 var(--f-body);padding:7px 10px;border-radius:99px;background:var(--grey);color:#3d4240}
+.a11y-opt[aria-checked="true"]{border-color:var(--green);background:#effaef}
+.a11y-opt[aria-checked="true"] .st{background:var(--green);color:#04140a}
+.a11y-reset{width:100%;margin-top:12px;height:46px;border-radius:99px;border:0;background:var(--ink);color:#fff;font:700 15px/1 var(--f-display);cursor:pointer}
+.a11y-reset:hover{background:#262b29}
+.a11y-note{margin:10px 2px 0;font-size:12px;color:#4a4f4d}
+.a11y :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (max-width:560px){.a11y-fab{width:52px;height:52px}.a11y-fab svg{width:27px;height:27px}.a11y-panel{bottom:66px}}
+
+/* Bigger text */
+html.a11y-big body{zoom:1.15}
+html.a11y-big .a11y{zoom:.8696}
+@media (max-width:700px){html.a11y-big body{zoom:1.1}html.a11y-big .a11y{zoom:.9091}}
+html.a11y-big .scan-cur{display:none!important}
+/* High contrast */
+html.a11y-contrast{--mute:#1f2221;--mute-d:#f2f4f3;--grey-2:#6d716f;--line-d:rgba(255,255,255,.45);--green-ink:#0a540c}
+html.a11y-contrast .light :is(p,li,dd,small,figcaption,label),html.a11y-contrast .sec:not(.dark) :is(p,li,dd,small){color:#000!important}
+html.a11y-contrast .dark :is(p,li,dd,small,figcaption,label),html.a11y-contrast .hdr :is(a,button),html.a11y-contrast footer :is(p,li,a,small){color:#fff!important}
+html.a11y-contrast :is(.btn,.a11y-opt){border-width:2px}
+html.a11y-contrast img,html.a11y-contrast video{filter:contrast(1.12)}
+/* Stop animations */
+html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+html.a11y-still .rv{opacity:1!important;transform:none!important}
+html.a11y-still .hero-media img{transform:none!important}
+html.a11y-still .scan-cur .sc-line{display:none}
+/* Highlight links */
+html.a11y-links :is(a,button):not(.a11y *){text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:3px!important}
+html.a11y-links :is(a,button):not(.a11y *):not(.logo){outline:2px dashed var(--green);outline-offset:2px}
+/* Easy-read font */
+html.a11y-font body :not(svg):not(svg *):not(.a11y-x){font-family:Verdana,Tahoma,"Segoe UI",Arial,sans-serif!important;letter-spacing:.02em!important;word-spacing:.08em!important}
+html.a11y-font :is(p,li,dd){line-height:1.75!important}
+/* Big cursor */
+html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M5 3l0 32 9-8 6 14 6-3-6-13 12 0z' fill='%23000' stroke='%23fff' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 5 3,auto!important}
+html.a11y-cursor :is(a,button,label,summary,[role=button],[role=switch]),html.a11y-cursor :is(a,button,label,summary) *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M5 3l0 32 9-8 6 14 6-3-6-13 12 0z' fill='%23000' stroke='%23fff' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 5 3,pointer!important}
+html.a11y-cursor .scan-cur{display:none!important}
 
 /* ===== What we do: five tall pillar cards (replaces the bento sizing) ===== */
 .bento.pillars{display:grid;grid-template-columns:repeat(5,1fr)!important;grid-template-rows:1fr!important;grid-auto-rows:1fr;gap:14px;height:clamp(420px,calc(100svh - var(--proof-h,0px) - 330px),600px)}
@@ -2075,7 +2137,7 @@ section[id],[id].pg-anchor{scroll-margin-top:124px}
 <script>
 document.documentElement.classList.add('js');
 const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('a11y-still');
 /* start at the top unless the link targets a section (some viewers keep the previous page's scroll position) */
 if(!location.hash){try{history.scrollRestoration='manual'}catch(e){}let moved=false;['wheel','touchstart','keydown','pointerdown','click','hashchange'].forEach(ev=>addEventListener(ev,()=>{moved=true},{once:true,passive:true,capture:true}));
   const toTop=()=>{if(!moved)scrollTo(0,0)};toTop();addEventListener('load',toTop);setTimeout(toTop,350);setTimeout(toTop,900)}
@@ -2422,7 +2484,7 @@ $('#nl').addEventListener('submit',e=>{e.preventDefault();const i=$('#nl input')
 
 /* ---------- Scan cursor over photos (mouse/trackpad only) ---------- */
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){
-  const SEL='.svc,.spot-ph,.why-media,.ps,.pc,.ed-feat .ph,.ed-sm .ph,.mega-feature';
+  const SEL='.svc,.spot-ph,.why-media,.ps,.pc,.ed-feat .ph,.ed-sm .ph,.mega-feature,.split-ph,.tm-card,.case-feat .ph,.case-sm .ph,.rel-ph,.pd-media,.bk-ph,.its .it,.xrd-gal figure,.pmod-shot,.pqc-shot,.pflow,.tech .ph,.mp .ph,.rec .ph,.eqc-ph,.rc-ph,.fq-help';
   const sc=document.createElement('div');sc.className='scan-cur';sc.setAttribute('aria-hidden','true');
   sc.innerHTML='<i></i><i></i><i></i><i></i><span class="sc-line"></span><b></b><em></em>';document.body.appendChild(sc);
   const tag=$('b',sc),xy=$('em',sc);
@@ -2430,7 +2492,11 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
     if(t.matches('.spot-ph')){const p=PRODUCTS.find(x=>x.id===curEq);return p?p.name:'Instrument'}
     if(t.matches('.ps'))return 'Step '+t.querySelector('.ps-n').textContent;
     if(t.matches('.why-media'))return 'Why RohmTek';if(t.matches('.pc'))return 'Specialist';
-    if(t.matches('.mega-feature'))return 'RohmTek';return 'Guide'};
+    if(t.matches('.mega-feature'))return 'RohmTek';
+    const q=(el,s)=>{const n=el&&el.querySelector(s);return n&&n.textContent.trim()};
+    let v=t.dataset.scan||q(t,'.tag,figcaption,.tm-name,h3')||q(t.closest('a,article,figure,li'),'h3,h4,figcaption,b,strong')||q(t.closest('section'),'.eyebrow');
+    if(!v){const im=t.querySelector('img');v=im&&im.alt?im.alt.split(/[,.:;(]/)[0]:'RohmTek'}
+    v=v.replace(/\s+/g,' ').trim();return v.length>26?v.slice(0,24).trim()+'…':v};
   let tx=-200,ty=-200,x=-200,y=-200,run=false,cur=null;
   const loop=()=>{x+=(tx-x)*.28;y+=(ty-y)*.28;sc.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
     if(Math.abs(tx-x)+Math.abs(ty-y)>.3||cur)requestAnimationFrame(loop);else run=false};
@@ -2443,6 +2509,50 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
   },{passive:true});
   document.addEventListener('pointerleave',()=>{cur=null;sc.classList.remove('on')});
 }
+
+/* ---------- Accessibility widget (settings saved on this device) ---------- */
+(function(){
+  const KEY='rt-a11y',root=document.documentElement,ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="3.6" r="1.9" fill="currentColor" stroke="none"/><path d="M11 7.5v6.2h5.4l2.6 5.3"/><path d="M11 10.4h5"/><path d="M8 10.6a5.6 5.6 0 1 0 7.9 6.6"/></svg>';
+  const OPTS=[['big','Bigger text','Makes words and buttons larger'],['contrast','High contrast','Stronger colors and darker text'],
+    ['still','Stop animations','Pauses moving pictures, videos and slides'],['links','Highlight links','Underlines every link and button'],
+    ['font','Easy-read font','Plain letters with more spacing'],['cursor','Big cursor','A larger mouse pointer']];
+  let st={on:[],min:false};try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+  const w=document.createElement('div');w.className='a11y'+(st.min?' is-min':'');
+  w.innerHTML=`<section class="a11y-panel" id="a11yPanel" role="dialog" aria-labelledby="a11yT" hidden>
+    <div class="a11y-hd"><span class="ic">${ICON}</span><h2 id="a11yT">Accessibility</h2><button class="a11y-x" type="button" aria-label="Close accessibility options">×</button></div>
+    <p class="a11y-sub">Make the site easier to see, read and use.</p>
+    <ul class="a11y-opts">${OPTS.map(([k,t,d])=>`<li><button class="a11y-opt" type="button" role="switch" aria-checked="false" data-k="${k}"><span><b>${t}</b><small>${d}</small></span><span class="st" aria-hidden="true">Off</span></button></li>`).join('')}</ul>
+    <button class="a11y-reset" type="button">Reset all</button>
+    <p class="a11y-note">Your choices are saved on this device.</p>
+  </section>
+  <button class="a11y-fab" type="button" aria-label="Accessibility options" aria-expanded="false" aria-controls="a11yPanel">${ICON}</button>
+  <button class="a11y-min" type="button" aria-label="Minimize accessibility button"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  <button class="a11y-pill" type="button" aria-label="Show accessibility button"><svg class="pl" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6 2v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>${ICON}</button>`;
+  document.body.appendChild(w);
+  const panel=w.querySelector('.a11y-panel'),fab=w.querySelector('.a11y-fab'),pill=w.querySelector('.a11y-pill');
+  let heroPausedByUs=root.classList.contains('a11y-still')&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stillFx=on=>{
+    document.querySelectorAll('video').forEach(v=>{if(on){if(!v.paused){v.pause();v.dataset.a11yPaused='1'}}else if(v.dataset.a11yPaused){delete v.dataset.a11yPaused;v.play().catch(()=>{})}});
+    try{if(typeof pBtn!=='undefined'&&pBtn){if(on&&!userPaused){pBtn.click();heroPausedByUs=true}else if(!on&&heroPausedByUs&&userPaused){pBtn.click();heroPausedByUs=false}}}catch(e){}
+  };
+  const apply=()=>{
+    OPTS.forEach(([k])=>root.classList.toggle('a11y-'+k,st.on.includes(k)));
+    w.querySelectorAll('.a11y-opt').forEach(b=>{const on=st.on.includes(b.dataset.k);b.setAttribute('aria-checked',on);b.querySelector('.st').textContent=on?'On':'Off'});
+  };
+  apply();if(st.on.includes('still'))stillFx(true);
+  const open=()=>{panel.hidden=false;fab.setAttribute('aria-expanded','true');panel.querySelector('.a11y-x').focus()};
+  const close=(back=true)=>{if(panel.hidden)return;panel.hidden=true;fab.setAttribute('aria-expanded','false');if(back)fab.focus()};
+  fab.addEventListener('click',()=>panel.hidden?open():close());
+  w.querySelector('.a11y-x').addEventListener('click',()=>close());
+  w.querySelector('.a11y-min').addEventListener('click',()=>{close(false);st.min=true;save();w.classList.add('is-min');pill.focus()});
+  pill.addEventListener('click',()=>{st.min=false;save();w.classList.remove('is-min');fab.focus()});
+  w.querySelectorAll('.a11y-opt').forEach(b=>b.addEventListener('click',()=>{
+    const k=b.dataset.k,on=!st.on.includes(k);st.on=on?[...st.on,k]:st.on.filter(x=>x!==k);save();apply();if(k==='still')stillFx(on)}));
+  w.querySelector('.a11y-reset').addEventListener('click',()=>{const was=st.on.includes('still');st.on=[];save();apply();if(was)stillFx(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)close()});
+  document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!w.contains(e.target))close(false)});
+})();
 
 /* ---------- Reveal on scroll (visible at rest if JS/observer fails) ---------- */
 
