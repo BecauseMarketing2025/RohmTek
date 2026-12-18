@@ -20,7 +20,7 @@ def cut(a, b, s=src):
     return s[i:j]
 
 
-KEEP = {'top', 'story', 'journey', 'team', 'cases', 'events', 'resources', 'faq', 'quote'}
+KEEP = {'top', 'story', 'name', 'journey', 'team', 'cases', 'events', 'resources', 'faq', 'quote'}
 
 
 def relink(html):
@@ -164,7 +164,7 @@ events_html = ''.join(
     f'<a class="ev-go" href="#quote">Book a meeting <span aria-hidden="true">→</span></a></div></article>'
     for i, (m, d, t, n, c, v, bo) in enumerate(EVENTS))
 
-NAV = [('story', 'Our story'), ('journey', 'Journey'), ('team', 'Team & credentials'), ('cases', 'Case studies'), ('events', 'Events'),
+NAV = [('story', 'Our story'), ('name', 'Our name'), ('journey', 'Journey'), ('team', 'Team & credentials'), ('cases', 'Case studies'), ('events', 'Events'),
        ('resources', 'Resources'), ('faq', 'FAQ'), ('quote', 'Contact')]
 nav_html = ''.join(f'<a href="#{i}">{t}</a>' for i, t in NAV)
 
@@ -199,6 +199,28 @@ MAIN = f'''<main id="top">
       <div class="ab-dm-k"><span class="eyebrow">A common culture</span><b>DO MORE</b></div>
       <div class="ab-dm-t"><p>Our founding team instilled a concept that has permeated RohmTek: the Do More mentality. The strength of the company is our team. We are advocates for our clients and for the analytical techniques we employ, so we never settle for “good enough.”</p>
         <blockquote>“We believe that in every aspect of our business it is our job to ask ‘how can we do more?’”<cite>Nathan Ganser · CEO &amp; Co-founder</cite></blockquote></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OUR NAME ============ -->
+<section class="sec light ab-name" id="name" data-note>
+  <div class="note"><b>Our name · etymology</b>Meaning from the “Our Name” section of rohmtek.com/about-us (Roam-Tech + the ohm, with a nod to the founders). Pronunciation (“Rome”) confirmed by the client.</div>
+  <div class="wrap">
+    <div class="an-top">
+      <div><span class="eyebrow rv">Our name</span><h2 class="h2 rv d1">Say it like <span class="an-hl">“Rome.”</span></h2>
+        <p class="an-say rv d2"><b>Rohm·Tek</b><span>/rōm·tek/</span><em>Rhymes with roam. Not “rah-um.”</em></p></div>
+      <div class="rv d2"><p class="lede">RohmTek is named for its portable analytical technologies, “Roam-Tech,” employing the ohm: the SI measurement of resistance in physics.</p>
+        <p>It is also a nod to the rebellious nature of the founding team, who left big-brand legacy labs to build RohmTek.</p></div>
+    </div>
+    <div class="an-eq" role="list">
+      <div class="an-part rv" role="listitem"><span class="an-n">01</span><b>Roam</b><p>Portable analytical technology that goes where the samples are.</p></div>
+      <span class="an-op" aria-hidden="true">+</span>
+      <div class="an-part rv d1" role="listitem"><span class="an-n">02</span><b>Ohm <i>Ω</i></b><p>The SI unit of resistance in physics.</p></div>
+      <span class="an-op" aria-hidden="true">+</span>
+      <div class="an-part rv d2" role="listitem"><span class="an-n">03</span><b>Resistance</b><p>A founding team that left legacy labs to build something of its own.</p></div>
+      <span class="an-op" aria-hidden="true">=</span>
+      <div class="an-part an-res rv d3" role="listitem"><span class="an-n">Say “Rome-Tek”</span><b>RohmTek</b><p>The right tools, the right data, the right support.</p></div>
     </div>
   </div>
 </section>
@@ -287,6 +309,26 @@ section[id]{scroll-margin-top:124px}
 .abnav .abnav-cta:hover{background:#2fd131;color:#04140a}
 /* story */
 .ab-story{background:var(--white)}
+.ab-name{background:var(--paper)}
+.an-top{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:end}
+.an-hl{color:var(--green)}
+.an-say{margin-top:20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;font-size:15px}
+.an-say b{font:700 20px/1 var(--f-display)}
+.an-say span{font:500 14px/1 var(--f-mono);color:var(--ink);background:var(--white);border:1px solid var(--grey);border-radius:999px;padding:6px 10px}
+.an-say em{font-style:normal;color:var(--mute)}
+.an-eq{margin-top:clamp(36px,6vh,64px);display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1.15fr;align-items:stretch;gap:12px}
+.an-part{background:var(--white);border:1px solid var(--grey);border-radius:var(--r-lg);padding:24px 22px 26px;display:flex;flex-direction:column;gap:10px}
+.an-n{font:500 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.an-part b{font:700 26px/1.1 var(--f-display);letter-spacing:-.01em}
+.an-part b i{font-style:normal;color:var(--green)}
+.an-part p{color:var(--mute);font-size:14.5px;margin:0}
+.an-op{align-self:center;font:300 30px/1 var(--f-display);color:var(--green)}
+.an-res{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.an-res .an-n{color:var(--green)}
+.an-res p{color:#c9cfcc}
+@media (max-width:1000px){.an-eq{grid-template-columns:1fr 1fr}.an-op{display:none}.an-top{grid-template-columns:1fr}}
+@media (max-width:560px){.an-eq{grid-template-columns:1fr}}
+
 .ab-intro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:end}
 .ab-intro .h2{max-width:14ch}
 .ab-intro-r{display:grid;gap:16px}
