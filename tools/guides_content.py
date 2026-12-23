@@ -70,7 +70,7 @@ XRF = dict(
 <li><b>Portable benchtop, closed-beam:</b> the <a href="bruker-ctx.html">Bruker CTX</a> measures small or prepared samples inside a sealed chamber. Its closed-beam design suits facilities with strict rules on open-beam XRF.</li>
 </ul>
 <p>Also check spot size (a 3 mm spot helps with small parts, welds and inclusions; 8 mm averages over more material), environmental sealing for dust and humidity, battery life for long field days, and how data leaves the instrument (USB, software export, or a portal).</p>
-<figure class="ar-fig"><img src="img/xrf-vanta-demo-02.jpg" alt="Olympus Vanta M handheld XRF analyzer in use"><figcaption>Handheld analyzers trade some flexibility for speed and portability in the field.</figcaption></figure>'''),
+<figure class="ar-fig"><img src="img/xrf-vanta-demo-04.jpg" alt="Olympus Vanta M handheld XRF analyzer mounted in its 50 kV workstation"><figcaption>A handheld analyzer can also work at the bench: here, an Olympus Vanta M in its workstation.</figcaption></figure>'''),
         ('compare', 'XRF analyzers in the RohmTek rental fleet', '''
 <p>The table below summarizes published specifications for the XRF analyzers we rent. Full specifications, applications and FAQs are on each instrument page, and you can <a href="equipment.html#equipment">compare up to three instruments side by side</a>.</p>
 <div class="ar-tbl" role="region" aria-label="XRF analyzer comparison" tabindex="0"><table>
