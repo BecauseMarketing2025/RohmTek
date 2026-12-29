@@ -1408,7 +1408,8 @@ body{margin:0}
 .rail .ri.on::before{transform:scaleX(1)}
 .rail .ri:hover{transform:translateY(-2px)}
 .rail .ri .th{width:60px;height:60px;border-radius:6px;background:radial-gradient(circle at 50% 44%,#fff 0,#f3f3f1 50%,#e2e2df 100%)}
-.rail .ri .th img{object-fit:contain;width:86%;height:86%;mix-blend-mode:multiply}
+.rail .ri .th img{object-fit:contain;width:86%;height:86%} /* no blend modes in swipeable rows: iPhone Safari drops the scroll */
+.rail img,.recs img,.fs img{mix-blend-mode:normal!important}
 .rail .ri small{font-size:9.5px;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rail .ri b{font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rail .ri .bf{display:none}

@@ -1408,7 +1408,8 @@ body{margin:0}
 .rail .ri.on::before{transform:scaleX(1)}
 .rail .ri:hover{transform:translateY(-2px)}
 .rail .ri .th{width:60px;height:60px;border-radius:6px;background:radial-gradient(circle at 50% 44%,#fff 0,#f3f3f1 50%,#e2e2df 100%)}
-.rail .ri .th img{object-fit:contain;width:86%;height:86%;mix-blend-mode:multiply}
+.rail .ri .th img{object-fit:contain;width:86%;height:86%} /* no blend modes in swipeable rows: iPhone Safari drops the scroll */
+.rail img,.recs img,.fs img{mix-blend-mode:normal!important}
 .rail .ri small{font-size:9.5px;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rail .ri b{font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rail .ri .bf{display:none}
@@ -1733,7 +1734,7 @@ html.loose{scroll-snap-type:none}
 .home .why{flex:1;display:flex;flex-direction:column;gap:14px;min-width:0}
 .home .why>div:last-child{display:contents}
 .home .why-title{order:1;position:static;padding:0;background:none}
-.home .why-media{order:2;flex:1 1 180px;min-height:180px;height:auto}
+.home .why-media{touch-action:pan-y;-webkit-user-select:none;user-select:none;order:2;flex:1 1 180px;min-height:180px;height:auto}
 .home .why-list{order:3;flex:none}.home .why .mdots{order:4}
 .home .why-item{flex:0 0 100%;padding:0;border:0;gap:8px;opacity:1;align-content:start}
 .home .why-item h3{font-size:22px}.home .why-item p{font-size:15px;line-height:1.5}
@@ -3483,6 +3484,15 @@ if(document.body.classList.contains('home'))(()=>{
     c.addEventListener('scroll',sync,{passive:true});mq.addEventListener('change',()=>{k=-1;sync()});sync()};
   dots($('.pillars'),$$('.pillars>.svc'));
   dots($('#whyList'),whyItems,n=>{wio.disconnect();whySet(n)});
+  /* swiping the photo moves the items too */
+  {const ph=$('#whyMedia'),li=$('#whyList');let id=null,x0=0,s0=0,dx=0,t0=0;
+    ph.addEventListener('pointerdown',e=>{if(!mq.matches||!e.isPrimary||e.button)return;id=e.pointerId;x0=e.clientX;s0=li.scrollLeft;dx=0;t0=e.timeStamp});
+    ph.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;dx=e.clientX-x0;if(Math.abs(dx)<6)return;li.style.scrollSnapType='none';li.scrollLeft=s0-dx});
+    const end=e=>{if(e.pointerId!==id)return;id=null;if(Math.abs(dx)<6)return;
+      const w=whyItems[1].offsetLeft-whyItems[0].offsetLeft,from=Math.round(s0/w),fast=Math.abs(dx)>24&&e.timeStamp-t0<350;
+      const to=Math.max(0,Math.min(whyItems.length-1,Math.abs(dx)>w*.3||fast?from-Math.sign(dx):from));
+      li.scrollTo({left:to*w,behavior:reduce?'auto':'smooth'});setTimeout(()=>{if(id===null)li.style.scrollSnapType=''},reduce?0:600)};
+    ph.addEventListener('pointerup',end);ph.addEventListener('pointercancel',end);ph.addEventListener('dragstart',e=>e.preventDefault())}
   dots($('#procStage'),psEls);
   dots($('.team-cards'),$$('.team-cards>.pc'));
   /* the browser bar grows and shrinks: once scrolling rests, size strips to the height really showing and hold position */
