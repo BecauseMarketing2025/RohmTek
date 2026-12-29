@@ -344,7 +344,7 @@ MAIN = f'''<main id="top">
 
 <!-- ============ CATALOG ============ -->
 <section class="cat-sec" id="equipment" data-note>
-  <div class="note"><b>Catalog · replaces the Booqable shop</b>All 9 instruments from the current shop. Tick "Compare" on up to 3 cards to open a side-by-side table. Filter, search, sort and set rental dates (they carry into the request form). "Help me choose" opens the finder as an overlay; its results can filter this grid. Cards open a details box with specs and, for the Tracer, the 3D model.</div>
+  <div class="note"><b>Catalog · replaces the Booqable shop</b>Every instrument on the current rental list. Tick "Compare" on up to 3 cards to open a side-by-side table. Filter, search, sort and set rental dates (they carry into the request form). "Help me choose" opens the finder as an overlay; its results can filter this grid. Cards open a details box with specs and, for the Tracer, the 3D model.</div>
   <div class="wrap cat-promo">{bruker_strip}</div>
   <div class="cat-bar"><div class="wrap">
     {filters}

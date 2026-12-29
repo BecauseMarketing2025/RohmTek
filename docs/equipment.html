@@ -303,6 +303,7 @@ p{margin:0}
 /* ---------- Equipment ---------- */
 .eq-tools{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:28px}
 .filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip[hidden],#megaCats button[hidden]{display:none!important}
 .chip{all:unset;cursor:pointer;padding:10px 16px;border-radius:99px;border:1px solid var(--grey-2);font:500 14px/1 var(--f-body);color:var(--ink);transition:all .2s}
 .chip:hover{border-color:var(--ink)}
 .chip.on{background:var(--ink);color:var(--white);border-color:var(--ink)}
@@ -1999,7 +2000,7 @@ dialog.fd-dlg::backdrop{background:rgba(0,0,0,.6)}
 
 <!-- ============ CATALOG ============ -->
 <section class="cat-sec" id="equipment" data-note>
-  <div class="note"><b>Catalog · replaces the Booqable shop</b>All 9 instruments from the current shop. Tick "Compare" on up to 3 cards to open a side-by-side table. Filter, search, sort and set rental dates (they carry into the request form). "Help me choose" opens the finder as an overlay; its results can filter this grid. Cards open a details box with specs and, for the Tracer, the 3D model.</div>
+  <div class="note"><b>Catalog · replaces the Booqable shop</b>Every instrument on the current rental list. Tick "Compare" on up to 3 cards to open a side-by-side table. Filter, search, sort and set rental dates (they carry into the request form). "Help me choose" opens the finder as an overlay; its results can filter this grid. Cards open a details box with specs and, for the Tracer, the 3D model.</div>
   <div class="wrap cat-promo"><a class="fd-promo rv" href="bruker.html"><span class="fp-tag"><img src="img/bruker-logo-white.svg" alt="Bruker"></span><span class="fp-tx">RohmTek is a Certified Bruker Distributor.</span><span class="fp-go">Explore Bruker <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
   <div class="cat-bar"><div class="wrap">
     <div class="filters" role="group" aria-label="Filter by type" id="filters">
