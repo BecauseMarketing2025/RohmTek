@@ -19,6 +19,7 @@ Do this in **RohmTek's Google account**, not an agency account. Then there is no
 
 ## Everyday use
 
+- Open the page from the **Admin** link (lock icon) at the very top of the website.
 - **Add, Edit, Hide, Remove** and the arrows change the list on your screen. Nothing reaches the website until **Save to website**.
 - **Tags**: "New" and "Available for purchase" are ready to use, or type your own. Up to 3 per product.
 - **Earlier versions** keeps the last 50 saves. Restore puts one back on the website right away.

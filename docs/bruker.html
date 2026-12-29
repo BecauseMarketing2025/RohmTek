@@ -80,7 +80,8 @@ p{margin:0}
 .utility .u-left,.utility .u-right{display:flex;gap:22px;align-items:center;white-space:nowrap}
 .utility .pill{border:1px solid var(--line-d);padding:5px 10px;border-radius:99px;color:var(--white)}
 .utility .pill b{color:var(--green);font-weight:600}
-@media (max-width:760px){.utility .u-left span.hide-sm{display:none}.utility .u-right a:not(.pill){display:none}}
+@media (max-width:760px){.utility .u-left span.hide-sm{display:none}.utility .u-right a:not(.pill):not(.u-admin){display:none}}
+.utility .u-admin{display:inline-flex;align-items:center;gap:6px;min-height:36px}
 @media (max-width:440px){.utility .u-left a:nth-child(2){display:none}}
 
 .hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(0,0,0,.0);transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
@@ -1803,6 +1804,7 @@ section[id],[id].pg-anchor{scroll-margin-top:124px}
     <div class="u-right">
       <a href="resources.html">Resources</a>
       <a href="index.html#about">Careers</a>
+      <a class="u-admin" href="admin.html" rel="nofollow" aria-label="Admin sign-in for RohmTek staff"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Admin</a>
     </div>
   </div>
 </div>
