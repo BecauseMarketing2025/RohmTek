@@ -125,7 +125,7 @@ def img_pass(page, eager_from, eager_to):
 # Builders slice shared parts from it, so they read it through home_source(), which drops that shell.
 HOME_OPEN = ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
              '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n')
-HOME_MID, HOME_CLOSE = '\n</head>\n<body>\n', '\n</body>\n</html>\n'
+HOME_MID, HOME_CLOSE = '\n</head>\n<body class="home">\n', '\n</body>\n</html>\n'
 
 
 def home_source(site):

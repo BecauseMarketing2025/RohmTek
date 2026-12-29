@@ -512,6 +512,7 @@ footer{background:var(--black);color:var(--mute-d);font-size:14px}
 /* ---------- Quote list toast + design notes ---------- */
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,140%);background:var(--ink);color:var(--white);padding:12px 12px 12px 18px;border-radius:var(--r-lg);display:flex;gap:16px;align-items:center;z-index:65;box-shadow:0 18px 50px rgba(0,0,0,.35);transition:transform .45s var(--ease);font-size:14px;max-width:calc(100vw - 32px)}
 .toast.show{transform:translate(-50%,0)}
+:is(.toast,.qbar,.cmp-tray):not(.show){visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
 .toast b{color:var(--green)}
 /* pill styling, matching the request bar on the equipment page */
 .toast{border-radius:99px;padding:7px 7px 7px 12px;border:1px solid var(--line-d);gap:14px}
@@ -589,6 +590,7 @@ body:has(.cmp-tray.show) .to-top{bottom:calc(96px + env(safe-area-inset-bottom,0
 /* ---------- Review bar: design notes + client feedback ---------- */
 .review-bar{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:66;display:flex;gap:8px}
 .review-bar .notes-btn{position:static}
+@media (max-width:860px){#notesBtn{display:none}}
 .notes-on .fb-btn i{background:var(--grey-2)}
 .fb-on .fb-btn{background:var(--ink);color:var(--white);border-color:var(--ink)}
 .fb-on .fb-btn i{background:var(--green)}
@@ -1485,6 +1487,12 @@ input[type="date"]::-webkit-date-and-time-value{text-align:left;margin:0}
 .a11y-reset{width:100%;margin-top:12px;height:46px;border-radius:99px;border:0;background:var(--ink);color:#fff;font:700 15px/1 var(--f-display);cursor:pointer}
 .a11y-reset:hover{background:#262b29}
 .a11y-note{margin:10px 2px 0;font-size:12px;color:#4a4f4d}
+.a11y.in-bar{position:static;zoom:1!important}
+.a11y.in-bar .a11y-fab,.a11y.in-bar.is-min .a11y-fab{display:grid;width:44px;height:44px;border:0;border-radius:var(--r);box-shadow:none}
+.a11y.in-bar .a11y-fab svg{width:25px;height:25px}
+.a11y.in-bar .a11y-min,.a11y.in-bar .a11y-pill{display:none}
+.a11y.in-bar .a11y-panel{left:auto;right:max(16px,env(safe-area-inset-right,0px));top:calc(100% + 8px);bottom:auto;max-height:calc(100svh - 96px)}
+body:has(.a11y.in-bar) .review-bar{left:max(16px,env(safe-area-inset-left,0px))}
 .a11y :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @media (max-width:560px){.a11y{bottom:calc(14px + env(safe-area-inset-bottom,0px))}.a11y-fab{width:52px;height:52px}.a11y-fab svg{width:27px;height:27px}.a11y-panel{bottom:66px}.review-bar{left:calc(max(16px,env(safe-area-inset-left,0px)) + 66px)}}
 
@@ -2293,6 +2301,8 @@ function openDrawer(){drawer.classList.add('show');drawer.setAttribute('aria-hid
 function closeDrawer(){drawer.classList.remove('show');drawer.setAttribute('aria-hidden','true');document.body.style.overflow=''}
 $('#burger').addEventListener('click',openDrawer);$('#drawerClose').addEventListener('click',closeDrawer);
 $$('#drawer a').forEach(a=>a.addEventListener('click',closeDrawer));
+/* one menu group open at a time */
+{const gs=$$('#drawer details');gs.forEach(g=>g.addEventListener('toggle',()=>{if(g.open)gs.forEach(o=>{if(o!==g)o.open=false})}))}
 /* instruments in the menus open that instrument in the equipment spotlight */
 /* menu instrument links open the instrument pages */
 /* smooth scroll to a section; snapping pauses so it can't pull the page back mid-scroll */
@@ -2548,7 +2558,9 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
   <button class="a11y-fab" type="button" aria-label="Accessibility options" aria-expanded="false" aria-controls="a11yPanel">${ICON}</button>
   <button class="a11y-min" type="button" aria-label="Minimize accessibility button"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
   <button class="a11y-pill" type="button" aria-label="Show accessibility button"><svg class="pl" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6 2v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>${ICON}</button>`;
-  document.body.appendChild(w);
+  const bar=document.querySelector('.hdr-cta'),burger=document.getElementById('burger'),mqBar=matchMedia('(max-width:1100px)');
+  const place=()=>{if(mqBar.matches&&bar&&burger){bar.insertBefore(w,burger);w.classList.add('in-bar')}else{document.body.appendChild(w);w.classList.remove('in-bar')}};
+  place();mqBar.addEventListener('change',place);
   const panel=w.querySelector('.a11y-panel'),fab=w.querySelector('.a11y-fab'),pill=w.querySelector('.a11y-pill');
   let heroPausedByUs=root.classList.contains('a11y-still')&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
   const stillFx=on=>{
@@ -2712,6 +2724,7 @@ function paintSteps(){const f=flow(),n=f.length;
     if(stepsOl.children.length!==n||[...stepsOl.children].some((li,i)=>li.dataset.k!==f[i]))
       stepsOl.innerHTML=f.map((k,i)=>`<li data-k="${k}"><b>${String(i+1).padStart(2,'0')}</b><span>${QK(k).q}</span><em></em></li>`).join('');
     [...stepsOl.children].forEach((li,i)=>{li.classList.toggle('on',i===step);li.classList.toggle('done',i<step||step===n);li.querySelector('em').innerHTML=stepSum(f[i])})}
+  $('#finder').dataset.v=step===n?'result':f[step];
   if(hl)hl.textContent=adv?'Answer a few questions.':hlTxt;
   paintStrip();restBg()}
 const bindBack=()=>{const b=$('.fd-back',card);b&&b.addEventListener('click',()=>{step--;delete A[flow()[step]];go(true)})};
@@ -2973,6 +2986,41 @@ setTimeout(()=>rv.forEach(el=>el.classList.add('in')),6000);
       window.scrollTo({top:nx.getBoundingClientRect().top+scrollY,behavior:reduce?'auto':'smooth'});
       const done=()=>{html.style.scrollSnapType=prev;nx.setAttribute('tabindex','-1');nx.focus({preventScroll:true})};
       if('onscrollend' in window)addEventListener('scrollend',done,{once:true});else setTimeout(done,900)})})})();
+/* ---------- Homepage on phones: one strip per screen ---------- */
+if($('#procStage')&&$('.pillars'))document.body.classList.add('home');
+if(document.body.classList.contains('home'))(()=>{
+  const H=document.documentElement,mq=matchMedia('(max-width:860px)'),S=$$('main>section'),final=$('.final');
+  /* position dots under the sideways carousels */
+  const dots=(c,items,on)=>{const d=document.createElement('div');d.className='mdots';d.setAttribute('aria-hidden','true');d.innerHTML=items.map(()=>'<i></i>').join('');c.after(d);let k=-1;
+    const sync=()=>{if(!mq.matches)return;const x=c.scrollLeft,end=x+c.clientWidth>=c.scrollWidth-4,b0=items[0].offsetLeft;
+      let n=0,bd=1e9;items.forEach((it,i)=>{const q=Math.abs(it.offsetLeft-b0-x);if(q<bd){bd=q;n=i}});if(end&&x>4)n=items.length-1;
+      if(n===k)return;k=n;[...d.children].forEach((i,j)=>i.classList.toggle('on',j===n));on&&on(n)};
+    c.addEventListener('scroll',sync,{passive:true});mq.addEventListener('change',()=>{k=-1;sync()});sync()};
+  dots($('.pillars'),$$('.pillars>.svc'));
+  dots($('#whyList'),whyItems,n=>{wio.disconnect();whySet(n)});
+  dots($('#procStage'),psEls);
+  dots($('.team-cards'),$$('.team-cards>.pc'));
+  /* the browser bar grows and shrinks: once scrolling rests, size strips to the height really showing and hold position */
+  const room=()=>{const p=document.createElement('div');p.style.cssText='position:fixed;visibility:hidden;height:100svh;width:1px';document.body.append(p);const v=p.offsetHeight;p.remove();
+    H.classList.toggle('fit-s',mq.matches&&v<656);H.classList.toggle('fit-l',mq.matches&&v>=760)};
+  room();let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;room()}});
+  let h=0,touch=false,t;
+  const loose=()=>H.classList.toggle('loose',mq.matches&&S.some(s=>s.offsetHeight>(s.classList.contains('hero')?h-30:h)+3));
+  const fit=()=>{
+    if(!mq.matches){H.style.removeProperty('--mvh');H.classList.remove('loose');h=0;return}
+    if(touch||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName))return;
+    document.body.classList.toggle('at-end',final.getBoundingClientRect().top<innerHeight*.5);
+    if(Math.abs(innerHeight-h)<2)return;
+    let cur=null,bd=1e9;S.forEach(s=>{const q=Math.abs(s.getBoundingClientRect().top);if(q<bd){bd=q;cur=s}});
+    const hold=scrollY>60&&bd<innerHeight*.3;
+    h=innerHeight;H.style.setProperty('--mvh',h+'px');loose();
+    if(hold&&!H.classList.contains('loose'))scrollTo({top:cur.getBoundingClientRect().top+scrollY,behavior:'instant'})};
+  const later=()=>{clearTimeout(t);t=setTimeout(fit,140)};
+  addEventListener('scroll',later,{passive:true});addEventListener('resize',later);
+  addEventListener('touchstart',()=>{touch=true},{passive:true});['touchend','touchcancel'].forEach(e=>addEventListener(e,()=>{touch=false;later()},{passive:true}));
+  const ro=new ResizeObserver(()=>{if(h)loose()});S.forEach(s=>ro.observe(s));
+  fit();
+})();
 
 /* ---------- Inner page ---------- */
 if(typeof selectInd!=='function')window.selectInd=function(){}; /* industries panel lives on the homepage */
