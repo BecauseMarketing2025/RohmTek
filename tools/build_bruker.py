@@ -90,8 +90,8 @@ MAIN = (hero('Bruker', 'Certified Bruker Distributor',
 </section>
 ''' + slice_quote(F, KEEP))
 
-assert MAIN.count('<h1><small class="eyebrow">Certified Bruker Distributor</small>') == 1
-MAIN = MAIN.replace('<h1><small class="eyebrow">Certified Bruker Distributor</small>',
+assert MAIN.count('<h1><small class="eyebrow">Certified Bruker Distributor</small> ') == 1
+MAIN = MAIN.replace('<h1><small class="eyebrow">Certified Bruker Distributor</small> ',
     '<div class="bk-lock"><img src="img/bruker-logo-white.svg" alt="Bruker"><span>Certified<br>Bruker Distributor</span></div>\n    <h1>', 1)
 
 CSS = r'''
@@ -174,5 +174,5 @@ JS = r'''
 })();
 '''
 
-build(F, 'Bruker Instruments | RohmTek', 'Bruker handheld XRF, benchtop XRF and FT-IR analyzers from RohmTek: rent, buy or get support from one team in Houston.',
+build(F, 'Bruker XRF & FT-IR Analyzers: Rent or Buy | RohmTek', 'Bruker handheld XRF, benchtop XRF and FT-IR analyzers from RohmTek: rent, buy or get support from one team in Houston.',
       KEEP, MAIN, CSS, JS)

@@ -82,5 +82,5 @@ CSS = r'''
 @media (max-width:620px){.its{grid-template-columns:1fr}}
 '''
 
-build(F, 'Industries Served | RohmTek', 'Analytical instruments, lab services and interpretation for oil and gas, mining, geothermal, CCS, metals, agriculture, art and archaeology, battery and semiconductor.',
+build(F, 'Industries: Oil & Gas, Mining, Geothermal & More | RohmTek', 'Analytical instruments, lab services and data interpretation for oil and gas, mining, geothermal, carbon capture, metals, agriculture, art and more.',
       KEEP, MAIN, CSS)

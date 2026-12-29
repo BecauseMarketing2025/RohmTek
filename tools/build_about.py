@@ -175,7 +175,7 @@ MAIN = f'''<main id="top">
   <div class="abh-bg" aria-hidden="true"><img src="img/rt-helmet.jpg" alt=""></div>
   <div class="wrap abh-in">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">About RohmTek</span></nav>
-    <h1><small class="eyebrow">About RohmTek</small>Scientists, technologists and <span>field-tested</span> problem solvers.</h1>
+    <h1><small class="eyebrow">About RohmTek</small> Scientists, technologists and <span>field-tested</span> problem solvers.</h1>
     <p class="lede">Trusted by clients, researchers, contractors and institutions when results matter most. We make data generation easy, and make sure it holds up.</p>
     <div class="abh-ctas"><a class="btn" href="#team">Meet the team <span class="arr">→</span></a><a class="btn ghost" href="#quote">Talk to a specialist</a></div>
     <div class="ab-stats">{stats_html}</div>
@@ -456,11 +456,12 @@ section[id]{scroll-margin-top:124px}
 @media (max-width:860px){.tm-lead .tm-card,.tm-lead .tm-card:nth-child(-n+3){grid-column:auto;aspect-ratio:4/4.8}.tm-lead .tm-card:first-child{grid-column:1/-1;aspect-ratio:4/3.4}.tm-lead .tm-card.tm-phimg{aspect-ratio:auto}.tm-card.tm-phimg figcaption{padding:0 14px 14px}}
 @media (max-width:560px){.tm-grid.tm-rest{grid-template-columns:1fr}}
 @media (max-width:560px){.tm-lead .tm-card:not(:first-child){aspect-ratio:3/4.7}.tm-lead .tm-card img{object-position:50% 12%}.tm-lead .tm-card em{display:none}.tm-lead .tm-card:nth-child(n+2) b{font-size:17px}.tm-lead .tm-card:nth-child(n+2) span{font-size:12.5px;line-height:1.35}}
+@media (max-width:360px){.tm-lead .tm-card:not(:first-child):not(.tm-phimg){aspect-ratio:3/5.6}.tm-lead .tm-card:nth-child(n+2) small{font-size:9.5px;letter-spacing:.02em;overflow-wrap:anywhere}}
 @media (max-width:860px){.ab-intro{grid-template-columns:1fr}.ab-vals{grid-template-columns:1fr}.ab-domore{grid-template-columns:1fr}.tm-grid{grid-template-columns:1fr 1fr}.tm-grid:not(.tm-rest) .tm-card:first-child{grid-column:1/-1;aspect-ratio:4/3.4}}
 @media (max-width:620px){.jr{grid-template-columns:1fr}.case-sm{grid-template-columns:1fr}.case-sm .ph{aspect-ratio:16/9}.tm-grid{gap:10px}.tm-card b{font-size:18px}.tm-card figcaption{left:14px;right:14px;bottom:14px}.abnav{top:56px}}
 '''
 
-head = re.sub(r'<!--seo-->.*?<!--/seo-->', lambda _m: seo.head_tags('/about.html', 'About RohmTek | Scientists Behind the Data', 'RohmTek is a team of scientists, technologists and field-tested problem solvers making analytical data generation easy: instrument rentals, lab services and expert support from Houston.', [seo.crumbs_ld(MAIN, seo.url('/about.html'))]), head, count=1, flags=re.S)
+head = re.sub(r'<!--seo-->.*?<!--/seo-->', lambda _m: seo.head_tags('/about.html', 'About RohmTek | Scientists Behind the Data', 'Meet RohmTek: scientists, technologists and problem solvers in Houston providing analytical instrument rentals, lab services and data interpretation.', [seo.crumbs_ld(MAIN, seo.url('/about.html'))]), head, count=1, flags=re.S)
 page = ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
         + head + PAGE_CSS + '\n.abh h1>small.eyebrow{display:flex;margin:-14px 0 14px}\n</style>\n</head><body>\n'
         + chrome_top + MAIN + footer

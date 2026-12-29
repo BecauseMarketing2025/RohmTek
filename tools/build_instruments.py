@@ -10,7 +10,7 @@ from instruments_data import INSTR
 
 # ---------- homepage product data ----------
 prods = {}
-for m in re.finditer(r"\{id:'(\w+)',mfr:'(.*?)',name:'(.*?)',cat:'(\w+)',catL:'(.*?)',img:'(.*?)',d:'(.*?)'", SRC):
+for m in re.finditer(r"\{id:'(\w+)',mfr:'(.*?)',name:'(.*?)',cat:'(\w+)',catL:'(.*?)',img:'([^']*)'(?:,pos:'[^']*')?,d:'(.*?)'", SRC):
     pid, mfr, name, cat, catL, img, d = m.groups()
     prods[pid] = dict(id=pid, mfr=mfr, name=name, cat=cat, catL=catL, img=img, d=d)
 shots = dict(re.findall(r"(\w+):'(img/shot-[\w-]+\.webp)'", SRC[SRC.index('const SHOTS='):SRC.index('const SHOTS=') + 600]))
@@ -21,6 +21,17 @@ ORDER = [p for p in ['tracer', 'titan', 'vanta', 'alpha', 'ctx', 'niton', 'tinyp
 assert len(ORDER) == 9 and set(INSTR) == set(ORDER), (ORDER, list(INSTR))
 XRF = {'tracer', 'titan', 'ctx', 'vanta', 'niton'}
 esc = lambda s: s.replace('&', '&amp;')
+TITLE = {'tracer': ': Handheld XRF', 'titan': ': Handheld XRF', 'vanta': ': Handheld XRF', 'ctx': ': Portable Benchtop XRF', 'tinyperm': ': Permeameter', 'equotip': ': Hardness Tester'}
+# search descriptions, cut from the page copy so they end on a full sentence
+META = {
+    'titan': 'Rent the Bruker S1 Titan, a rugged 3.3 lb handheld XRF analyzer for scrap sorting, positive material identification (PMI), manufacturing QA and mining.',
+    'tracer': 'Rent the Bruker Tracer 5g, a research-grade handheld XRF with advanced filtering, a high-resolution SDD and customizable method development.',
+    'alpha': 'Rent the Bruker Alpha II, a portable FT-IR system for materials verification, polymer analysis and chemical identification in small or mobile workspaces.',
+    'vanta': 'Rent the Olympus Vanta M, a rugged handheld XRF for mining, scrap, manufacturing QA and environmental fieldwork in heat, cold, moisture and dust.',
+    'tinyperm': 'Rent the NER TinyPerm3 to measure permeability and fracture aperture in the field or on core samples, with wireless data logging. No lab setup required.',
+    'niton': 'Rent the Thermo Niton XL3t GOLDD+, a rugged handheld XRF for alloy identification, gold karat verification and elemental screening in the field.',
+    'equotip': 'Rent the Proceq Equotip Piccolo 2, a handheld hardness tester for weld inspection, material verification and mechanical QA in the field.',
+}
 
 
 def page(pid):
@@ -55,11 +66,11 @@ def page(pid):
     placeholder = '<div class="note"><b>MM 400 · placeholder copy</b>The MM 400 has no page on rohmtek.com yet; specs, applications and FAQ answers marked in brackets need approval.</div>' if pid == 'mm400' else ''
 
     main = f'''<section class="pdh" data-note>
-  <div class="note"><b>Instrument page · {p["name"]}</b>Copy and specs from rohmtek.com/equipment-rentals/{c["slug"]}/ (same URL slug, so search rankings carry over). Request-only: no prices or cart.</div>
+  <div class="note"><b>Instrument page · {p["name"]}</b>Copy and specs from the current rohmtek.com page, whose address redirects here at launch. Request-only: no prices or cart.</div>
   <div class="wrap pdh-in">
     <div class="pdh-tx">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="equipment.html">Equipment rentals</a><span aria-hidden="true">/</span><span aria-current="page">{p["name"]}</span></nav>
-      <h1><small class="eyebrow">{p["mfr"]} · {esc(p["catL"])}</small>{p["name"]}</h1>
+      <h1><small class="eyebrow">{p["mfr"]} · {esc(p["catL"])}</small> {p["name"]}</h1>
       <p class="pd-tag">{c["tag"]}</p>
       <p class="pd-desc">{c["desc"]}</p>
       <dl class="pd-key">{keyhtml}</dl>
@@ -107,12 +118,12 @@ def page(pid):
   </div>
 </section>
 ''' + slice_quote(fname, ['overview', 'specs', 'apps', 'ifaq', 'related'])
-    _path = f'/equipment-rentals/{c["slug"]}/'   # same URL as the current rohmtek.com page
+    _path = '/' + fname   # the old /equipment-rentals/<slug>/ address redirects here (tools/redirects.py)
     _img = re.search(r'img/shot-[^"]+', main)
     _prod = seo.ld({'@type': 'Product', 'name': f'{p["mfr"]} {p["name"]}', 'brand': {'@type': 'Brand', 'name': p['mfr']},
                     'category': p['catL'], 'description': seo.trim_desc(c['desc'], 300), 'url': seo.url(_path),
                     'image': seo.url('/' + _img.group(0)) if _img else seo.url(seo.OG_IMAGE)})
-    build(fname, f'{p["mfr"]} {p["name"]} Rental | RohmTek', esc(c['desc'])[:300], ['overview', 'specs', 'apps', 'ifaq', 'related'], main, CSS, JS, path=_path, extra_ld=[_prod])
+    build(fname, f'{p["mfr"]} {p["name"]} Rental{TITLE.get(pid, "")} | RohmTek', META.get(pid, esc(c['desc'])), ['overview', 'specs', 'apps', 'ifaq', 'related'], main, CSS, JS, path=_path, extra_ld=[_prod])
 
 
 JS = r'''

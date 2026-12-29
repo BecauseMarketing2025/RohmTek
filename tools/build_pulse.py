@@ -2,13 +2,13 @@
 step descriptions are drafts (flagged in the design notes) for RohmTek to confirm.
     python3 -I tools/build_pulse.py
 """
-import base64, os, sys
+import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sitekit import SITE, build, hero, section_bar, slice_quote, slice_fleet
 
 F = 'pulse.html'
 KEEP = ['modules', 'qc', 'how', 'fleet', 'quote']
-clip = 'data:video/mp4;base64,' + base64.b64encode(open(os.path.join(SITE, 'video', 'pulse-hero.mp4'), 'rb').read()).decode()
+clip = 'video/pulse-hero.mp4'
 
 MODS = [
     ('Fleet', 'See where each RohmTek instrument last reported and what it is working on.'),
@@ -35,7 +35,7 @@ MAIN = (hero('Pulse Data', 'Pulse data delivery',
              stats=[('52', 'Instruments tracked (sample data)'), ('10', 'Active regions (sample data)'),
                     ('6', 'Modules in one portal'), ('24/7', 'Troubleshooting for rental equipment')], pos='60% 40%')
         
-        ).replace('<h1><small class="eyebrow">Pulse data delivery</small>', '<div class="pl-lock"><img src="img/pulse-lockup-tagline-a.png" alt="RohmTek Pulse: data portal for XRF insight" width="1400" height="273"></div>\n    <h1>', 1) + (
+        ).replace('<h1><small class="eyebrow">Pulse data delivery</small> ', '<div class="pl-lock"><img src="img/pulse-lockup-tagline-a.png" alt="RohmTek Pulse: data portal for XRF insight" width="1400" height="273"></div>\n    <h1>', 1) + (
         section_bar([('modules', 'Inside Pulse'), ('qc', 'QC review'), ('how', 'How it works'), ('fleet', 'Fleet map')], ('quote', 'Ask about Pulse'))
         + f'''<section class="sec ab-white" id="modules" data-note>
   <div class="note"><b>Inside Pulse · draft copy</b>Module names come from the Pulse interface; the one-line descriptions are drafts for the Pulse team to confirm.</div>
@@ -122,5 +122,5 @@ CSS = r'''
 @media (max-width:560px){.mods{grid-template-columns:1fr}}
 '''
 
-build(F, 'Pulse Data Delivery | RohmTek', 'Pulse is RohmTek’s client portal: track instruments, check QC and get well and core data your team can trust, all in one place.',
+build(F, 'Pulse: XRF & Well Data Delivery Platform | RohmTek', 'Pulse is RohmTek’s client portal: track instruments, check QC and get well and core data your team can trust, all in one place.',
       KEEP, MAIN, CSS, keep_blocks=('pulse',))

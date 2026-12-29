@@ -8,7 +8,7 @@ SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 today = datetime.date.today().isoformat()
 urls = []
 for f in sorted(os.listdir(SITE)):
-    if not f.endswith('.html') or f.startswith('_') or f == 'tracer-viewer.html':
+    if not f.endswith('.html') or f.startswith('_') or f in ('tracer-viewer.html', '404.html'):
         continue
     m = re.search(r'<link rel="canonical" href="([^"]+)"', open(os.path.join(SITE, f), encoding='utf-8').read())
     if m:

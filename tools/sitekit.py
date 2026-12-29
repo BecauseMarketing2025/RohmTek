@@ -34,7 +34,7 @@ def section_bar(items, cta=('quote', 'Request a quote')):
 
 
 def hero(crumb, eyebrow, h1, lede, ctas, img, stats=None, video=None, pos='60% 45%'):
-    media = (f'<video class="pgh-vid" src="{video}" poster="{img}" muted playsinline autoplay preload="auto"></video><img src="{img}" alt="">' if video
+    media = (f'<video class="pgh-vid" src="{video}" poster="{img}" muted playsinline autoplay preload="metadata"></video><img src="{img}" alt="">' if video
              else f'<img src="{img}" alt="">')
     st = ''
     if stats:
@@ -43,7 +43,7 @@ def hero(crumb, eyebrow, h1, lede, ctas, img, stats=None, video=None, pos='60% 4
   <div class="abh-bg" aria-hidden="true" style="--pos:{pos}">{media}</div>
   <div class="wrap abh-in">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">{crumb}</span></nav>
-    <h1><small class="eyebrow">{eyebrow}</small>{h1}</h1>
+    <h1><small class="eyebrow">{eyebrow}</small> {h1}</h1>
     <p class="lede">{lede}</p>
     <div class="abh-ctas">{ctas}</div>
     {st}

@@ -100,9 +100,6 @@ def page(g):
     p = os.path.join(SITE, g['slug']); s = open(p, encoding='utf-8').read()
     w, h = seo.DIMS[g['img']]
     s = s.replace('<meta property="og:type" content="website">', f'<meta property="og:type" content="article"><meta property="article:published_time" content="{UPDATED_ISO}">', 1)
-    s = re.sub(r'(<meta property="og:image" content=")[^"]+(">)<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
-               lambda m: f'{m.group(1)}{seo.url("/" + g["img"])}{m.group(2)}<meta property="og:image:width" content="{w}"><meta property="og:image:height" content="{h}">', s, count=1)
-    s = re.sub(r'(<meta name="twitter:image" content=")[^"]+', lambda m: m.group(1) + seo.url('/' + g['img']), s, count=1)
     open(p, 'w', encoding='utf-8').write(s)
     print('  ', g['slug'], words(g), 'words')
 

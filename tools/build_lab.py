@@ -191,5 +191,5 @@ CSS = r'''
 @media (max-width:620px){.discs,.ex3,.modes,.two-col{grid-template-columns:1fr}.award{flex-direction:column;align-items:flex-start}}
 '''
 
-build(F, 'Laboratory Services: XRD, XRF, TOC & FT-IR | RohmTek', 'Elemental, mineralogical, organic and petrophysical lab services from RohmTek’s Houston lab: XRD, XRF, TOC, pyrolysis, FT-IR, microscopy and expert interpretation.',
+build(F, 'Laboratory Services: XRD, XRF, TOC & FT-IR | RohmTek', 'Send samples to RohmTek’s Houston lab for XRD, XRF, TOC, pyrolysis, FT-IR and microscopy, with interpretation from the scientists who run them.',
       KEEP, MAIN, CSS)

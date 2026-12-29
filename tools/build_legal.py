@@ -71,7 +71,7 @@ def page(fname, title, h1, intro, sections, other, note):
   </div>
 </div>
 '''
-    build(fname, f'{title} | RohmTek', f'RohmTek {h1.lower()}: last updated {UPDATED}.', ids, main, CSS, JS)
+    build(fname, f'{title} | RohmTek', {'privacy-policy.html': 'How RohmTek collects, uses and protects personal information when you visit our website or contact us about rentals and lab services.', 'terms-of-use.html': 'The terms that govern your access to and use of the RohmTek website, including our analytical equipment rental and lab service pages.'}[fname], ids, main, CSS, JS)
 
 
 JS = r'''

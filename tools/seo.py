@@ -12,10 +12,11 @@ DIMS = json.load(open(os.path.join(HERE, 'img_dims.json')))
 OG_IMAGE = '/img/og-default.jpg'           # 1200x630 share image
 
 ORG = {
-    '@type': 'Organization', '@id': SITE_URL + '/#org', 'name': 'RohmTek',
+    '@type': ['Organization', 'LocalBusiness'], '@id': SITE_URL + '/#org', 'name': 'RohmTek',
     'url': SITE_URL + '/', 'logo': SITE_URL + '/img/logo-color.png',
     'telephone': '+1-713-485-6939', 'email': 'info@rohmtek.com',
-    'address': {'@type': 'PostalAddress', 'addressLocality': 'Houston', 'addressRegion': 'TX', 'addressCountry': 'US'},
+    'image': SITE_URL + '/img/og/home.jpg',
+    'address': {'@type': 'PostalAddress', 'streetAddress': '6721 Portwest Dr. #100', 'postalCode': '77024', 'addressLocality': 'Houston', 'addressRegion': 'TX', 'addressCountry': 'US'},
 }
 
 
@@ -67,8 +68,15 @@ NOINDEX = True
 ROBOTS = '<meta name="robots" content="noindex">\n' if NOINDEX else ''
 
 
+def og_image(path):
+    """Share card for a page: docs/img/og/<page>.jpg (tools/build_og.py), else the site card."""
+    name = path.strip('/').split('/')[-1].replace('.html', '') or 'home'
+    return f'/img/og/{name if os.path.exists(os.path.join(HERE, "..", "docs", "img", "og", name + ".jpg")) else "home"}.jpg'
+
+
 def head_tags(path, title, desc, extra_ld=()):
     u = url(path)
+    OG_IMAGE = og_image(path)
     t, d = H.escape(title, quote=True), H.escape(trim_desc(desc), quote=True)
     return ('<!--seo-->\n' + ROBOTS +
             f'<title>{t}</title>\n<meta name="description" content="{d}">\n'
@@ -77,7 +85,8 @@ def head_tags(path, title, desc, extra_ld=()):
             f'<meta property="og:type" content="website"><meta property="og:site_name" content="RohmTek">'
             f'<meta property="og:title" content="{t}"><meta property="og:description" content="{d}">'
             f'<meta property="og:url" content="{u}"><meta property="og:image" content="{url(OG_IMAGE)}">'
-            '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n'
+            '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+            f'<meta property="og:image:alt" content="{t}">\n'
             f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t}">'
             f'<meta name="twitter:description" content="{d}"><meta name="twitter:image" content="{url(OG_IMAGE)}">\n'
             + ld(ORG) + ''.join(extra_ld) + '\n<!--/seo-->')
@@ -102,6 +111,10 @@ def img_pass(page, eager_from, eager_to):
         eager = eager_from <= m.start() < eager_to or 'logo' in src or 'logo' in tag
         if 'loading=' not in tag and not eager:
             add += ' loading="lazy" decoding="async"'
+        name = os.path.basename(src)
+        if 'srcset=' not in tag and src.startswith('img/') and os.path.exists(os.path.join(HERE, '..', 'docs', 'img', 'm', name)):
+            # phones get the 900px copy (img/m/); wider screens keep the full photo
+            add += f' srcset="img/m/{name} 900w, {src} {DIMS[src][0] if src in DIMS else 1600}w" sizes="(max-width:700px) 300px, 1600px"'
         if not add:
             return tag
         return tag[:-2] + add + ' />' if tag.endswith('/>') else tag[:-1] + add + '>'

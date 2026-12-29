@@ -205,5 +205,5 @@ a.rc:hover .rc-play{transform:scale(1.08)}
 .rs-bar .chip{white-space:nowrap}
 '''
 
-build('resources.html', 'Resources | RohmTek', 'Guides, explainers, tools, instrument spec sheets, case studies and videos from RohmTek’s scientists and field team.',
+build('resources.html', 'XRF, XRD & Lab Guides, Spec Sheets & Tools | RohmTek', 'Guides, explainers, tools, instrument spec sheets, case studies and videos from RohmTek’s scientists and field team.',
       ['library'], MAIN, CSS, JS)
