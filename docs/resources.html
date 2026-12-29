@@ -180,9 +180,9 @@ p{margin:0}
 .simple-link.is-bk:hover{background:rgba(35,191,37,.1)}
 
 /* Mobile drawer */
-.drawer{position:fixed;inset:0;z-index:70;background:var(--ink);color:var(--white);transform:translateX(100%);transition:transform .4s var(--ease);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
-.drawer.show{transform:none}
-.drawer-top{display:flex;justify-content:space-between;align-items:center;height:68px;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line-d)}
+.drawer{position:fixed;inset:0;z-index:70;background:var(--ink);color:var(--white);transform:translateX(100%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.drawer.show{transform:none;visibility:visible;transition:transform .4s var(--ease),visibility 0s}
+.drawer-top{position:relative;z-index:2;display:flex;justify-content:space-between;gap:10px;align-items:center;height:68px;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line-d)}
 .drawer-body{overflow:auto;flex:1;padding:8px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
 .drawer details{border-bottom:1px solid var(--line-d)}
 .drawer summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:18px 4px;font:600 18px/1 var(--f-display);cursor:pointer}
@@ -1487,7 +1487,7 @@ input[type="date"]::-webkit-date-and-time-value{text-align:left;margin:0}
 .a11y-reset{width:100%;margin-top:12px;height:46px;border-radius:99px;border:0;background:var(--ink);color:#fff;font:700 15px/1 var(--f-display);cursor:pointer}
 .a11y-reset:hover{background:#262b29}
 .a11y-note{margin:10px 2px 0;font-size:12px;color:#4a4f4d}
-.a11y.in-bar{position:static;zoom:1!important}
+.a11y.in-bar{position:static;zoom:1!important;margin-left:auto}
 .a11y.in-bar .a11y-fab,.a11y.in-bar.is-min .a11y-fab{display:grid;width:44px;height:44px;border:0;border-radius:var(--r);box-shadow:none}
 .a11y.in-bar .a11y-fab svg{width:25px;height:25px}
 .a11y.in-bar .a11y-min,.a11y.in-bar .a11y-pill{display:none}
@@ -2553,8 +2553,8 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
   <button class="a11y-fab" type="button" aria-label="Accessibility options" aria-expanded="false" aria-controls="a11yPanel">${ICON}</button>
   <button class="a11y-min" type="button" aria-label="Minimize accessibility button"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
   <button class="a11y-pill" type="button" aria-label="Show accessibility button"><svg class="pl" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6 2v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>${ICON}</button>`;
-  const bar=document.querySelector('.hdr-cta'),burger=document.getElementById('burger'),mqBar=matchMedia('(max-width:1100px)');
-  const place=()=>{if(mqBar.matches&&bar&&burger){bar.insertBefore(w,burger);w.classList.add('in-bar')}else{document.body.appendChild(w);w.classList.remove('in-bar')}};
+  const bar=document.querySelector('.drawer-top'),shut=document.getElementById('drawerClose'),mqBar=matchMedia('(max-width:1100px)');
+  const place=()=>{if(mqBar.matches&&bar&&shut){bar.insertBefore(w,shut);w.classList.add('in-bar')}else{document.body.appendChild(w);w.classList.remove('in-bar')}};
   place();mqBar.addEventListener('change',place);
   const panel=w.querySelector('.a11y-panel'),fab=w.querySelector('.a11y-fab'),pill=w.querySelector('.a11y-pill');
   let heroPausedByUs=root.classList.contains('a11y-still')&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2576,7 +2576,8 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
   w.querySelectorAll('.a11y-opt').forEach(b=>b.addEventListener('click',()=>{
     const k=b.dataset.k,on=!st.on.includes(k);st.on=on?[...st.on,k]:st.on.filter(x=>x!==k);save();apply();if(k==='still')stillFx(on)}));
   w.querySelector('.a11y-reset').addEventListener('click',()=>{const was=st.on.includes('still');st.on=[];save();apply();if(was)stillFx(false)});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.stopPropagation();close()}},true);
+  if(shut)shut.addEventListener('click',()=>close(false));
   document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!w.contains(e.target))close(false)});
 })();
 
