@@ -103,7 +103,7 @@ def page(pid):
 <section class="sec pd-white" id="apps" data-note>
   <div class="wrap">
     <div class="sec-head"><div><span class="eyebrow rv">Top applications</span><h2 class="h2 rv d1">Where the {p["name"]} shines.</h2></div></div>
-    <div class="apps">{apps_html}</div>
+    <div class="apps{" two" if len(c["apps"]) == 2 else ""}">{apps_html}</div>
   </div>
 </section>
 <section class="sec light" id="ifaq" data-note>
@@ -201,7 +201,7 @@ CSS = r'''
 .sp:nth-child(odd){border-right:1px solid var(--grey)}
 .sp dt{font:500 11px/1.4 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding-top:2px}
 .sp dd{margin:0;font:600 14.5px/1.45 var(--f-body)}
-.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.apps.two{grid-template-columns:1fr 1fr}
 .app{border:1px solid var(--grey);border-radius:var(--r-lg);padding:22px;background:var(--paper);display:grid;gap:8px;align-content:start;transition:border-color .3s,transform .3s var(--ease),box-shadow .3s}
 .app:hover{border-color:var(--ink);transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.07)}
 .app-n{font:500 12px/1 var(--f-mono);letter-spacing:.1em;color:var(--green-ink)}
@@ -219,7 +219,7 @@ CSS = r'''
 .rel-go{font:600 13px/1 var(--f-body);color:var(--green-ink);padding:4px 6px 0}
 @media (max-width:1000px){.pdh-in,.ov,.faq-wrap{grid-template-columns:1fr}.pd-media{order:-1;aspect-ratio:4/3}.incs{grid-template-columns:1fr 1fr}.apps{grid-template-columns:1fr 1fr}}
 @media (max-width:720px){.specs-t{grid-template-columns:1fr}.sp:nth-child(odd){border-right:0}.rels{grid-template-columns:1fr}}
-@media (max-width:560px){.incs,.apps{grid-template-columns:1fr}.sp{grid-template-columns:1fr;gap:6px}.pd-key{grid-template-columns:1fr}.pd-key div:nth-child(even){padding-left:0;border-left:0}}
+@media (max-width:560px){.incs,.apps,.apps.two{grid-template-columns:1fr}.sp{grid-template-columns:1fr;gap:6px}.pd-key{grid-template-columns:1fr}.pd-key div:nth-child(even){padding-left:0;border-left:0}}
 '''
 
 for pid in ORDER:

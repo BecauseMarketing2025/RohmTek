@@ -2304,12 +2304,12 @@ PRODUCTS.forEach(p=>p.shot=SHOTS[p.id]||'');
 const PDP={tracer:'bruker-tracer-5g.html',titan:'bruker-s1-titan.html',ctx:'bruker-ctx.html',alpha:'bruker-alpha-ii.html',vanta:'olympus-vanta-m.html',tinyperm:'ner-tinyperm3.html',niton:'thermo-niton-xl3t-goldd.html',equotip:'equotip-piccolo-2.html',mm400:'retsch-mm400.html'};
 /* sample fleet detail: replace with approved specs; availability would come from Pulse */
 const EQX={
- tracer:{n:4,ship:'48h',specs:[['Technique','Energy-dispersive XRF'],['Use','Handheld or benchtop stand'],['Samples','Rock, cuttings, soil, powders'],['Element range','54 elements, Na to U']],best:['Oil & Gas','Geology','Research']},
+ tracer:{n:4,ship:'48h',specs:[['Technique','Energy-dispersive XRF'],['Use','Handheld or benchtop stand'],['Samples','Rock, cuttings, soil, powders'],['Element range','53 elements, Na to U']],best:['Oil & Gas','Geology','Research']},
  titan:{n:3,ship:'48h',specs:[['Technique','Energy-dispersive XRF'],['Use','Handheld, point and shoot'],['Samples','Rock, soil, alloys'],['Element range','54 elements, Na to U']],best:['Mining','Alloys','Soil']},
- vanta:{n:2,ship:'48h',specs:[['Technique','Energy-dispersive XRF'],['Use','Rugged handheld'],['Samples','Ore, soil, sediment'],['Element range','Mg to Y']],best:['Mining','Environmental','Geochemistry']},
+ vanta:{n:2,ship:'48h',specs:[['Technique','Energy-dispersive XRF'],['Use','Rugged handheld'],['Samples','Ore, soil, sediment'],['Element range','Mg to U']],best:['Mining','Environmental','Geochemistry']},
  alpha:{n:2,ship:'72h',specs:[['Technique','FT-IR spectroscopy'],['Use','Compact benchtop'],['Samples','Solids, liquids, powders'],['Spectral range','350–8,000 cm⁻¹']],best:['Minerals','Polymers','Organics']},
- ctx:{n:1,ship:'72h',specs:[['Technique','Energy-dispersive XRF'],['Use','Benchtop, closed beam'],['Samples','Solids, liquids, powders'],['Element range','54 elements, Na to U']],best:['Alloys','QA','Lab screening']},
- niton:{n:2,ship:'48h',specs:[['Technique','Energy-dispersive XRF'],['Detector','GOLDD+'],['Samples','Alloys, ore, soil'],['Element range','Mg to U, up to 30 elements']],best:['Alloys','Mining','Scrap']},
+ ctx:{n:1,ship:'72h',specs:[['Technique','Energy-dispersive XRF'],['Use','Benchtop, closed beam'],['Samples','Solids, liquids, powders'],['Element range','52 elements, Na to U']],best:['Alloys','QA','Lab screening']},
+ niton:{n:2,ship:'48h',specs:[['Technique','Energy-dispersive XRF'],['Detector','GOLDD+'],['Samples','Alloys, ore, soil'],['Element range','Up to 30 elements, Mg to U, depending on calibration']],best:['Alloys','Mining','Scrap']},
  tinyperm:{n:2,ship:'48h',specs:[['Technique','Air permeameter'],['Use','Portable probe'],['Samples','Core, slabs, outcrop'],['Range','0.01 mD to 10 D']],best:['Oil & Gas','Geothermal','CCS']},
  equotip:{n:3,ship:'48h',specs:[['Technique','Rebound hardness'],['Use','Portable'],['Samples','Metals, rock'],['Scales','150–950 HLD, 250–970 HLDL']],best:['Metals','Rock','QA']},
  mm400:{n:1,ship:'72h',specs:[['Technique','Mixer / ball mill'],['Use','Benchtop'],['Samples','Rock, soil, powders'],['Capacity','[Confirm]']],best:['XRF / XRD prep','Geochemistry','Mining']}
@@ -2358,7 +2358,7 @@ const INDUSTRIES=[
   {n:'Metals & Alloys',mi:'img/ind-metals-web.jpg',img:'img/ind-metals-web.jpg',t:'Verify composition and hardness on the spot.',p:'Positive material identification and hardness testing for incoming inspection and QA.',eq:['Thermo Niton XL3t','Equotip Piccolo 2'],m:['XRF']},
   {n:'Agriculture & Environmental',mi:'img/ind-agriculture-web.jpg',img:'img/ind-agriculture-web.jpg',t:'Screen soils and materials for elemental content.',p:'Field XRF and lab analysis for environmental assessment and soil studies.',eq:['Olympus Vanta M','Bruker S1 Titan'],m:['XRF','TOC','FT-IR']},
   {n:'Art & Archaeology',mi:'img/ind-art-web.jpg',img:'img/ind-art-web.jpg',t:'Non-destructive analysis for irreplaceable objects.',p:'Portable XRF and FT-IR help identify pigments, metals and materials without sampling.',eq:['Bruker Tracer 5g','Bruker Alpha II FT-IR'],m:['XRF','FT-IR']},
-  {n:'Battery Manufacturing',mi:'img/ind-battery-web.jpg',img:'img/ind-battery-web.jpg',t:'Characterize materials across the supply chain.',p:'Black mass recycling QA/QC, rare earth element detection in cathode material, FT-IR analysis of binder chemistries and surface hardness testing.',eq:['Bruker Tracer 5g','Bruker Alpha II FT-IR','Equotip Piccolo 2'],m:['XRD','XRF']},
+  {n:'Battery Manufacturing',mi:'img/ind-battery-web.jpg',img:'img/ind-battery-web.jpg',t:'Characterize materials across the supply chain.',p:'Black mass recycling QA/QC, elemental screening of cathode material, FT-IR analysis of binder chemistries and surface hardness testing.',eq:['Bruker Tracer 5g','Bruker Alpha II FT-IR','Equotip Piccolo 2'],m:['XRD','XRF']},
   {n:'Semiconductor',mi:'img/ind-semiconductor-web.jpg',img:'img/ind-semiconductor-web.jpg',t:'Material verification for precision manufacturing.',p:'Spot-check elemental analysis of alloys, thin material integrity testing and incoming materials validation.',eq:['Thermo Niton XL3t','Bruker S1 Titan','Equotip Piccolo 2'],m:['FT-IR','XRF']}
 ];
 
@@ -2782,7 +2782,7 @@ eqd.addEventListener('click',e=>{if(e.target===eqd)eqd.close()});
 const Q=[
  {k:'mat',q:'What are you testing?',o:[['rock','Rock, core &amp; cuttings','Formation, reservoir, geotech'],['ore','Ore &amp; mineral samples','Exploration, grade control'],['metal','Metals &amp; alloys','PMI, scrap sorting, QA'],['soil','Soil &amp; sediment','Environmental, agriculture'],['org','Plastics, liquids &amp; organics','Polymers, oils, coatings'],['other','Something else','Describe it in your quote']]},
  {k:'need',q:'What do you need to know?',o:[['elem','Elemental composition','Which elements, and how much'],['min','Mineral or molecular ID','What compounds are present'],['perm','Permeability','How easily fluids move through rock'],['hard','Hardness','Strength and wear of a surface'],['unsure','Not sure yet','A specialist will help you decide']]},
- {k:'cal',q:'Which calibration do you need?',o:[['alloy','Alloys &amp; metals','Grade ID, PMI, scrap sorting'],['precious','Precious metals','Gold karat and jewelry'],['geo','Mining &amp; geochemistry','Exploration, ore grade, cores'],['env','Soil &amp; environmental','Heavy metals in soil and sediment'],['rohs','RoHS &amp; consumer safety','Pb, As, Br, Cr, Cd screening'],['ree','Rare earths &amp; critical minerals','Including Y, La and Ce'],['fuel','Oil &amp; fuel','Sulfur and heavy-metal thresholds'],['agri','Agriculture &amp; food','Plant nutrients, food safety'],['arch','Art, ceramics &amp; glass','Artifacts, obsidian, mudstone'],['custom','Custom or not sure','Built from your reference materials']]},
+ {k:'cal',q:'Which calibration do you need?',o:[['alloy','Alloys &amp; metals','Grade ID, PMI, scrap sorting'],['precious','Precious metals','Gold karat and jewelry'],['geo','Mining &amp; geochemistry','Exploration, ore grade, cores'],['env','Soil &amp; environmental','Heavy metals in soil and sediment'],['rohs','RoHS &amp; consumer safety','Pb, As, Br, Cr, Cd screening'],['ree','Select rare earths','Yttrium, lanthanum, cerium'],['agri','Agriculture &amp; food','Plant nutrients, food safety'],['custom','Custom or not sure','Built from your reference materials']]},
  {k:'els',q:'Which elements are you scanning for?',o:[]},
  {k:'where',q:'Where will you test?',o:[['field','In the field','Job site, mine, outcrop, plant floor'],['lab','In our own lab','Benchtop or stand-mounted'],['send','Send samples to RohmTek','Our Houston lab runs them for you']]}
 ];
@@ -2791,19 +2791,17 @@ const card=$('#fdCard'),stepsOl=$('#fdSteps'),hl=$('#finder .hl-g'),hlTxt=hl?hl.
 /* Advanced mode: adds calibration + element questions for elemental work. Calibrations per rohmtek.com instrument pages (draft mapping). */
 let adv=false;try{adv=localStorage.getItem('rtFinderAdv')==='1'}catch(e){}
 const CAL={
- alloy:{s:'Alloy',ids:['titan','niton','vanta','tracer']},
+ alloy:{s:'Alloy',sel:['tracer'],ids:['titan','niton','vanta','tracer']},
  precious:{s:'Precious metals',ids:['niton','tracer'],pick:[79,47,78,46]},
  geo:{s:'Geochemistry',ids:['titan','vanta','niton','tracer','ctx']},
- env:{s:'Environmental',ids:['niton','vanta','ctx']},
- rohs:{s:'RoHS',ids:['titan','ctx'],pick:[82,33,35,24,48]},
- ree:{s:'Rare earth & critical mineral',ids:['niton']},
- fuel:{s:'Oil & fuel',ids:['ctx'],pick:[16]},
- agri:{s:'Agriculture & food',ids:['tracer','ctx']},
- arch:{s:'Art & archaeometry',ids:['tracer']},
+ env:{s:'Environmental',ids:['niton','vanta','titan']},
+ rohs:{s:'RoHS',sel:['tracer'],ids:['titan','tracer'],pick:[82,33,35,24,48]},
+ ree:{s:'Select rare earth',sel:['titan','tracer','ctx'],ids:['titan','tracer','ctx'],pick:[39,57,58]},
+ agri:{s:'Agriculture & food',ids:['titan']},
  custom:{s:'Custom',ids:['tracer','titan','ctx','niton','vanta']}};
 const flow=()=>['mat','need',...(adv&&(!A.need||A.need==='elem')?['cal','els']:[]),'where'];
 const QK=k=>Q.find(x=>x.k===k);
-const covers=(id,z)=>!!PT_RANGE[id]&&PT_OK.has(z)&&z>=PT_RANGE[id].a&&z<=PT_RANGE[id].b;
+const covers=(id,z)=>!!PT_RANGE[id]&&PT_OK.has(z)&&!(PT_RANGE[id].no||[]).includes(z)&&z>=PT_RANGE[id].a&&z<=PT_RANGE[id].b;
 const sy=a=>a.map(z=>PT_SYM[z-1]).join(', ');
 const sn=id=>PT_RANGE[id].n.replace(/^(Bruker|Thermo|Olympus) /,'');
 let elsDraft=[];
@@ -2858,7 +2856,7 @@ const PIC={rock:'img/tiny-perm-08.jpg',ore:'img/xrf-pressed-pellet-01.jpg',metal
  elem:'img/xrf-tracer-5.jpg',min:'img/ftir-demo-04.jpg',perm:'img/tiny-perm-08.jpg',hard:'img/tiny-perm-06.jpg',unsure:'img/ey-smiling.jpg',
  field:'img/kit-6.jpg',lab:'img/titan-demo-5.jpg',send:'img/xrd-d8-loaded-sample-01.jpg'};
 const STEP_PIC=['img/sieve-and-split-2.jpg','img/xrf-tracer-5.jpg','img/kit-6.jpg'];
-Object.assign(PIC,{alloy:'img/tiny-perm-06.jpg',precious:'img/xrf-tracer-5.jpg',geo:'img/xrf-pressed-pellet-01.jpg',env:'img/sieve-and-split-2.jpg',rohs:'img/titan-demo-5.jpg',ree:'img/xrf-pressed-pellet-01.jpg',fuel:'img/cst-demo-1.jpg',agri:'img/sieve-and-split-2.jpg',arch:'img/xrd-d8-06.jpg',custom:'img/xrf-tracer-5.jpg'});
+Object.assign(PIC,{alloy:'img/tiny-perm-06.jpg',precious:'img/xrf-tracer-5.jpg',geo:'img/xrf-pressed-pellet-01.jpg',env:'img/sieve-and-split-2.jpg',rohs:'img/titan-demo-5.jpg',ree:'img/xrf-pressed-pellet-01.jpg',agri:'img/sieve-and-split-2.jpg',custom:'img/xrf-tracer-5.jpg'});
 const picOf=k=>A[k]==null?null:k==='els'?'img/xrf-tracer-5.jpg':PIC[A[k]];
 /* background crossfade */
 const fdBg=$('#fdBg'),bgFigs={};let bgCur='';
@@ -2917,7 +2915,7 @@ function askEls(n){
     $$('.ep',card).forEach(b=>b.setAttribute('aria-pressed',String(sel.has(+b.dataset.z))));
     if(!z.length){bar.innerHTML='<span>Nothing selected yet.</span>';return}
     const xe=z.filter(v=>v>=11),lt=z.filter(v=>v<11),fit=cal.ids.filter(id=>xe.every(v=>covers(id,v)));
-    let t=xe.length?(fit.length?`Measurable with the ${fit.map(sn).join(', ')}`:'No single analyzer with this calibration covers all of these. A specialist can suggest a setup.'):'';
+    let t=xe.length?(fit.length?`Measurable with the ${fit.map(sn).join(', ')}${fit.some(id=>PT_RANGE[id].dep)?', depending on calibration':''}`:'No single analyzer with this calibration covers all of these. A specialist can suggest a setup.'):'';
     if(lt.length)t+=`${t?' · ':''}${sy(lt)} ${lt.length>1?'need':'needs'} another method`;
     bar.innerHTML=`<b>${sy(z)}</b><span>${t}</span>`};
   $$('.ep:not(:disabled)',card).forEach(b=>b.addEventListener('click',()=>{const z=+b.dataset.z;sel.has(z)?sel.delete(z):sel.add(z);upd()}));
@@ -2944,11 +2942,11 @@ const PT_NAME='Hydrogen Helium Lithium Beryllium Boron Carbon Nitrogen Oxygen Fl
 /* the only elements RohmTek scans for, on any instrument (list supplied by RohmTek, Dec 2026) */
 const PT_OK=new Set('Na Mg Al Si P S Cl K Ca Ti V Cr Mn Fe Co Ni Cu Zn Ga As Se Br Rb Sr Y Zr Nb Mo Ru Rh Pd Ag Cd In Sn Sb Te I Ba La Ce Hf Ta W Re Ir Pt Au Hg Tl Pb Bi Th U'.split(' ').map(s=>PT_SYM.indexOf(s)+1));
 const PT_RANGE={
-  tracer:{n:'Bruker Tracer 5g',a:11,b:92,note:'Air or helium purge; helium improves the light elements.'},
-  titan:{n:'Bruker S1 Titan',a:11,b:92,note:'Calibrations for alloys, geochemistry and more.'},
-  ctx:{n:'Bruker CTX',a:11,b:92,note:'Closed-beam benchtop for solids, liquids and powders.'},
-  niton:{n:'Thermo Niton XL3t GOLDD+',a:12,b:92,note:'Up to 30 elements per test, depending on the calibration.'},
-  vanta:{n:'Olympus Vanta M',a:12,b:39,note:'Range as listed on RohmTek’s spec sheet.'}};
+  tracer:{n:'Bruker Tracer 5g',a:11,b:92,no:[53],note:'Air and helium; helium improves the light elements.'},
+  titan:{n:'Bruker S1 Titan',a:11,b:92,note:'Iodine on select units.'},
+  ctx:{n:'Bruker CTX',a:11,b:92,no:[35,53],note:'Closed-beam benchtop for solids, liquids and powders.'},
+  niton:{n:'Thermo Niton XL3t GOLDD+',a:12,b:92,dep:1,count:'Up to 30 elements, magnesium to uranium, depending on calibration',note:'Highlighted elements show the possible range, not one test.'},
+  vanta:{n:'Olympus Vanta M',a:12,b:92,dep:1,nolist:1}};
 function ptPos(z){ /* [row, column] in an 18-column table; lanthanides and actinides on rows 9 and 10 */
   if(z===1)return[1,1];if(z===2)return[1,18];
   if(z<=10)return[2,z<=4?z-2:z+8];if(z<=18)return[3,z<=12?z-10:z];
@@ -2958,11 +2956,12 @@ function ptPos(z){ /* [row, column] in an 18-column table; lanthanides and actin
 let ptDlg=null,ptBack=null;
 function ptPaint(id){
   const r=PT_RANGE[id];
+  if(ptDlg.querySelector('.pt-lab').hidden)ptDlg.querySelector('#ptTitle').textContent=`Elements the ${r.n} can measure`;
   ptDlg.querySelectorAll('.pt-tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===id));
   ptDlg.querySelectorAll('.pt-el').forEach(c=>{const on=covers(id,+c.dataset.z);
     c.classList.toggle('on',on)});
   const n=PT_SYM.filter((_,i)=>covers(id,i+1)).length;
-  ptDlg.querySelector('.pt-range').innerHTML=`<b>${PT_SYM[r.a-1]}</b> (${r.a}) to <b>${PT_SYM[r.b-1]}</b> (${r.b}) <span>· ${n} elements</span>`;
+  ptDlg.querySelector('.pt-range').innerHTML=r.count?`<b>${r.count}</b>`:`<b>${PT_SYM[r.a-1]}</b> (${r.a}) to <b>${PT_SYM[r.b-1]}</b> (${r.b}) <span>· ${n} elements</span>`;
   ptDlg.querySelector('.pt-inote').textContent=r.note}
 function openPT(id,from){
   if(!ptDlg){
@@ -2971,7 +2970,7 @@ function openPT(id,from){
     cells+='<div class="pt-gap" style="grid-row:6;grid-column:3">57–71</div><div class="pt-gap" style="grid-row:7;grid-column:3">89–103</div>';
     ptDlg.innerHTML=`<div class="pt-head"><div><small>XRF element coverage</small><h3 id="ptTitle">Which elements can XRF measure?</h3></div><button class="pt-x" type="button" aria-label="Close">×</button></div>
       <p class="pt-lab" hidden>Our lab runs ED-XRF and WD-XRF; a specialist confirms the elements for your method. Below are our rental analyzers for reference.</p>
-      <div class="pt-tabs" role="tablist">${Object.entries(PT_RANGE).map(([k,v])=>`<button type="button" role="tab" data-k="${k}">${v.n.replace(/^(Bruker|Thermo|Olympus) /,'')}</button>`).join('')}</div>
+      <div class="pt-tabs" role="tablist">${Object.entries(PT_RANGE).filter(([,v])=>!v.nolist).map(([k,v])=>`<button type="button" role="tab" data-k="${k}">${v.n.replace(/^(Bruker|Thermo|Olympus) /,'')}</button>`).join('')}</div>
       <div class="pt-meta"><p class="pt-range"></p><p class="pt-inote"></p></div>
       <div class="pt-scroll"><div class="pt-grid">${cells}</div></div>
       <div class="pt-legend"><span><i class="k on"></i>Can scan</span><span><i class="k"></i>Not scanned</span></div>
@@ -3029,15 +3028,15 @@ function recommendAll(){
   if(where==='lab'&&(need==='elem'||need==='min')&&['rock','ore','soil'].includes(mat))ids=[...ids,'mm400'];
   const extra=need==='min'&&['rock','ore','soil'].includes(mat);
   const at=where==='field'?'in the field':'in your lab';
-  if(fit)return {ids,extra,fit,why:`For ${(l=>/^[A-Z]{2,}/.test(l)?l:l[0].toLowerCase()+l.slice(1))(label('cal',A.cal).replace(/&amp;/g,'&'))} work on ${label('mat',mat).replace('&amp;','&').toLowerCase()}, scanning ${sy(A.els)}, ${at}, start here:`};
+  if(fit)return {ids,extra,fit,why:`For ${(l=>/^[A-Z][a-z]*[A-Z]/.test(l)?l:l[0].toLowerCase()+l.slice(1))(label('cal',A.cal).replace(/&amp;/g,'&'))} work on ${label('mat',mat).replace('&amp;','&').toLowerCase()}, scanning ${sy(A.els)}, ${at}, start here:`};
   return {ids,extra,why:`For ${label('need',need).toLowerCase()} on ${label('mat',mat).replace('&amp;','&').toLowerCase()}, ${at}, start here:`};
 }
 function fitLine(id,f){const n=f.xe.length,miss=f.xe.filter(z=>!covers(id,z));
-  return `<p class="rec-fit${miss.length?' part':''}">${n?(miss.length?`Covers ${n-miss.length} of ${n} · not ${sy(miss)}`:n===1?`Covers ${sy(f.xe)}`:`Covers all ${n} elements`)+' · ':''}${f.cal.s} calibration</p>`}
+  return `<p class="rec-fit${miss.length?' part':''}">${n?(miss.length?`Covers ${n-miss.length} of ${n} · not ${sy(miss)}`:PT_RANGE[id].dep?'Within its Mg to U range, depending on calibration':n===1?`Covers ${sy(f.xe)}`:`Covers all ${n} elements`)+' · ':''}${f.cal.s} calibration${(f.cal.sel||[]).includes(id)||(id==='titan'&&f.xe.includes(53))?' · select units':''}</p>`}
 function result(){
   const r=recommend();
   const recs=r.lab?r.meth.map(mm=>`<div class="rec lab"><div class="ph">LAB</div><div><small>Lab service</small><h4>${mm}</h4>${mm==='XRF'?`<button class="pt-open" type="button" data-pt="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="4" height="4"/><rect x="17" y="4" width="4" height="4"/><rect x="3" y="10" width="4" height="4"/><rect x="10" y="10" width="4" height="4"/><rect x="17" y="10" width="4" height="4"/><rect x="5" y="17" width="14" height="3"/></svg>Elements XRF can measure</button>`:''}</div></div>`).join('')
-    :r.ids.map(id=>{const p=PRODUCTS.find(x=>x.id===id);return `<div class="rec"><div class="ph">${pimg(p)||'PHOTO<br>NEEDED'}</div><div><small>${p.mfr} · ${p.catL}</small><h4>${p.name}</h4>${r.fit&&PT_RANGE[id]?fitLine(id,r.fit):''}${PT_RANGE[id]?`<button class="pt-open" type="button" data-pt="${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="4" height="4"/><rect x="17" y="4" width="4" height="4"/><rect x="3" y="10" width="4" height="4"/><rect x="10" y="10" width="4" height="4"/><rect x="17" y="10" width="4" height="4"/><rect x="5" y="17" width="14" height="3"/></svg>Elements it can measure</button>`:''}</div><button class="add ${quote.has(id)?'added':''}" data-id="${id}" type="button" aria-pressed="${quote.has(id)}">${quote.has(id)?'✓ Added to quote':'+ Request availability'}</button></div>`}).join('')
+    :r.ids.map(id=>{const p=PRODUCTS.find(x=>x.id===id);return `<div class="rec"><div class="ph">${pimg(p)||'PHOTO<br>NEEDED'}</div><div><small>${p.mfr} · ${p.catL}</small><h4>${p.name}</h4>${r.fit&&PT_RANGE[id]?fitLine(id,r.fit):''}${PT_RANGE[id]&&!PT_RANGE[id].nolist?`<button class="pt-open" type="button" data-pt="${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="4" height="4"/><rect x="17" y="4" width="4" height="4"/><rect x="3" y="10" width="4" height="4"/><rect x="10" y="10" width="4" height="4"/><rect x="17" y="10" width="4" height="4"/><rect x="5" y="17" width="14" height="3"/></svg>Elements it can measure</button>`:''}</div><button class="add ${quote.has(id)?'added':''}" data-id="${id}" type="button" aria-pressed="${quote.has(id)}">${quote.has(id)?'✓ Added to quote':'+ Request availability'}</button></div>`}).join('')
       +(r.fit&&r.fit.light.length?`<div class="rec lab"><div class="ph">LAB</div><div><small>Outside XRF range</small><h4>${sy(r.fit.light)}: ask a specialist</h4></div></div>`:'')
       +(r.extra?`<div class="rec lab"><div class="ph">LAB</div><div><small>Also consider</small><div class="mh">Full mineralogy by XRD in our lab</div></div></div>`:'');
   card.innerHTML=`<div class="fd-view" style="display:flex;flex-direction:column;flex:1"><div class="fd-top"><small>Your recommendation</small><button class="fd-back" type="button">← Back</button></div>
