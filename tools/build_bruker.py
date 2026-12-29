@@ -12,9 +12,9 @@ KEEP = ['lineup', 'explore', 'ways', 'compare', 'quote']
 CLAIM = 'RohmTek is a Certified Bruker Distributor.'  # confirmed by the RohmTek team
 
 LINE = [  # id, maker+name, category, studio shot, PDP, measures, form factor
-    ('tracer', 'Tracer 5g', 'Handheld XRF', 'img/shot-tracer.webp', 'bruker-tracer-5g.html', 'Elements, Na to U', 'Handheld or benchtop stand'),
-    ('titan', 'S1 Titan', 'Handheld XRF', 'img/shot-titan.webp', 'bruker-s1-titan.html', 'Elements, Na to U', 'Handheld, 3.3 lbs'),
-    ('ctx', 'CTX', 'Benchtop XRF', 'img/shot-ctx.webp', 'bruker-ctx.html', 'Elements, Na to U', 'Portable benchtop, closed beam'),
+    ('tracer', 'Tracer 5g', 'Handheld XRF', 'img/shot-tracer.webp', 'bruker-tracer-5g.html', '54 elements, Na to U', 'Handheld or benchtop stand'),
+    ('titan', 'S1 Titan', 'Handheld XRF', 'img/shot-titan.webp', 'bruker-s1-titan.html', '54 elements, Na to U', 'Handheld, 3.3 lbs'),
+    ('ctx', 'CTX', 'Benchtop XRF', 'img/shot-ctx.webp', 'bruker-ctx.html', '54 elements, Na to U', 'Portable benchtop, closed beam'),
     ('alpha', 'Alpha II FT-IR', 'FT-IR', 'img/shot-alpha.webp', 'bruker-alpha-ii.html', 'Molecules and minerals', 'Compact benchtop'),
 ]
 
@@ -47,7 +47,7 @@ MAIN = (hero('Bruker', 'Certified Bruker Distributor',
              CLAIM + ' Rent, buy or get support for Bruker XRF and FT-IR analyzers from one team in Houston, backed by specialists with hands-on experience.',
              f'<a class="btn" href="#lineup">See the Bruker lineup {ARR}</a><a class="btn ghost" href="#quote" data-qtype="purchase">Ask about buying</a>',
              'img/titan-demo-5.jpg',
-             stats=[('04', 'Bruker instruments in our rental fleet'), ('Na–U', 'XRF element range, sodium to uranium'),
+             stats=[('04', 'Bruker instruments in our rental fleet'), ('54', 'Elements our Bruker XRF analyzers scan for'),
                     ('XRF + FT-IR', 'Elemental and molecular analysis'), ('HOU', 'Specialist support from Houston')], pos='60% 45%')
         + section_bar([('lineup', 'Bruker lineup'), ('explore', 'Explore in 3D'), ('ways', 'Rent, buy, support'), ('compare', 'Compare')], ('quote', 'Talk to a Bruker specialist'))
         + f'''<section class="sec ab-white" id="lineup" data-note>
@@ -64,7 +64,7 @@ MAIN = (hero('Bruker', 'Certified Bruker Distributor',
       <span class="eyebrow rv">Explore in 3D</span>
       <h2 class="h2 rv d1">Take the Tracer 5g <span class="hl-g">for a spin.</span></h2>
       <p class="lede rv d2">Turn it, zoom in and look at it from every side. The Tracer 5g is built for research-grade XRF, with a choice of air or helium beam paths for the light elements.</p>
-      <dl class="b3-specs rv d2"><div><dt>Detection</dt><dd>Graphene window with SDD</dd></div><div><dt>Excitation</dt><dd>Rhodium (Rh), 6–50 kV / 4 W</dd></div><div><dt>Spot size</dt><dd>3 mm or 8 mm collimator</dd></div><div><dt>Measures</dt><dd>Elements, Na to U</dd></div></dl>
+      <dl class="b3-specs rv d2"><div><dt>Detection</dt><dd>Graphene window with SDD</dd></div><div><dt>Excitation</dt><dd>Rhodium (Rh), 6–50 kV / 4 W</dd></div><div><dt>Spot size</dt><dd>3 mm or 8 mm collimator</dd></div><div><dt>Measures</dt><dd>54 elements, Na to U</dd></div></dl>
       <div class="b3-ctas rv d3"><button class="btn" type="button" data-bk="tracer" data-type="rental">Request rental <span class="arr">→</span></button><a class="btn ghost" href="tracer-viewer.html" target="_blank" rel="noopener">Open full screen ↗</a><a class="b3-more" href="bruker-tracer-5g.html">Full specs</a></div>
     </div>
     <div class="b3-stage rv d1"><iframe data-src="tracer-viewer.html?embed" title="Interactive 3D model of the Bruker Tracer 5g" loading="lazy" allow="fullscreen"></iframe><span class="b3-tag">Interactive 3D</span></div>
@@ -82,7 +82,7 @@ MAIN = (hero('Bruker', 'Certified Bruker Distributor',
   </div>
 </section>
 <section class="sec ab-white" id="compare" data-note>
-  <div class="note"><b>Compare</b>Element range from RohmTek’s spec sheets (sodium to uranium for the XRF analyzers). The table scrolls sideways on phones.</div>
+  <div class="note"><b>Compare</b>The 54-element list for the XRF analyzers was supplied by RohmTek. The table scrolls sideways on phones.</div>
   <div class="wrap">
     <div class="sec-head"><div><span class="eyebrow rv">Compare</span><h2 class="h2 rv d1">Which Bruker fits your work?</h2></div><p class="lede rv d2">Not sure? <a class="bk-link" href="equipment.html#finder">Try the instrument finder</a> or ask a specialist.</p></div>
     <div class="bc-wrap rv"><table class="bc"><thead>{thead}</thead><tbody>{tbody}</tbody></table></div>

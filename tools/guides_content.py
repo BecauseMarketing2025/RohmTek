@@ -22,7 +22,7 @@ XRF = dict(
     keywords='XRF analyzer, handheld XRF, portable XRF, benchtop XRF, XRF analyzer rental, elemental analysis, Bruker S1 Titan, Bruker Tracer 5g, Bruker CTX, XRF detection limits',
     takeaways=[
         'Start with the decision the data has to support. Screening, sorting and grade control need different performance than research or reporting.',
-        'Check element coverage first. Handheld XRF analyzers in the RohmTek fleet cover sodium or magnesium through uranium, and the lightest elements need another method.',
+        'Check element coverage first. Handheld XRF analyzers in the RohmTek fleet scan for a set list of elements between sodium and uranium, and the lightest elements need another method.',
         'Detection limits are not one number. They change with the element, the sample matrix, measurement time and instrument setup.',
         'How you present the sample often matters as much as the analyzer. Moisture, particle size and surface condition all affect results.',
         'Plan calibration, radiation compliance and data handling before the instrument ships, not after.',
@@ -39,7 +39,7 @@ XRF = dict(
 </ul>
 <p>Once the purpose is clear, the rest of the choices (elements, detection limits, sample handling, form factor and calibration) follow from it.</p>'''),
         ('elements', 'Know which elements you need to measure', '''
-<p>Every XRF analyzer has an element range. In the RohmTek rental fleet, the Bruker <a href="bruker-s1-titan.html">S1 Titan</a>, <a href="bruker-tracer-5g.html">Tracer 5g</a> and <a href="bruker-ctx.html">CTX</a> are specified from sodium (Na) to uranium (U), and the <a href="thermo-niton-xl3t-goldd.html">Thermo Niton XL3t GOLDD+</a> from magnesium (Mg) to uranium. You can check coverage element by element with our <a href="equipment.html#finder">interactive XRF element coverage table</a>.</p>
+<p>Every XRF analyzer has an element range. In the RohmTek rental fleet, the Bruker <a href="bruker-s1-titan.html">S1 Titan</a>, <a href="bruker-tracer-5g.html">Tracer 5g</a> and <a href="bruker-ctx.html">CTX</a> scan for 54 elements between sodium (Na) and uranium (U), and the <a href="thermo-niton-xl3t-goldd.html">Thermo Niton XL3t GOLDD+</a> starts at magnesium (Mg). Not every element in between is included: of the rare earths, for example, the list covers yttrium, lanthanum and cerium. You can check coverage element by element with our <a href="equipment.html#finder">interactive XRF element coverage table</a>.</p>
 <p>Light elements are the hard part. Their fluorescence X-rays have low energies and are absorbed by the air between the sample and the detector. A helium purge or vacuum path reduces that absorption, which is why research-grade analyzers such as the Tracer 5g support air, vacuum or helium environments. The very lightest elements, including lithium, beryllium, boron and carbon, are outside what handheld XRF can measure. If those are your target, plan on a complementary technique or a laboratory method.</p>
 <div class="ar-call"><b>Tip</b><p>Write two lists: the elements you must report, and the elements that could interfere (for example, a major element whose peaks sit close to a trace element you care about). Share both with a specialist when you ask for a recommendation.</p></div>'''),
         ('limits', 'Decide how low you need to go', '''
@@ -76,9 +76,9 @@ XRF = dict(
 <div class="ar-tbl" role="region" aria-label="XRF analyzer comparison" tabindex="0"><table>
 <thead><tr><th scope="col">Instrument</th><th scope="col">Format</th><th scope="col">Element range</th><th scope="col">Spot size</th><th scope="col">Often used for</th></tr></thead>
 <tbody>
-<tr><th scope="row"><a href="bruker-s1-titan.html">Bruker S1 Titan</a></th><td>Handheld, sealed window</td><td>Na–U</td><td>8 mm</td><td>Alloy ID, PMI, scrap, mining</td></tr>
-<tr><th scope="row"><a href="bruker-tracer-5g.html">Bruker Tracer 5g</a></th><td>Handheld or benchtop stand</td><td>Na–U (air or helium)</td><td>3 or 8 mm</td><td>Research, method development, geology</td></tr>
-<tr><th scope="row"><a href="bruker-ctx.html">Bruker CTX</a></th><td>Portable benchtop, closed beam</td><td>Na–U</td><td>8 mm</td><td>Wellsite cuttings, prepared samples</td></tr>
+<tr><th scope="row"><a href="bruker-s1-titan.html">Bruker S1 Titan</a></th><td>Handheld, sealed window</td><td>54 elements, Na–U</td><td>8 mm</td><td>Alloy ID, PMI, scrap, mining</td></tr>
+<tr><th scope="row"><a href="bruker-tracer-5g.html">Bruker Tracer 5g</a></th><td>Handheld or benchtop stand</td><td>54 elements, Na–U (air or helium)</td><td>3 or 8 mm</td><td>Research, method development, geology</td></tr>
+<tr><th scope="row"><a href="bruker-ctx.html">Bruker CTX</a></th><td>Portable benchtop, closed beam</td><td>54 elements, Na–U</td><td>8 mm</td><td>Wellsite cuttings, prepared samples</td></tr>
 <tr><th scope="row"><a href="thermo-niton-xl3t-goldd.html">Thermo Niton XL3t GOLDD+</a></th><td>Handheld</td><td>Mg–U</td><td>3 mm</td><td>Alloy ID, precious metals, soil screening</td></tr>
 <tr><th scope="row"><a href="olympus-vanta-m.html">Olympus Vanta M</a></th><td>Handheld, rugged</td><td>See instrument page</td><td>3 or 8 mm</td><td>Mining, scrap, manufacturing QA</td></tr>
 </tbody></table></div>

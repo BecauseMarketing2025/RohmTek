@@ -2215,7 +2215,7 @@ section[id],[id].pg-anchor{scroll-margin-top:124px}
         <button class="chip" data-f="prep">Sample prep <span class="ct"></span></button>
       </div><label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search" aria-label="Search instruments"></label><div id="rail"></div><article id="spot"></article><div id="emptyNote"></div><div id="fdHome"><!-- ============ INSTRUMENT FINDER ============ -->
 <section class="sec fd-sec" id="finder" data-note>
-  <div class="note"><b>Instrument finder · discovery tool</b>Three questions lead to a recommendation that adds instruments to the quote list or routes to Lab Services. Hovering an answer previews its photo in the background; the strip below narrows the fleet live as you answer. The material → instrument mapping is a draft for RohmTek specialists to confirm. The <b>Basic / Advanced</b> choice (above the steps, with a line saying what Advanced adds) adds two questions for elemental work: the calibration, and a periodic table to pick the elements. Calibrations come from the rohmtek.com instrument pages and element ranges from RohmTek spec sheets; a specialist should confirm the calibration → instrument mapping.</div>
+  <div class="note"><b>Instrument finder · discovery tool</b>Three questions lead to a recommendation that adds instruments to the quote list or routes to Lab Services. Hovering an answer previews its photo in the background; the strip below narrows the fleet live as you answer. The material → instrument mapping is a draft for RohmTek specialists to confirm. The <b>Basic / Advanced</b> choice (above the steps, with a line saying what Advanced adds) adds two questions for elemental work: the calibration, and a periodic table to pick the elements. Calibrations come from the rohmtek.com instrument pages and the 54 elements from the list supplied by RohmTek; a specialist should confirm the calibration → instrument mapping.</div>
   <div class="fd-bg" id="fdBg" aria-hidden="true"></div>
   <div class="wrap fd">
     <div class="fd-intro">
@@ -2409,11 +2409,11 @@ function goTo(el){const h=document.documentElement;h.style.scrollSnapType='none'
 const quote=new Set();
 /* sample fleet detail: replace with approved specs; availability would come from Pulse */
 const EQX={
- tracer:{n:4,ship:'48h',specs:[['Technique','Energy-dispersive XRF'],['Use','Handheld or benchtop stand'],['Samples','Rock, cuttings, soil, powders'],['Element range','Na to U (air or helium purge)']],best:['Oil & Gas','Geology','Research']},
- titan:{n:3,ship:'48h',specs:[['Technique','Energy-dispersive XRF'],['Use','Handheld, point and shoot'],['Samples','Rock, soil, alloys'],['Element range','Na to U']],best:['Mining','Alloys','Soil']},
+ tracer:{n:4,ship:'48h',specs:[['Technique','Energy-dispersive XRF'],['Use','Handheld or benchtop stand'],['Samples','Rock, cuttings, soil, powders'],['Element range','54 elements, Na to U']],best:['Oil & Gas','Geology','Research']},
+ titan:{n:3,ship:'48h',specs:[['Technique','Energy-dispersive XRF'],['Use','Handheld, point and shoot'],['Samples','Rock, soil, alloys'],['Element range','54 elements, Na to U']],best:['Mining','Alloys','Soil']},
  vanta:{n:2,ship:'48h',specs:[['Technique','Energy-dispersive XRF'],['Use','Rugged handheld'],['Samples','Ore, soil, sediment'],['Element range','Mg to Y']],best:['Mining','Environmental','Geochemistry']},
  alpha:{n:2,ship:'72h',specs:[['Technique','FT-IR spectroscopy'],['Use','Compact benchtop'],['Samples','Solids, liquids, powders'],['Spectral range','350–8,000 cm⁻¹']],best:['Minerals','Polymers','Organics']},
- ctx:{n:1,ship:'72h',specs:[['Technique','Energy-dispersive XRF'],['Use','Benchtop, closed beam'],['Samples','Solids, liquids, powders'],['Element range','Na to U']],best:['Alloys','QA','Lab screening']},
+ ctx:{n:1,ship:'72h',specs:[['Technique','Energy-dispersive XRF'],['Use','Benchtop, closed beam'],['Samples','Solids, liquids, powders'],['Element range','54 elements, Na to U']],best:['Alloys','QA','Lab screening']},
  niton:{n:2,ship:'48h',specs:[['Technique','Energy-dispersive XRF'],['Detector','GOLDD+'],['Samples','Alloys, ore, soil'],['Element range','Mg to U, up to 30 elements']],best:['Alloys','Mining','Scrap']},
  tinyperm:{n:2,ship:'48h',specs:[['Technique','Air permeameter'],['Use','Portable probe'],['Samples','Core, slabs, outcrop'],['Range','0.01 mD to 10 D']],best:['Oil & Gas','Geothermal','CCS']},
  equotip:{n:3,ship:'48h',specs:[['Technique','Rebound hardness'],['Use','Portable'],['Samples','Metals, rock'],['Scales','150–950 HLD, 250–970 HLDL']],best:['Metals','Rock','QA']},
@@ -2707,7 +2707,7 @@ eqd.addEventListener('click',e=>{if(e.target===eqd)eqd.close()});
 const Q=[
  {k:'mat',q:'What are you testing?',o:[['rock','Rock, core &amp; cuttings','Formation, reservoir, geotech'],['ore','Ore &amp; mineral samples','Exploration, grade control'],['metal','Metals &amp; alloys','PMI, scrap sorting, QA'],['soil','Soil &amp; sediment','Environmental, agriculture'],['org','Plastics, liquids &amp; organics','Polymers, oils, coatings'],['other','Something else','Describe it in your quote']]},
  {k:'need',q:'What do you need to know?',o:[['elem','Elemental composition','Which elements, and how much'],['min','Mineral or molecular ID','What compounds are present'],['perm','Permeability','How easily fluids move through rock'],['hard','Hardness','Strength and wear of a surface'],['unsure','Not sure yet','A specialist will help you decide']]},
- {k:'cal',q:'Which calibration do you need?',o:[['alloy','Alloys &amp; metals','Grade ID, PMI, scrap sorting'],['precious','Precious metals','Gold karat and jewelry'],['geo','Mining &amp; geochemistry','Exploration, ore grade, cores'],['env','Soil &amp; environmental','Heavy metals in soil and sediment'],['rohs','RoHS &amp; consumer safety','Pb, As, Br, Cr, Cd screening'],['ree','Rare earths &amp; critical minerals','Critical mineral exploration'],['fuel','Oil &amp; fuel','Sulfur and heavy-metal thresholds'],['agri','Agriculture &amp; food','Plant nutrients, food safety'],['arch','Art, ceramics &amp; glass','Artifacts, obsidian, mudstone'],['custom','Custom or not sure','Built from your reference materials']]},
+ {k:'cal',q:'Which calibration do you need?',o:[['alloy','Alloys &amp; metals','Grade ID, PMI, scrap sorting'],['precious','Precious metals','Gold karat and jewelry'],['geo','Mining &amp; geochemistry','Exploration, ore grade, cores'],['env','Soil &amp; environmental','Heavy metals in soil and sediment'],['rohs','RoHS &amp; consumer safety','Pb, As, Br, Cr, Cd screening'],['ree','Rare earths &amp; critical minerals','Including Y, La and Ce'],['fuel','Oil &amp; fuel','Sulfur and heavy-metal thresholds'],['agri','Agriculture &amp; food','Plant nutrients, food safety'],['arch','Art, ceramics &amp; glass','Artifacts, obsidian, mudstone'],['custom','Custom or not sure','Built from your reference materials']]},
  {k:'els',q:'Which elements are you scanning for?',o:[]},
  {k:'where',q:'Where will you test?',o:[['field','In the field','Job site, mine, outcrop, plant floor'],['lab','In our own lab','Benchtop or stand-mounted'],['send','Send samples to RohmTek','Our Houston lab runs them for you']]}
 ];
@@ -2728,7 +2728,7 @@ const CAL={
  custom:{s:'Custom',ids:['tracer','titan','ctx','niton','vanta']}};
 const flow=()=>['mat','need',...(adv&&(!A.need||A.need==='elem')?['cal','els']:[]),'where'];
 const QK=k=>Q.find(x=>x.k===k);
-const covers=(id,z)=>!!PT_RANGE[id]&&z>=PT_RANGE[id].a&&z<=PT_RANGE[id].b;
+const covers=(id,z)=>!!PT_RANGE[id]&&PT_OK.has(z)&&z>=PT_RANGE[id].a&&z<=PT_RANGE[id].b;
 const sy=a=>a.map(z=>PT_SYM[z-1]).join(', ');
 const sn=id=>PT_RANGE[id].n.replace(/^(Bruker|Thermo|Olympus) /,'');
 let elsDraft=[];
@@ -2824,13 +2824,13 @@ function paintSteps(){const f=flow(),n=f.length;
 const bindBack=()=>{const b=$('.fd-back',card);b&&b.addEventListener('click',()=>{step--;delete A[flow()[step]];go(true)})};
 function askEls(n){
   const sel=new Set(A.els||elsDraft),cal=CAL[A.cal]||CAL.custom,calL=label('cal',A.cal)||'Custom';
-  let cells='';PT_SYM.forEach((sym,i)=>{const z=i+1,[r,c]=ptPos(z),off=PT_GAS.includes(z)||z>92,lt=z<11;
-    cells+=`<button type="button" class="ep${lt?' lt':''}" data-z="${z}" style="grid-row:${r};grid-column:${c}" title="${PT_NAME[i]} · ${z}${off?' · not measured':lt?' · lighter than XRF can read':''}" aria-label="${PT_NAME[i]}, ${sym}" aria-pressed="${sel.has(z)}"${off?' disabled':''}>${sym}</button>`});
+  let cells='';PT_SYM.forEach((sym,i)=>{const z=i+1,[r,c]=ptPos(z),off=!PT_OK.has(z);
+    cells+=`<button type="button" class="ep" data-z="${z}" style="grid-row:${r};grid-column:${c}" title="${PT_NAME[i]} · ${z}${off?' · not scanned':''}" aria-label="${PT_NAME[i]}, ${sym}" aria-pressed="${sel.has(z)}"${off?' disabled':''}>${sym}</button>`});
   card.innerHTML=`<div class="fd-view"><div class="fd-top"><small>Step ${step+1} of ${n}</small><button class="fd-back" type="button">← Back</button></div>
   <h3 class="fd-q">${QK('els').q}</h3><p class="fd-sub">Pick one or more. Coverage below is for analyzers with the <b>${calL.replace(/&amp;/g,'&')}</b> calibration.</p>
   ${cal.pick?`<div class="ept-pre"><button type="button" data-pick="${cal.pick.join(',')}">+ Add ${sy(cal.pick)}</button></div>`:''}
   <div class="ept-wrap"><div class="ept" role="group" aria-label="Periodic table: pick elements">${cells}<span class="ep-gap"></span></div></div>
-  <div class="ept-leg"><span><i class="on"></i>Selected</span><span><i></i>Measurable by XRF</span><span><i class="lt"></i>Lighter than sodium</span></div>
+  <div class="ept-leg"><span><i class="on"></i>Selected</span><span><i></i>Elements we scan for</span><span><i style="opacity:.35"></i>Not scanned</span></div>
   <p class="ept-bar" aria-live="polite"></p>
   <div class="fd-ctas"><button class="btn" type="button" id="eptGo">Continue <span class="arr">→</span></button><button class="txt" type="button" id="eptClr">Clear</button></div></div>`;
   const bar=$('.ept-bar',card),goB=$('#eptGo',card);
@@ -2862,7 +2862,8 @@ function ask(){
 /* ---------- Periodic table: which elements each XRF analyzer covers (RohmTek spec sheets) ---------- */
 const PT_SYM='H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og'.split(' ');
 const PT_NAME='Hydrogen Helium Lithium Beryllium Boron Carbon Nitrogen Oxygen Fluorine Neon Sodium Magnesium Aluminum Silicon Phosphorus Sulfur Chlorine Argon Potassium Calcium Scandium Titanium Vanadium Chromium Manganese Iron Cobalt Nickel Copper Zinc Gallium Germanium Arsenic Selenium Bromine Krypton Rubidium Strontium Yttrium Zirconium Niobium Molybdenum Technetium Ruthenium Rhodium Palladium Silver Cadmium Indium Tin Antimony Tellurium Iodine Xenon Cesium Barium Lanthanum Cerium Praseodymium Neodymium Promethium Samarium Europium Gadolinium Terbium Dysprosium Holmium Erbium Thulium Ytterbium Lutetium Hafnium Tantalum Tungsten Rhenium Osmium Iridium Platinum Gold Mercury Thallium Lead Bismuth Polonium Astatine Radon Francium Radium Actinium Thorium Protactinium Uranium Neptunium Plutonium Americium Curium Berkelium Californium Einsteinium Fermium Mendelevium Nobelium Lawrencium Rutherfordium Dubnium Seaborgium Bohrium Hassium Meitnerium Darmstadtium Roentgenium Copernicium Nihonium Flerovium Moscovium Livermorium Tennessine Oganesson'.split(' ');
-const PT_GAS=[2,10,18,36,54,86,118]; /* noble gases: not measured in solid or liquid samples */
+/* the only elements RohmTek scans for, on any instrument (list supplied by RohmTek, Dec 2026) */
+const PT_OK=new Set('Na Mg Al Si P S Cl K Ca Ti V Cr Mn Fe Co Ni Cu Zn Ga As Se Br Rb Sr Y Zr Nb Mo Ru Rh Pd Ag Cd In Sn Sb Te I Ba La Ce Hf Ta W Re Ir Pt Au Hg Tl Pb Bi Th U'.split(' ').map(s=>PT_SYM.indexOf(s)+1));
 const PT_RANGE={
   tracer:{n:'Bruker Tracer 5g',a:11,b:92,note:'Air or helium purge; helium improves the light elements.'},
   titan:{n:'Bruker S1 Titan',a:11,b:92,note:'Calibrations for alloys, geochemistry and more.'},
@@ -2879,10 +2880,10 @@ let ptDlg=null,ptBack=null;
 function ptPaint(id){
   const r=PT_RANGE[id];
   ptDlg.querySelectorAll('.pt-tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===id));
-  ptDlg.querySelectorAll('.pt-el').forEach(c=>{const z=+c.dataset.z,gas=PT_GAS.includes(z),on=z>=r.a&&z<=r.b&&!gas;
-    c.classList.toggle('on',on);c.classList.toggle('gas',gas&&z>=r.a&&z<=r.b)});
-  const n=PT_SYM.filter((_,i)=>i+1>=r.a&&i+1<=r.b&&!PT_GAS.includes(i+1)).length;
-  ptDlg.querySelector('.pt-range').innerHTML=`<b>${PT_SYM[r.a-1]}</b> (${r.a}) to <b>${PT_SYM[r.b-1]}</b> (${r.b}) <span>· ${n} elements in range</span>`;
+  ptDlg.querySelectorAll('.pt-el').forEach(c=>{const on=covers(id,+c.dataset.z);
+    c.classList.toggle('on',on)});
+  const n=PT_SYM.filter((_,i)=>covers(id,i+1)).length;
+  ptDlg.querySelector('.pt-range').innerHTML=`<b>${PT_SYM[r.a-1]}</b> (${r.a}) to <b>${PT_SYM[r.b-1]}</b> (${r.b}) <span>· ${n} elements</span>`;
   ptDlg.querySelector('.pt-inote').textContent=r.note}
 function openPT(id,from){
   if(!ptDlg){
@@ -2894,12 +2895,12 @@ function openPT(id,from){
       <div class="pt-tabs" role="tablist">${Object.entries(PT_RANGE).map(([k,v])=>`<button type="button" role="tab" data-k="${k}">${v.n.replace(/^(Bruker|Thermo|Olympus) /,'')}</button>`).join('')}</div>
       <div class="pt-meta"><p class="pt-range"></p><p class="pt-inote"></p></div>
       <div class="pt-scroll"><div class="pt-grid">${cells}</div></div>
-      <div class="pt-legend"><span><i class="k on"></i>In range</span><span><i class="k"></i>Outside range</span><span><i class="k gas"></i>Noble gas, not measured</span></div>
-      <p class="pt-foot">Ranges from RohmTek’s spec sheets. Which elements report, and how low they go, depends on the calibration, the sample and its matrix. A specialist confirms the setup for your application.</p>`;
+      <div class="pt-legend"><span><i class="k on"></i>Can scan</span><span><i class="k"></i>Not scanned</span></div>
+      <p class="pt-foot">These are the elements RohmTek scans for. Which ones report, and how low they go, depends on the calibration, the sample and its matrix. A specialist confirms the setup for your application.</p>`;
     ptDlg.insertAdjacentHTML('beforeend','<div class="pt-tip" role="tooltip" hidden><b></b><span></span></div>');
     document.body.appendChild(ptDlg);
     {const tip=ptDlg.querySelector('.pt-tip');
-      const showTip=c=>{const z=+c.dataset.z,st=c.classList.contains('on')?'In range':c.classList.contains('gas')?'Noble gas, not measured':'Outside range';
+      const showTip=c=>{const z=+c.dataset.z,st=c.classList.contains('on')?'Can scan':'Not scanned';
         tip.querySelector('b').textContent=PT_NAME[z-1];tip.querySelector('span').textContent=`${PT_SYM[z-1]} · ${z} · ${st}`;tip.classList.toggle('on',c.classList.contains('on'));
         tip.hidden=false;const r=c.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;
         let x=r.left+r.width/2-tw/2;x=Math.max(8,Math.min(innerWidth-tw-8,x));let y=r.top-th-12;if(y<8)y=r.bottom+12;
