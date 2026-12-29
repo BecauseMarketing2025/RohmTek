@@ -191,7 +191,7 @@ p{margin:0}
 .drawer details[open] summary::after{content:"–"}
 .drawer .d-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 0 18px}
 .drawer .d-grid a{display:grid;gap:8px;text-decoration:none;font:500 13px/1.25 var(--f-body)}
-.drawer .d-grid img{aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:var(--char-2)}
+.drawer .d-grid img{aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:var(--white)}
 .drawer .d-list{display:grid;padding:0 0 14px}
 .drawer .d-list a{padding:10px 4px;text-decoration:none;color:#d4d8d6}
 .drawer-cta{padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));border-top:1px solid var(--line-d);display:grid;gap:10px}
@@ -1409,7 +1409,12 @@ body{margin:0}
 .rail .ri:hover{transform:translateY(-2px)}
 .rail .ri .th{width:60px;height:60px;border-radius:6px;background:radial-gradient(circle at 50% 44%,#fff 0,#f3f3f1 50%,#e2e2df 100%)}
 .rail .ri .th img{object-fit:contain;width:86%;height:86%} /* no blend modes in swipeable rows: iPhone Safari drops the scroll */
-.rail img,.recs img,.fs img{mix-blend-mode:normal!important}
+.rail img,.recs img,.fs img,.cmph .ph img{mix-blend-mode:normal!important}
+/* product tags set on admin.html ("New", "Available for purchase") */
+.ptags{position:absolute;left:16px;top:48px;z-index:2;display:flex;flex-wrap:wrap;gap:5px;max-width:calc(100% - 32px)}
+.ptags i{font:600 11px/1 var(--f-body);font-style:normal;background:var(--green);color:#04140a;padding:6px 9px;border-radius:99px}
+.eqc-ph .ptags{left:12px;top:42px}.home .spot-ph .ptags{left:12px;top:42px;max-width:52%}
+.ptags.flow{position:static;max-width:none}
 .rail .ri small{font-size:9.5px;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rail .ri b{font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rail .ri .bf{display:none}
@@ -1888,6 +1893,7 @@ section[id],[id].pg-anchor{scroll-margin-top:124px}
           <button data-c="perm">Permeability <span>01</span></button>
           <button data-c="hard">Hardness <span>01</span></button>
           <button data-c="prep">Sample prep <span>01</span></button>
+          <button data-c="other" hidden>Other <span>00</span></button>
           <button data-c="bruker" class="cat-bk">Bruker <span>04</span></button>
         </div>
       </div>
@@ -2219,6 +2225,7 @@ section[id],[id].pg-anchor{scroll-margin-top:124px}
         <button class="chip" data-f="perm">Permeability <span class="ct"></span></button>
         <button class="chip" data-f="hard">Hardness <span class="ct"></span></button>
         <button class="chip" data-f="prep">Sample prep <span class="ct"></span></button>
+        <button class="chip" data-f="other" hidden>Other <span class="ct"></span></button>
       </div><label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search" aria-label="Search instruments"></label><div id="rail"></div><article id="spot"></article><div id="emptyNote"></div><div id="fdHome"><!-- ============ INSTRUMENT FINDER ============ -->
 <section class="sec fd-sec" id="finder" data-note>
   <div class="note"><b>Instrument finder · discovery tool</b>Three questions lead to a recommendation that adds instruments to the quote list or routes to Lab Services. Hovering an answer previews its photo in the background; the strip below narrows the fleet live as you answer. The material → instrument mapping is a draft for RohmTek specialists to confirm. The <b>Basic / Advanced</b> choice (above the steps, with a line saying what Advanced adds) adds two questions for elemental work: the calibration, and a periodic table to pick the elements. Calibrations come from the rohmtek.com instrument pages and the 54 elements from the list supplied by RohmTek; a specialist should confirm the calibration → instrument mapping.</div>
@@ -2292,6 +2299,53 @@ const SHOTS={tinyperm:'img/shot-tinyperm.webp',tracer:'img/shot-tracer.webp',tit
 PRODUCTS.forEach(p=>p.shot=SHOTS[p.id]||'');
 /* one page per instrument, on rohmtek.com's URL slugs */
 const PDP={tracer:'bruker-tracer-5g.html',titan:'bruker-s1-titan.html',ctx:'bruker-ctx.html',alpha:'bruker-alpha-ii.html',vanta:'olympus-vanta-m.html',tinyperm:'ner-tinyperm3.html',niton:'thermo-niton-xl3t-goldd.html',equotip:'equotip-piccolo-2.html',mm400:'retsch-mm400.html'};
+/* sample fleet detail: replace with approved specs; availability would come from Pulse */
+const EQX={
+ tracer:{n:4,ship:'48h',specs:[['Technique','Energy-dispersive XRF'],['Use','Handheld or benchtop stand'],['Samples','Rock, cuttings, soil, powders'],['Element range','54 elements, Na to U']],best:['Oil & Gas','Geology','Research']},
+ titan:{n:3,ship:'48h',specs:[['Technique','Energy-dispersive XRF'],['Use','Handheld, point and shoot'],['Samples','Rock, soil, alloys'],['Element range','54 elements, Na to U']],best:['Mining','Alloys','Soil']},
+ vanta:{n:2,ship:'48h',specs:[['Technique','Energy-dispersive XRF'],['Use','Rugged handheld'],['Samples','Ore, soil, sediment'],['Element range','Mg to Y']],best:['Mining','Environmental','Geochemistry']},
+ alpha:{n:2,ship:'72h',specs:[['Technique','FT-IR spectroscopy'],['Use','Compact benchtop'],['Samples','Solids, liquids, powders'],['Spectral range','350–8,000 cm⁻¹']],best:['Minerals','Polymers','Organics']},
+ ctx:{n:1,ship:'72h',specs:[['Technique','Energy-dispersive XRF'],['Use','Benchtop, closed beam'],['Samples','Solids, liquids, powders'],['Element range','54 elements, Na to U']],best:['Alloys','QA','Lab screening']},
+ niton:{n:2,ship:'48h',specs:[['Technique','Energy-dispersive XRF'],['Detector','GOLDD+'],['Samples','Alloys, ore, soil'],['Element range','Mg to U, up to 30 elements']],best:['Alloys','Mining','Scrap']},
+ tinyperm:{n:2,ship:'48h',specs:[['Technique','Air permeameter'],['Use','Portable probe'],['Samples','Core, slabs, outcrop'],['Range','0.01 mD to 10 D']],best:['Oil & Gas','Geothermal','CCS']},
+ equotip:{n:3,ship:'48h',specs:[['Technique','Rebound hardness'],['Use','Portable'],['Samples','Metals, rock'],['Scales','150–950 HLD, 250–970 HLDL']],best:['Metals','Rock','QA']},
+ mm400:{n:1,ship:'72h',specs:[['Technique','Mixer / ball mill'],['Use','Benchtop'],['Samples','Rock, soil, powders'],['Capacity','[Confirm]']],best:['XRF / XRD prep','Geochemistry','Mining']}
+};
+/* ---------- Live product list ----------
+   The list above is the built-in copy. When docs/products-config.js holds the Google web app address, the list saved on
+   admin.html replaces it: the last copy seen shows at once, then the newest one is fetched and the page repaints. */
+const CATL={xrf:'XRF',ftir:'FT-IR',perm:'Permeability',hard:'Hardness',prep:'Sample prep',other:'Other'};
+const BUILTIN=JSON.parse(JSON.stringify({p:PRODUCTS,x:EQX})),BUILT_IDS=BUILTIN.p.map(p=>p.id),PAGES={...PDP};
+const onCatalog=[],CAT_KEY='rtProducts1',hasP=id=>PRODUCTS.some(p=>p.id===id);
+function setCatalog(ps,xs){PRODUCTS.splice(0,PRODUCTS.length,...ps);for(const k in EQX)delete EQX[k];Object.assign(EQX,xs);for(const k in PDP)delete PDP[k];ps.forEach(p=>PDP[p.id]=PAGES[p.id]||'instrument.html?id='+p.id)}
+function applyCatalog(d){
+  if(!d){const b=JSON.parse(JSON.stringify(BUILTIN));setCatalog(b.p,b.x);return true}
+  const t=(v,n=120)=>String(v==null?'':v).trim().slice(0,n).replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'″').replace(/`/g,'’');
+  const list=(v,n,len)=>(Array.isArray(v)?v:[]).map(x=>t(x,len)).filter(Boolean).slice(0,n);
+  const pic=v=>{v=String(v||'');if(v.startsWith('photo:'))v=String((d.photos||{})[v.slice(6)]||'');
+    return /^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(v)||(/^img\/[\w.\/-]+$/.test(v)&&!v.includes('..'))?v:''};
+  const ps=[],xs={},seen=new Set();
+  (Array.isArray(d.products)?d.products:[]).forEach(o=>{const id=String(o&&o.id||'');if(!/^[a-z0-9][a-z0-9-]{0,47}$/.test(id)||seen.has(id)||o.hidden||!t(o.name))return;seen.add(id);
+    const cat=CATL[o.cat]&&Object.hasOwn(CATL,o.cat)?o.cat:'other';
+    ps.push({id,mfr:t(o.mfr,40),name:t(o.name,60),cat,catL:t(o.catL,40)||CATL[cat],img:pic(o.img),shot:pic(o.shot),pos:/^\d{1,3}% \d{1,3}%$/.test(o.pos)?o.pos:'',d:t(o.d,300),long:t(o.long,1200),tags:list(o.tags,3,28)});
+    xs[id]={n:'',ship:'',specs:(Array.isArray(o.specs)?o.specs:[]).filter(Array.isArray).map(([k,v])=>[t(k,40),t(v,90)]).filter(([k,v])=>k&&v).slice(0,4),best:list(o.best,5,40)}});
+  if(!ps.length)return false;setCatalog(ps,xs);return true}
+let catCache=null;try{catCache=JSON.parse(localStorage.getItem(CAT_KEY));if(catCache&&!applyCatalog(catCache))catCache=null}catch(e){catCache=null}
+const repaint=()=>onCatalog.forEach(f=>{try{f()}catch(e){console.error(e)}});
+let catReady=false,catDirty=false;
+async function refreshProducts(){
+  const u=String(window.ROHMTEK_PRODUCTS_URL||''),drop=()=>{try{localStorage.removeItem(CAT_KEY)}catch(e){}if(catCache){catCache=null;applyCatalog(null);catDirty=true}};
+  try{
+    if(!/^https:\/\/script\.google\.com\/|^http:\/\/localhost[:\/]/.test(u))drop();
+    else{const v=catCache&&catCache.url===u?catCache.version:'';
+      const d=await (await fetch(u+'?v='+encodeURIComponent(v||''),{credentials:'omit'})).json();
+      if(d&&d.same){/* already showing the newest list */}
+      else if(d&&d.products===null)drop();
+      else if(d&&applyCatalog(d)){catDirty=true;catCache={url:u,version:d.version,products:d.products,photos:d.photos};try{localStorage.setItem(CAT_KEY,JSON.stringify(catCache))}catch(e){try{localStorage.removeItem(CAT_KEY)}catch(_){}}}}
+  }catch(e){/* offline or blocked: keep the list already on the page */}
+  catReady=true;if(catDirty)repaint();dispatchEvent(new Event('productsready'))}
+{const c=document.createElement('script');c.src='products-config.js';c.onload=c.onerror=refreshProducts;document.head.appendChild(c)}
+const tagsH=p=>p.tags&&p.tags.length?`<span class="ptags">${p.tags.map(t=>`<i>${t}</i>`).join('')}</span>`:'';
 const pimg=(p,alt='')=>p.shot?`<img class="shot" src="${p.shot}" alt="${alt}" loading="lazy">`:p.img?`<img src="${p.img}" alt="${alt}" loading="lazy">`:'';
 const INDUSTRIES=[
   {n:'Oil & Gas',mi:'img/ind-oil-gas-web.jpg',img:'img/ind-oil-gas-web.jpg',t:'Characterize cuttings and core faster, from wellsite to lab.',p:'Elemental and mineralogical data to support geosteering, formation evaluation and completions decisions.',eq:['Bruker Tracer 5g','Bruker S1 Titan','NER TinyPerm3'],m:['XRD','XRF','TOC','Sample Prep']},
@@ -2333,13 +2387,16 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMega();closeDr
 $$('.mega a').forEach(a=>a.addEventListener('click',closeMega));
 
 /* mega equipment grid */
-function renderMega(c='all'){
+let megaC='all';
+function renderMega(c='all'){megaC=c;
   $('#megaProds').innerHTML=PRODUCTS.map(p=>`<a class="mp ${c==='bruker'?(p.mfr!=='Bruker'?'dim':''):(c!=='all'&&p.cat!==c?'dim':'')}" href="${PDP[p.id]||'equipment.html'}" data-pid="${p.id}">
     <div class="ph">${pimg(p,p.mfr+' '+p.name)}</div>
     <small>${p.mfr.toUpperCase()}</small><b>${p.name}${b3d(p)}</b></a>`).join('');
   $$('#megaProds a').forEach(a=>a.addEventListener('click',closeMega));
 }
 renderMega();
+function megaCounts(){$$('#megaCats button').forEach(b=>{const c=b.dataset.c,n=c==='all'?PRODUCTS.length:PRODUCTS.filter(p=>c==='bruker'?p.mfr==='Bruker':p.cat===c).length;b.querySelector('span').textContent=String(n).padStart(2,'0');b.hidden=!n})}
+megaCounts();onCatalog.push(()=>{renderMega(megaC);megaCounts()});
 $$('#megaCats button').forEach(b=>{
   const go=()=>{$$('#megaCats button').forEach(x=>x.classList.toggle('on',x===b));renderMega(b.dataset.c)};
   b.addEventListener('mouseenter',go);b.addEventListener('click',go);b.addEventListener('focus',go);
@@ -2353,6 +2410,7 @@ $$('.ind-link').forEach(a=>a.addEventListener('click',()=>selectInd(+a.dataset.i
     perm:['img/tinyperm-lab.webp','Permeability','Portable air permeameters for core, slabs and outcrop.'],
     hard:['img/tiny-perm-06.jpg','Hardness','Portable rebound hardness testing for metals and rock.'],
     prep:['img/sieve-and-split-2.jpg','Sample prep','Grinding and preparation equipment for XRF and XRD samples.'],
+    other:['img/kit-6.jpg','More instruments','Other instruments in the rental fleet.'],
     bruker:['img/xrf-tracer-5.jpg','Bruker instruments','Bruker XRF and FT-IR instruments to rent or buy. RohmTek is a Certified Bruker Distributor.']};
   const CO={'About RohmTek':'img/rt-helmet.jpg','Team & Credentials':'img/kit-2.jpg','Case Studies':'img/starsteer.jpg','Bruker Distributor':{img:'img/bruker-logo.svg',shot:true},
     'Resources':'img/xrf-tracer-3.jpg','Events':'img/kit-6.jpg','FAQ':'img/ey-smiling.jpg','Contact':'img/titan-demo-8.jpg'};
@@ -2401,32 +2459,30 @@ $$('.ind-link').forEach(a=>a.addEventListener('click',()=>selectInd(+a.dataset.i
 
 /* drawer */
 const drawer=$('#drawer');
-$('#drawerProds').innerHTML=PRODUCTS.slice(0,6).map(p=>`<a href="${PDP[p.id]||'equipment.html'}" data-pid="${p.id}">${pimg(p)||'<img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" loading="lazy" decoding="async">'}${p.mfr} ${p.name}</a>`).join('')+'<a href="equipment.html" style="grid-column:1/-1;color:var(--green)">View all equipment →</a>';
+const drawerProds=()=>{$('#drawerProds').innerHTML=PRODUCTS.slice(0,6).map(p=>`<a href="${PDP[p.id]||'equipment.html'}" data-pid="${p.id}">${pimg(p)||'<img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" loading="lazy" decoding="async">'}${p.mfr} ${p.name}</a>`).join('')+'<a href="equipment.html" style="grid-column:1/-1;color:var(--green)">View all equipment →</a>';
+  $$('#drawerProds a').forEach(a=>a.addEventListener('click',()=>closeDrawer()))};
+drawerProds();onCatalog.push(drawerProds);
 function openDrawer(){drawer.classList.add('show');drawer.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
 function closeDrawer(){drawer.classList.remove('show');drawer.setAttribute('aria-hidden','true');document.body.style.overflow=''}
 $('#burger').addEventListener('click',openDrawer);$('#drawerClose').addEventListener('click',closeDrawer);
-$$('#drawer a').forEach(a=>a.addEventListener('click',closeDrawer));
+$$('#drawer a').filter(a=>!a.closest('#drawerProds')).forEach(a=>a.addEventListener('click',closeDrawer));
 /* one menu group open at a time */
 {const gs=$$('#drawer details');gs.forEach(g=>g.addEventListener('toggle',()=>{if(g.open)gs.forEach(o=>{if(o!==g)o.open=false})}))}
 /* instruments in the menus open that instrument in the equipment spotlight */
 /* menu instrument links open the instrument pages */
 /* smooth scroll to a section; snapping pauses so it can't pull the page back mid-scroll */
-function goTo(el){const h=document.documentElement;h.style.scrollSnapType='none';el.scrollIntoView({behavior:reduce?'auto':'smooth'});let t;const done=()=>{clearTimeout(t);removeEventListener('scrollend',done);h.style.scrollSnapType=''};addEventListener('scrollend',done);t=setTimeout(done,1800)}
+let jumping=null;
+function goTo(el){const h=document.documentElement,me=jumping={},top=()=>Math.max(0,Math.min(h.scrollHeight-innerHeight,el.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(h).scrollPaddingTop)||0)-(parseFloat(getComputedStyle(el).scrollMarginTop)||0)));
+  h.style.scrollSnapType='none';el.scrollIntoView({behavior:reduce?'auto':'smooth'});
+  /* arrived = the page has rested for a moment. A phone's address bar can change the strip heights on the way, so land exactly before snapping returns */
+  let y=scrollY,still=0,n=0;const stop=()=>{if(jumping===me)jumping=null;clearInterval(iv);removeEventListener('touchstart',stop);removeEventListener('wheel',stop);h.style.scrollSnapType=''};
+  const iv=setInterval(()=>{if(jumping!==me){clearInterval(iv);removeEventListener('touchstart',stop);removeEventListener('wheel',stop);return}
+    still=Math.abs(scrollY-y)<1?still+1:0;y=scrollY;if(still<4&&++n<60)return;
+    if(Math.abs(top()-scrollY)>2){scrollTo({top:top(),behavior:'instant'});if(n<60){still=2;n+=5;return}}stop()},50);
+  addEventListener('touchstart',stop,{passive:true});addEventListener('wheel',stop,{passive:true})}
 
 /* ---------- Equipment carousel + quote list ---------- */
 const quote=new Set();
-/* sample fleet detail: replace with approved specs; availability would come from Pulse */
-const EQX={
- tracer:{n:4,ship:'48h',specs:[['Technique','Energy-dispersive XRF'],['Use','Handheld or benchtop stand'],['Samples','Rock, cuttings, soil, powders'],['Element range','54 elements, Na to U']],best:['Oil & Gas','Geology','Research']},
- titan:{n:3,ship:'48h',specs:[['Technique','Energy-dispersive XRF'],['Use','Handheld, point and shoot'],['Samples','Rock, soil, alloys'],['Element range','54 elements, Na to U']],best:['Mining','Alloys','Soil']},
- vanta:{n:2,ship:'48h',specs:[['Technique','Energy-dispersive XRF'],['Use','Rugged handheld'],['Samples','Ore, soil, sediment'],['Element range','Mg to Y']],best:['Mining','Environmental','Geochemistry']},
- alpha:{n:2,ship:'72h',specs:[['Technique','FT-IR spectroscopy'],['Use','Compact benchtop'],['Samples','Solids, liquids, powders'],['Spectral range','350–8,000 cm⁻¹']],best:['Minerals','Polymers','Organics']},
- ctx:{n:1,ship:'72h',specs:[['Technique','Energy-dispersive XRF'],['Use','Benchtop, closed beam'],['Samples','Solids, liquids, powders'],['Element range','54 elements, Na to U']],best:['Alloys','QA','Lab screening']},
- niton:{n:2,ship:'48h',specs:[['Technique','Energy-dispersive XRF'],['Detector','GOLDD+'],['Samples','Alloys, ore, soil'],['Element range','Mg to U, up to 30 elements']],best:['Alloys','Mining','Scrap']},
- tinyperm:{n:2,ship:'48h',specs:[['Technique','Air permeameter'],['Use','Portable probe'],['Samples','Core, slabs, outcrop'],['Range','0.01 mD to 10 D']],best:['Oil & Gas','Geothermal','CCS']},
- equotip:{n:3,ship:'48h',specs:[['Technique','Rebound hardness'],['Use','Portable'],['Samples','Metals, rock'],['Scales','150–950 HLD, 250–970 HLDL']],best:['Metals','Rock','QA']},
- mm400:{n:1,ship:'72h',specs:[['Technique','Mixer / ball mill'],['Use','Benchtop'],['Samples','Rock, soil, powders'],['Capacity','[Confirm]']],best:['XRF / XRD prep','Geochemistry','Mining']}
-};
 const rail=$('#rail'),spot=$('#spot');let curEq='tracer',eqView='use';
 const MODELS={tracer:'3d/tracer-glb.js'};let v3dPulsed=false;
 function spotPh(p){
@@ -2480,20 +2536,20 @@ const availTxt=x=>`${x.n} available · ships in ${x.ship}`;
 function renderRail(){
   rail.innerHTML=PRODUCTS.map(p=>{const x=EQX[p.id];return `<button class="ri" role="option" type="button" data-id="${p.id}" data-cat="${p.cat}" data-s="${(p.mfr+' '+p.name+' '+p.catL+' '+x.best.join(' ')).toLowerCase()}">
     <span class="th">${pimg(p)||'PHOTO<br>NEEDED'}</span>
-    <span><small>${p.mfr}</small><b>${p.name}${b3d(p)}</b><span class="bf">Best for ${x.best.join(', ')}</span></span>
+    <span><small>${p.mfr}</small><b>${p.name}${b3d(p)}</b>${x.best.length?`<span class="bf">Best for ${x.best.join(', ')}</span>`:''}</span>
     </button>`}).join('');
   $$('.ri',rail).forEach(r=>{r.addEventListener('click',()=>pick(r.dataset.id,true));
     r.addEventListener('keydown',e=>{const fw=e.key==='ArrowRight'||e.key==='ArrowDown',bw=e.key==='ArrowLeft'||e.key==='ArrowUp';if(!fw&&!bw)return;e.preventDefault();const vis=$$('.ri:not([hidden])',rail);const i=vis.indexOf(r)+(fw?1:-1);const n=vis[(i+vis.length)%vis.length];n.focus();pick(n.dataset.id)})});
 }
 function pick(id,user){
-  curEq=id;const p=PRODUCTS.find(x=>x.id===id),x=EQX[id],i=PRODUCTS.indexOf(p);
+  if(!hasP(id))id=PRODUCTS[0].id;curEq=id;const p=PRODUCTS.find(x=>x.id===id),x=EQX[id],i=PRODUCTS.indexOf(p);
   $$('.ri',rail).forEach(r=>{const on=r.dataset.id===id;r.classList.toggle('on',on);r.setAttribute('aria-selected',on)});
   {const t=$('.ri.on',rail);if(t&&rail.scrollWidth>rail.clientWidth){const l=t.offsetLeft,w=t.offsetWidth;if(l<rail.scrollLeft||l+w>rail.scrollLeft+rail.clientWidth)rail.scrollTo({left:l-rail.clientWidth/2+w/2,behavior:reduce?'auto':'smooth'})}}
   const added=quote.has(id);
-  spot.innerHTML=`${spotPh(p)}<span class="cat">${p.catL}</span><span class="idx"><b>${String(i+1).padStart(2,'0')}</b> / ${String(PRODUCTS.length).padStart(2,'0')}</span></div>
+  spot.innerHTML=`${spotPh(p)}<span class="cat">${p.catL}</span>${tagsH(p)}<span class="idx"><b>${String(i+1).padStart(2,'0')}</b> / ${String(PRODUCTS.length).padStart(2,'0')}</span></div>
   <div class="spot-body"><span class="mfr">${p.mfr}</span><h3>${p.name}</h3><p>${p.d}</p>
   <dl class="specs">${x.specs.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
-  <div class="best"><em>Best for</em>${x.best.map(b=>`<span>${b}</span>`).join('')}</div>
+  ${x.best.length?`<div class="best"><em>Best for</em>${x.best.map(b=>`<span>${b}</span>`).join('')}</div>`:''}
   <div class="spot-acts"><button class="add ${added?'added':''}" data-id="${id}" type="button" aria-pressed="${added}">${added?'✓ Added to quote':'+ Request availability'}</button><a class="det" href="${PDP[id]||'equipment.html'}">Full specs →</a></div></div>`;
   $('.add',spot).addEventListener('click',()=>toggleQuote(id));
   $$('.view button,.v3d-cta',spot).forEach(b=>b.addEventListener('click',()=>{eqView=b.dataset.v;pick(curEq)}));
@@ -2523,7 +2579,9 @@ if($('#railNav')){$('#railPrev').addEventListener('click',()=>rail.scrollBy({lef
   rail.addEventListener('scroll',railNav,{passive:true});new ResizeObserver(railNav).observe(rail);railNav()}
 {const v3io=new IntersectionObserver(es=>{if(!es[0].isIntersecting||v3dPulsed)return;v3dPulsed=true;const c=$('.v3d-cta',spot);if(c&&!reduce)c.classList.add('pulse');v3io.disconnect()},{threshold:.5});v3io.observe(spot)}
 let fCat='all';
-$$('#filters .chip').forEach(b=>{const f=b.dataset.f;b.querySelector('.ct').textContent=f==='all'?PRODUCTS.length:PRODUCTS.filter(p=>p.cat===f).length});
+function chipCounts(){$$('#filters .chip').forEach(b=>{const f=b.dataset.f,n=f==='all'?PRODUCTS.length:PRODUCTS.filter(p=>p.cat===f).length;b.querySelector('.ct').textContent=n;b.hidden=!n;
+  if(!n&&fCat===f){fCat='all';$$('#filters .chip').forEach(x=>x.classList.toggle('on',x.dataset.f==='all'))}})}
+chipCounts();
 function filter(){
   const q=$('#q').value.trim().toLowerCase();let n=0,first=null;
   $$('.ri',rail).forEach(c=>{const ok=(fCat==='all'||c.dataset.cat===fCat)&&(!q||c.dataset.s.includes(q));c.hidden=!ok;n+=ok;if(ok&&!first)first=c});
@@ -2532,6 +2590,9 @@ function filter(){
 }
 $$('#filters .chip').forEach(b=>b.addEventListener('click',()=>{$$('#filters .chip').forEach(x=>x.classList.toggle('on',x===b));fCat=b.dataset.f;filter()}));
 $('#q').addEventListener('input',filter);
+onCatalog.push(()=>{const x=rail.scrollLeft,v3=eqView==='3d'&&$('#spot3d',spot)&&hasP(curEq);chipCounts();renderRail();rail.scrollLeft=x;
+  if(v3)$$('.ri',rail).forEach(r=>r.classList.toggle('on',r.dataset.id===curEq));else pick(curEq);
+  [...quote].forEach(id=>{if(!hasP(id))quote.delete(id)});const c=$('#qlCount');c.textContent=quote.size;c.classList.toggle('on',quote.size>0);renderSel();filter()});
 /* rental period: mirrors the quote form's dates */
 (()=>{const a=$('#rpStart'),b=$('#rpEnd'),qa=$('#d1'),qb=$('#d2'),out=$('#rpDays');if(!a||!b||!qa||!qb)return;
   const today=new Date().toISOString().slice(0,10);a.min=today;b.min=today;
@@ -2699,17 +2760,17 @@ const eqd=document.createElement('dialog');eqd.className='eqd';eqd.setAttribute(
 function openEq(id){
   const p=PRODUCTS.find(x=>x.id===id),x=EQX[id],added=quote.has(id);
   const ph=p.shot?`<img src="${p.shot}" alt="${p.mfr} ${p.name}">`:p.img?`<img class="use" src="${p.img}" alt="${p.mfr} ${p.name} in use">`:'<span class="none">PRODUCT PHOTO<br>NEEDED</span>';
-  eqd.innerHTML=`<div class="eqd-ph ${p.shot?'studio':''}">${ph}<span class="cat">${p.catL}</span></div>
+  eqd.innerHTML=`<div class="eqd-ph ${p.shot?'studio':''}">${ph}<span class="cat">${p.catL}</span>${tagsH(p)}</div>
   <div class="eqd-body">
     <button class="eqd-x" type="button" aria-label="Close">×</button>
     <span class="eqd-mfr">${p.mfr}</span><h3>${p.name}${b3d(p,"lg")}</h3><p>${p.d}</p>
     <dl class="specs">${x.specs.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
-    <div class="best"><em>Best for</em>${x.best.map(b=>`<span>${b}</span>`).join('')}</div>
+    ${x.best.length?`<div class="best"><em>Best for</em>${x.best.map(b=>`<span>${b}</span>`).join('')}</div>`:''}
     <div class="eqd-acts"><button class="add ${added?'added':''}" data-id="${id}" type="button" aria-pressed="${added}">${added?'✓ Added to quote':'+ Request availability'}</button><button class="eqd-cat" type="button">View in catalog →</button><a class="eqd-pg" href="${PDP[id]||'equipment.html'}">Full instrument page →</a>${has3d(id)?'<button class="eqd-cat eqd-3d" type="button">View in 3D →</button>':''}</div>
   </div>`;
   $('.eqd-x',eqd).addEventListener('click',()=>eqd.close());
   $('.add',eqd).addEventListener('click',()=>toggleQuote(id));
-  $$('.eqd-cat',eqd).forEach(btn=>btn.addEventListener('click',()=>{eqd.close();if(btn.classList.contains('eqd-3d'))eqView='3d';if(fCat!=='all')$('#filters .chip[data-f="all"]').click();pick(id);$('#equipment').scrollIntoView({behavior:reduce?'auto':'smooth'})}));
+  $$('.eqd-cat',eqd).forEach(btn=>btn.addEventListener('click',()=>{eqd.close();if(btn.classList.contains('eqd-3d'))eqView='3d';if(fCat!=='all')$('#filters .chip[data-f="all"]').click();pick(id);goTo($('#equipment'))}));
   eqd.showModal();$('.add',eqd).focus();
 }
 eqd.addEventListener('click',e=>{if(e.target===eqd)eqd.close()});
@@ -2808,14 +2869,17 @@ const NEED={elem:['tracer','titan','vanta','ctx','niton','mm400'],min:['alpha','
 function matches(){
   if(step===flow().length){const r=recommend();return r.lab?[]:r.ids}
   let ids=PRODUCTS.map(p=>p.id);
-  if(A.mat&&MAT[A.mat])ids=ids.filter(i=>MAT[A.mat].includes(i));
-  if(A.need&&NEED[A.need])ids=ids.filter(i=>NEED[A.need].includes(i));
+  /* instruments added on the admin page are matched by their type */
+  const added=i=>!BUILT_IDS.includes(i),NC={elem:'xrf',min:'ftir',perm:'perm',hard:'hard'},cat=i=>PRODUCTS.find(p=>p.id===i).cat;
+  if(A.mat&&MAT[A.mat])ids=ids.filter(i=>added(i)||MAT[A.mat].includes(i));
+  if(A.need&&NEED[A.need])ids=ids.filter(i=>added(i)?cat(i)===NC[A.need]:NEED[A.need].includes(i));
   if(adv&&A.cal&&CAL[A.cal])ids=ids.filter(i=>CAL[A.cal].ids.includes(i));
   if(adv&&A.els){const xe=A.els.filter(z=>z>=11);ids=ids.filter(i=>xe.every(z=>covers(i,z)))}
   return ids;
 }
-$('#fsRow').innerHTML=PRODUCTS.map(p=>`<button type="button" class="fs" data-id="${p.id}" aria-label="View details: ${p.mfr} ${p.name}"><div class="th ${p.shot||p.img?'':'nophoto'}">${p.shot?`<img src="${p.shot}" alt="">`:p.img?`<img src="${p.img}" alt="" style="object-fit:cover;padding:0">`:'PHOTO'}</div><span>${p.name}</span>${b3d(p,'corner')}</button>`).join('');
-$$('.fs').forEach(b=>b.addEventListener('click',()=>openEq(b.dataset.id)));
+const renderFs=()=>{$('#fsRow').innerHTML=PRODUCTS.map(p=>`<button type="button" class="fs" data-id="${p.id}" aria-label="View details: ${p.mfr} ${p.name}"><div class="th ${p.shot||p.img?'':'nophoto'}">${p.shot?`<img src="${p.shot}" alt="">`:p.img?`<img src="${p.img}" alt="" style="object-fit:cover;padding:0">`:'PHOTO'}</div><span>${p.name}</span>${b3d(p,'corner')}</button>`).join('');
+$$('.fs').forEach(b=>b.addEventListener('click',()=>openEq(b.dataset.id)))};
+renderFs();
 function paintStrip(){
   const ids=matches(),done=step===flow().length,lab=done&&recommend().lab;
   $$('.fs').forEach(el=>{const on=ids.includes(el.dataset.id);el.classList.toggle('off',!on);el.classList.toggle('hit',on&&done)});
@@ -2929,7 +2993,10 @@ function openPT(id,from){
   const lab=id==='lab';ptDlg.querySelector('.pt-lab').hidden=!lab;
   ptDlg.querySelector('#ptTitle').textContent=lab?'Which elements can XRF measure?':`Elements the ${PT_RANGE[id].n} can measure`;
   ptPaint(lab?'tracer':id);ptDlg.showModal()}
-function recommend(){
+/* never recommend an instrument that is no longer in the list */
+function recommend(){const r=recommendAll();if(r.lab)return r;r.ids=r.ids.filter(hasP);
+  return r.ids.length?r:{lab:true,meth:['Method review with a specialist'],why:'A specialist will suggest the right instrument or a lab method for this.'}}
+function recommendAll(){
   const {mat,need,where}=A;
   if(where==='send'){
     const meth={elem:['XRF','Sample prep'],min:['XRD','Sample prep'],perm:['Permeability & porosity'],hard:['Hardness testing'],unsure:['XRD','XRF','TOC']}[need];
@@ -2987,12 +3054,12 @@ function result(){
     window.rtFinderSummary&&window.rtFinderSummary(rows,adv&&!!A.cal);
     if(r.lab){const m=$('#method');if(m){const o=[...m.options].find(o=>o.text===r.meth[0]);if(o)m.value=o.value}}
     const t=document.querySelector(`input[name="type"][value="${r.lab?'lab':'rental'}"]`);if(t){t.checked=true;t.dispatchEvent(new Event('change',{bubbles:true}))}
-    $('#quote').scrollIntoView({behavior:reduce?'auto':'smooth'});
+    goTo($('#quote'));
   });
   paintSteps();
 }
 function go(focus){paintSw();(step<flow().length?ask:result)();nudge();if(focus){const f=$('.opt,.ep:not(:disabled),.btn:not(:disabled)',card);f&&f.focus({preventScroll:true})}}
-go(false);
+go(false);onCatalog.push(()=>{renderFs();if(step===flow().length)result();else paintStrip()});
 })();
 
 

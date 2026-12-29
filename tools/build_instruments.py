@@ -5,7 +5,7 @@ Content: tools/instruments_data.py (from rohmtek.com) plus the homepage's PRODUC
 import os, re, sys
 import sys as _sys; _sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__))); import seo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sitekit import SRC, build, section_bar, slice_quote
+from sitekit import SITE, SRC, build, section_bar, slice_quote
 from instruments_data import INSTR
 
 # ---------- homepage product data ----------
@@ -60,7 +60,7 @@ def page(pid):
     apps_html = ''.join(f'<article class="app rv d{i % 3}"><span class="app-n">0{i+1}</span><h3>{t}</h3><p>{d}</p></article>' for i, (t, d) in enumerate(c['apps']))
     faq_html = ''.join(f'<details class="rv"><summary>{q}</summary><p>{a}</p></details>' for q, a in c['faq'])
     rel = [x for x in ORDER if x != pid and prods[x]['cat'] == p['cat']] + [x for x in ORDER if x != pid and prods[x]['cat'] != p['cat']]
-    rel_html = ''.join(f'<a class="rel rv d{i}" href="{INSTR[x]["slug"]}.html"><div class="rel-ph"><img src="{shots.get(x) or prods[x]["img"]}" alt="" loading="lazy"></div><small>{prods[x]["mfr"]} · {esc(prods[x]["catL"])}</small><b>{prods[x]["name"]}</b><span class="rel-go">View instrument →</span></a>' for i, x in enumerate(rel[:3]))
+    rel_html = ''.join(f'<a class="rel rv d{i}" data-id="{x}" href="{INSTR[x]["slug"]}.html"><div class="rel-ph"><img src="{shots.get(x) or prods[x]["img"]}" alt="" loading="lazy"></div><small>{prods[x]["mfr"]} · {esc(prods[x]["catL"])}</small><b>{prods[x]["name"]}</b><span class="rel-go">View instrument →</span></a>' for i, x in enumerate(rel[:3]))
     why = c['why'] or p['d']
     xrf_note = ' Radiation safety training is required to operate X-ray tools, and we can provide it.' if pid in XRF else ''
     placeholder = '<div class="note"><b>MM 400 · placeholder copy</b>The MM 400 has no page on rohmtek.com yet; specs, applications and FAQ answers marked in brackets need approval.</div>' if pid == 'mm400' else ''
@@ -71,8 +71,9 @@ def page(pid):
     <div class="pdh-tx">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="equipment.html">Equipment rentals</a><span aria-hidden="true">/</span><span aria-current="page">{p["name"]}</span></nav>
       <h1><small class="eyebrow">{p["mfr"]} · {esc(p["catL"])}</small> {p["name"]}</h1>
+      <div id="pdTags"></div>
       <p class="pd-tag">{c["tag"]}</p>
-      <p class="pd-desc">{c["desc"]}</p>
+      <p class="pd-desc" id="pdDesc">{c["desc"]}</p>
       <dl class="pd-key">{keyhtml}</dl>
       {f'<div class="pd-best"><em>Best for</em>{chips}</div>' if chips else ''}
       <div class="pd-ctas"><button class="btn add" type="button" data-id="{pid}" aria-pressed="false">+ Request availability</button><a class="btn line" href="#quote">Ask a specialist</a></div>
@@ -130,6 +131,16 @@ JS = r'''
 /* ---------- Instrument page ---------- */
 $$('.pdh .add[data-id]').forEach(b=>{const id=b.dataset.id;const on=quote.has(id);b.classList.toggle('added',on);b.setAttribute('aria-pressed',on);b.textContent=on?'✓ Added to quote':'+ Request availability';
   b.addEventListener('click',()=>{toggleQuote(id);const t=document.querySelector('input[name="type"][value="rental"]');if(t&&quote.has(id)){t.checked=true;t.dispatchEvent(new Event('change',{bubbles:true}))}})});
+/* changes saved on admin.html: tags, photos, longer description, or an instrument taken off the list */
+{const m=document.getElementById('pdMedia'),id=m&&m.dataset.id;if(id){
+  const paint=()=>{const p=PRODUCTS.find(x=>x.id===id),b=$('.pdh .add'),off=!p;
+    $('#pdTags').innerHTML=p?tagsH(p).replace('class="ptags"','class="ptags flow"'):'';
+    b.hidden=off;let n=$('#pdOff');if(off&&!n){n=document.createElement('p');n.id='pdOff';n.className='pd-off';n.textContent='This instrument is not on the current rental list. Ask a specialist about options.';$('.pd-ctas').before(n)}if(n)n.hidden=!off;
+    $$('.rel[data-id]').forEach(a=>a.hidden=!hasP(a.dataset.id));
+    if(!p)return;const b0=BUILTIN.p.find(x=>x.id===id);
+    const pic=(cls,k)=>{const i=$('.pd-img.'+cls,m);if(i&&p[k]&&p[k]!==b0[k]){i.removeAttribute('srcset');i.src=p[k]}};pic('shot','shot');pic('use','img');
+    if(p.long)$('#pdDesc').innerHTML=p.long};
+  paint();onCatalog.push(paint)}}
 {const m=document.getElementById('pdMedia');if(m){const id=m.dataset.id,d3=document.getElementById('pd3d');let mounted=false;
   $$('.pd-views button',m).forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.v;
     $$('.pd-views button',m).forEach(x=>x.setAttribute('aria-pressed',x===b));
@@ -152,6 +163,8 @@ CSS = r'''
 .pdh-in{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(28px,5vw,72px);align-items:center}
 .pdh-tx{display:grid;gap:14px;align-content:start}
 .pdh h1{font:700 clamp(38px,4.6vw,66px)/1 var(--f-display);letter-spacing:-.025em}
+.pd-off{padding:12px 14px;border-left:3px solid var(--green);background:var(--white);font-weight:600}
+.rel[hidden],.pdh .add[hidden]{display:none!important}
 .pd-tag{font:600 clamp(17px,1.5vw,20px)/1.35 var(--f-display);color:var(--ink)}
 .pd-desc{color:var(--mute);max-width:56ch}
 .pd-key{display:grid;grid-template-columns:1fr 1fr;margin:6px 0 0;border-top:1px solid var(--grey)}
@@ -211,3 +224,79 @@ CSS = r'''
 
 for pid in ORDER:
     page(pid)
+
+
+# ---------- one page for instruments added on admin.html: instrument.html?id=... ----------
+def generic():
+    fname = 'instrument.html'
+    incl = [('Calibrated and certified', 'Arrives calibrated, with a current calibration certificate, ready to use.'),
+            ('24/7 troubleshooting', 'Reach a real person who knows the instrument, any time you need help.'),
+            ('Custom calibrations', 'Calibrations developed with your reference materials and preferences.'),
+            ('Training & QA/QC support', 'Guides, onboarding and multiple levels of QA/QC support.')]
+    incl_html = ''.join(f'<div class="inc"><b>{esc(t)}</b><p>{d}</p></div>' for t, d in incl)
+    main = f"""<section class="pdh" data-note>
+  <div class="note"><b>Instrument page · added on the admin page</b>One template for every instrument added on admin.html. Request-only: no prices or cart.</div>
+  <div class="wrap pdh-in" id="giIn">
+    <div class="pdh-tx">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="equipment.html">Equipment rentals</a><span aria-hidden="true">/</span><span aria-current="page" id="giCrumb">Instrument</span></nav>
+      <h1><small class="eyebrow" id="giEb">Equipment rentals</small> <span id="giName">Loading instrument…</span></h1>
+      <div id="giTags"></div>
+      <p class="pd-tag" id="giD"></p>
+      <p class="pd-desc" id="giLong"></p>
+      <dl class="pd-key" id="giSpecs"></dl>
+      <div class="pd-best" id="giBest"></div>
+      <div class="pd-ctas"><button class="btn" type="button" id="giAdd" aria-pressed="false" hidden>+ Request availability</button><a class="btn line" href="#quote">Ask a specialist</a></div>
+      <p class="pd-small">Request-only rental: a specialist confirms the model, accessories and dates before anything ships.</p>
+    </div>
+    <div class="pd-media studio" id="giMedia"></div>
+  </div>
+</section>
+<section class="sec pd-white" id="overview">
+  <div class="wrap"><span class="eyebrow">Why rent from RohmTek</span><h2 class="h2">Field-ready, with experts behind it.</h2></div>
+  <div class="wrap incs">{incl_html}</div>
+</section>
+<section class="sec light" id="related">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">Related instruments</span><h2 class="h2">You might also need.</h2></div><a class="txt-link" href="equipment.html">All equipment →</a></div>
+    <div class="rels" id="giRel"></div>
+  </div>
+</section>
+""" + slice_quote(fname, ['overview', 'related'])
+    build(fname, 'Instrument Rental | RohmTek', 'Request this instrument from RohmTek. A specialist confirms the model, accessories and dates.', ['overview', 'related'], main, CSS, GEN_JS)
+    # its content depends on ?id=, so it has no address of its own for search engines
+    f = os.path.join(SITE, fname)
+    t = open(f, encoding='utf-8').read()
+    t = re.sub(r'<link rel="canonical"[^>]*>\n?', '', t)
+    if '<meta name="robots"' not in t:
+        t = t.replace('<!--seo-->\n', '<!--seo-->\n<meta name="robots" content="noindex">\n', 1)
+    open(f, 'w', encoding='utf-8').write(t)
+
+
+GEN_JS = r"""
+/* ---------- Instrument page for products added on admin.html ---------- */
+{const id=new URLSearchParams(location.search).get('id')||'';let view='';
+  const paint=()=>{const p=PRODUCTS.find(x=>x.id===id);
+    if(p&&PAGES[id]){location.replace(PAGES[id]);return}
+    if(!p){if(!catReady)return;$('#giName').textContent='Instrument not found';$('#giD').textContent='This instrument is not on the current rental list.';$('#giLong').textContent='Browse the equipment page, or ask a specialist about options.';$('#giAdd').hidden=true;['#giTags','#giSpecs','#giBest'].forEach(k=>$(k).innerHTML='');$('#giMedia').hidden=true;rel(null);return}
+    const x=EQX[id];$('#giMedia').hidden=false;
+    $('#giEb').innerHTML=[p.mfr,p.catL].filter(Boolean).join(' · ');$('#giName').innerHTML=$('#giCrumb').innerHTML=p.name;document.title=`${$('#giEb').textContent.split(' · ')[0]} ${$('#giName').textContent} Rental | RohmTek`;
+    $('#giTags').innerHTML=tagsH(p).replace('class="ptags"','class="ptags flow"');$('#giD').innerHTML=p.d;$('#giLong').innerHTML=p.long||'';
+    $('#giSpecs').innerHTML=x.specs.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');$('#giSpecs').hidden=!x.specs.length;
+    $('#giBest').innerHTML=x.best.length?`<em>Best for</em>${x.best.map(b=>`<span>${b}</span>`).join('')}`:'';
+    const V=[['shot','Product',p.shot],['use','In use',p.img]].filter(v=>v[2]);if(!V.some(v=>v[0]===view))view=V.length?V[0][0]:'';
+    const m=$('#giMedia');m.classList.toggle('studio',view!=='use');
+    m.innerHTML=V.length?V.map(v=>`<img class="pd-img ${v[0]}${v[0]===view?' on':''}" src="${v[2]}" alt="${p.mfr} ${p.name}${v[0]==='use'?' in use':''}">`).join('')+(V.length>1?`<div class="pd-views" role="group" aria-label="View">${V.map(v=>`<button type="button" data-v="${v[0]}" aria-pressed="${v[0]===view}">${v[1]}</button>`).join('')}</div>`:''):'<span class="gi-none">Photo coming soon</span>';
+    $$('.pd-views button',m).forEach(b=>b.addEventListener('click',()=>{view=b.dataset.v;paint();$(`[data-v="${view}"]`,m).focus()}));
+    btn();$('#giAdd').hidden=false;rel(p)};
+  const btn=()=>{const b=$('#giAdd'),on=quote.has(id);b.classList.toggle('added',on);b.setAttribute('aria-pressed',on);b.textContent=on?'✓ Added to quote':'+ Request availability'};
+  const rel=p=>{const o=PRODUCTS.filter(x=>x.id!==id),l=p?[...o.filter(x=>x.cat===p.cat),...o.filter(x=>x.cat!==p.cat)]:o;
+    $('#giRel').innerHTML=l.slice(0,3).map(x=>`<a class="rel" href="${PDP[x.id]}"><div class="rel-ph">${pimg(x)}</div><small>${x.mfr} · ${x.catL}</small><b>${x.name}</b><span class="rel-go">View instrument →</span></a>`).join('')};
+  $('#giAdd').addEventListener('click',()=>{toggleQuote(id);btn();const t=document.querySelector('input[name="type"][value="rental"]');if(t&&quote.has(id)){t.checked=true;t.dispatchEvent(new Event('change',{bubbles:true}))}});
+  onCatalog.push(paint);addEventListener('productsready',paint);paint()}
+"""
+CSS += r"""
+#giAdd{background:var(--green);color:#04140a;border-color:var(--green)}#giAdd.added{background:var(--ink);color:var(--white);border-color:var(--ink)}
+#giIn [hidden],#giMedia[hidden]{display:none!important}
+.gi-none{position:absolute;inset:0;display:grid;place-items:center;font:500 12px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+"""
+generic()

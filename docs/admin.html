@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Product admin | RohmTek</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://script.google.com https://script.googleusercontent.com http://localhost:*; base-uri 'none'; form-action 'none'">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@500;700&family=Open+Sans:wght@400;600&family=Roboto+Mono:wght@500&display=swap">
+<style>
+:root{color-scheme:light;--ink:#0b0d0c;--char:#141716;--white:#fff;--paper:#f6f6f5;--grey:#e7e6e6;--grey-2:#8b8f8d;--mute:#5d615f;--green:#23bf25;--green-ink:#137a15;--red:#b3261e;--d:"Roboto","Helvetica Neue",Arial,sans-serif;--b:"Open Sans","Segoe UI",Arial,sans-serif;--m:"Roboto Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15.5px/1.5 var(--b);padding-bottom:110px}
+h1,h2,h3{font-family:var(--d);letter-spacing:-.015em;margin:0;line-height:1.15}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--green-ink);outline-offset:2px}
+.top{background:#000;color:#fff}.top :focus-visible{outline-color:var(--green)}
+.in{max-width:1080px;margin:0 auto;padding-inline:clamp(16px,4vw,28px)}
+.top .in{display:flex;align-items:center;gap:16px;min-height:72px;flex-wrap:wrap;padding-block:12px}
+.top img{height:38px;width:auto;display:block}.top b{font:500 12px/1 var(--m);letter-spacing:.1em;text-transform:uppercase;color:#bfc4c1}
+.top .sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:5px;border:1px solid var(--grey-2);background:var(--white);color:var(--ink);font-weight:600;font-size:14.5px;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--ink)}.btn:disabled{opacity:.5;cursor:default}
+.btn.go{background:var(--green);border-color:var(--green);color:#04140a}.btn.go:hover{background:#2fd131}
+.btn.dk{background:transparent;color:#fff;border-color:#6d7370}.btn.dk:hover{border-color:#fff}
+.btn.sm{min-height:44px;padding:0 13px;font-size:14px}.btn.ic{width:44px;padding:0;font-size:17px}
+.btn.bad{color:var(--red)}
+.note{border-left:4px solid var(--green);background:var(--white);padding:14px 16px;margin:20px 0 0;border-radius:0 6px 6px 0}
+.note.err{border-color:var(--red)}
+.err-t{color:var(--red);font-weight:600;margin:0}
+.sign{max-width:420px;margin:clamp(40px,12vh,120px) auto 0;background:var(--white);border:1px solid var(--grey);border-radius:10px;padding:28px;display:grid;gap:16px}
+.sign h1{font-size:28px}.sign p{margin:0;color:var(--mute)}.sign .err-t{color:var(--red)}
+label.f,.f{display:grid;gap:6px;font-weight:600;font-size:14px}
+.f small,.hint{font-weight:400;color:var(--mute);font-size:13px}
+input[type=text],input[type=password],select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--grey-2);border-radius:5px;background:var(--white);font-size:16px;font-weight:400}
+textarea{min-height:84px;resize:vertical}
+.head{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;margin:34px 0 18px}
+.head h1{font-size:clamp(28px,4vw,38px)}.head p{margin:6px 0 0;color:var(--mute)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.row{display:grid;grid-template-columns:auto 84px minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--white);border:1px solid var(--grey);border-radius:10px;padding:12px 14px}
+.row.off{background:transparent;border-style:dashed}.row.off .th{opacity:.5}
+.mv{display:grid;gap:4px}.mv .btn{min-height:32px;width:36px;padding:0;font-size:14px}
+.th{width:84px;height:66px;border-radius:6px;background:#f1f1ef;display:grid;place-items:center;overflow:hidden;font:500 10px/1.3 var(--m);color:var(--mute);text-align:center}
+.th img{width:100%;height:100%;object-fit:contain;padding:5px}
+.row small{font:500 11.5px/1.3 var(--m);letter-spacing:.04em;color:var(--mute)}
+.row h3{font-size:19px;margin:3px 0 0}
+.tg{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.tg:empty{display:none}
+.tg i{font:600 12px/1 var(--b);background:var(--green);color:#04140a;padding:5px 9px;border-radius:99px}.tg i.hid{background:var(--ink);color:#fff}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+.bar .in{display:flex;gap:12px;align-items:center;min-height:76px;flex-wrap:wrap;padding-block:12px}.bar p{margin:0;flex:1 1 220px;font-weight:600}
+.bar :focus-visible{outline-color:#fff}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;border:1px solid #3a3f3c;border-radius:8px;padding:12px 16px;z-index:20;display:flex;gap:14px;align-items:center;max-width:calc(100vw - 32px);width:max-content}
+.toast button{all:unset;cursor:pointer;font-weight:600;color:var(--green);min-height:32px;padding:0 4px}.toast button:focus-visible{outline:2px solid var(--green)}
+dialog{border:0;padding:0;border-radius:12px;width:min(980px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--white);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog.s{width:min(560px,calc(100vw - 24px))}
+.dh{position:sticky;top:0;background:var(--white);display:flex;justify-content:space-between;gap:12px;align-items:center;padding:16px 22px;border-bottom:1px solid var(--grey);z-index:2}.dh h2{font-size:23px}
+.db{padding:20px 22px;display:grid;gap:18px}
+.df{position:sticky;bottom:0;background:var(--white);border-top:1px solid var(--grey);padding:14px 22px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;z-index:2}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:30px;padding:20px 22px}
+.fs{display:grid;gap:16px;align-content:start}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:10px;min-width:0}legend{font-weight:600;font-size:14px;padding:0;margin-bottom:6px}
+.spec{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px}
+.tagb{display:flex;flex-wrap:wrap;gap:8px}.tagb button{min-height:44px;padding:0 15px;border-radius:99px;border:1px solid var(--grey-2);background:var(--white);font-weight:600;font-size:14px;cursor:pointer}
+.tagb button[aria-pressed=true]{background:var(--green);border-color:var(--green)}
+.ph{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;border:1px solid var(--grey);border-radius:8px;padding:12px}
+.ph .th{width:96px;height:76px}.ph b{display:block;font-size:14px}.ph .acts{margin-top:8px}
+.pv{position:sticky;top:84px;align-self:start}.pv>small{font:500 11.5px/1 var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.card{margin-top:10px;border:1px solid var(--grey);border-radius:10px;overflow:hidden;background:var(--white)}
+.card .p{position:relative;aspect-ratio:4/3;background:radial-gradient(circle at 50% 45%,#fff 0,#f3f3f1 45%,#e2e2df 100%);display:grid;place-items:center;font:500 11px/1 var(--m);color:var(--mute)}
+.card .p img{position:absolute;inset:10% 12%;width:76%;height:80%;object-fit:contain}.card .p img.use{inset:0;width:100%;height:100%;object-fit:cover}
+.card .c{position:absolute;left:12px;top:12px;z-index:1;font:500 10.5px/1 var(--m);letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:#fff;padding:6px 8px;border-radius:3px}
+.card .tg{position:absolute;left:12px;top:36px;z-index:1;right:12px}
+.card .t{padding:14px 16px 18px}.card .t small{font:500 11px/1 var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}.card h3{font-size:20px;margin:6px 0}.card p{margin:0;color:var(--mute);font-size:14px;overflow-wrap:anywhere}
+.vs{list-style:none;padding:0;margin:0;display:grid;gap:8px}.vs li{display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid var(--grey);border-radius:8px;padding:10px 14px}.vs small{display:block;color:var(--mute)}
+@media(max-width:820px){.ed{grid-template-columns:minmax(0,1fr)}.pv{position:static;max-width:320px}}
+@media(max-width:640px){.row{grid-template-columns:auto 72px minmax(0,1fr)}.row .th{width:72px;height:58px}.row>.acts{grid-column:1/-1}.row>.acts .btn{flex:1}.two{grid-template-columns:minmax(0,1fr)}.top b{display:none}.top .in{flex-wrap:nowrap;gap:8px}.top img{height:28px}.top .btn{padding:0 10px;font-size:13px;white-space:nowrap}.bar .btn{flex:1}}
+@media(prefers-reduced-motion:no-preference){.btn,.tagb button{transition:background .15s,border-color .15s}}
+</style></head><body>
+<header class="top"><div class="in"><a href="index.html" aria-label="RohmTek website"><img src="img/logo-white.png" alt="RohmTek" width="162" height="38"></a><b>Product admin</b><span class="sp"></span>
+  <button class="btn dk sm" id="bVers" type="button" hidden>Earlier versions</button><button class="btn dk sm" id="bOut" type="button" hidden>Sign out</button></div></header>
+<main class="in">
+  <noscript><p class="note err">This page needs JavaScript.</p></noscript>
+  <form class="sign" id="sign" hidden><h1>Sign in</h1><p>Enter the admin password to edit the instruments on the website.</p>
+    <input type="text" name="username" value="rohmtek-admin" autocomplete="username" hidden>
+    <label class="f">Password<input type="password" id="pw" autocomplete="current-password" required maxlength="200"></label>
+    <p class="err-t" id="signErr" role="alert" hidden></p><button class="btn go" id="signGo">Sign in</button></form>
+  <section id="app" hidden>
+    <div class="note" id="note" role="status" hidden></div>
+    <div class="head"><div><h1>Rental products</h1><p id="sum"></p></div><button class="btn go" type="button" id="bAdd">+ Add a product</button></div>
+    <ul class="rows" id="rows"></ul>
+  </section>
+</main>
+<div class="bar" id="bar" hidden><div class="in"><p id="barT" role="status">You have changes that are not on the website yet.</p><button class="btn dk" type="button" id="bDrop">Discard</button><button class="btn go" type="button" id="bSave">Save to website</button></div></div>
+<div class="toast" id="toast" role="status" hidden><span></span><button type="button" hidden>Undo</button></div>
+
+<dialog id="ed" aria-labelledby="edT"><form id="edF" novalidate>
+  <div class="dh"><h2 id="edT">Edit product</h2><button class="btn ic" type="button" data-close aria-label="Close without keeping changes">×</button></div>
+  <div class="ed"><div class="fs">
+    <p class="err-t" id="edErr" role="alert" hidden></p>
+    <div class="two"><label class="f">Maker<input type="text" id="eMfr" maxlength="40" placeholder="Bruker"></label><label class="f">Product name<input type="text" id="eName" maxlength="60" required placeholder="Tracer 5g"></label></div>
+    <div class="two"><label class="f">Category<select id="eCat"></select></label><label class="f">Type label<input type="text" id="eCatL" maxlength="40" placeholder="Handheld XRF"></label></div>
+    <fieldset><legend>Tags <span class="hint">(up to 3)</span></legend><div class="tagb" id="eTags"></div>
+      <div class="acts"><input type="text" id="eTagN" maxlength="28" aria-label="Another tag" placeholder="Another tag" style="flex:1 1 160px;width:auto"><button class="btn sm" type="button" id="eTagAdd">Add tag</button></div></fieldset>
+    <label class="f">Short description<textarea id="eD" maxlength="300" rows="3"></textarea><small>One or two sentences. Shown on cards and in the menus. Prices stay off the website.</small></label>
+    <label class="f">Longer description <textarea id="eLong" maxlength="1200" rows="4"></textarea><small>Optional. Shown on the product's own page.</small></label>
+    <fieldset><legend>Quick specs <span class="hint">(up to 4)</span></legend><div class="fs" style="gap:8px" id="eSpecs"></div></fieldset>
+    <label class="f">Best for<input type="text" id="eBest" maxlength="220" placeholder="Mining, Alloys, Soil"><small>Up to 5, separated by commas.</small></label>
+    <fieldset><legend>Photos</legend><div class="ph" data-ph="shot"></div><div class="ph" data-ph="img"></div></fieldset>
+    <label style="display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600"><input type="checkbox" id="eShow" style="width:22px;height:22px;accent-color:var(--green-ink)">Show this product on the website</label>
+    <p class="hint" id="eOwn" hidden>This instrument also has a detailed page with full specs, applications and FAQs. Those sections are not edited here.</p>
+  </div>
+  <aside class="pv"><small>Preview</small><div class="card" id="pv"></div></aside></div>
+  <div class="df"><button class="btn" type="button" data-close>Cancel</button><button class="btn go">Done</button></div>
+</form></dialog>
+<dialog id="vers" class="s" aria-labelledby="vT"><div class="dh"><h2 id="vT">Earlier versions</h2><button class="btn ic" type="button" data-close aria-label="Close">×</button></div>
+  <div class="db"><p class="hint" style="margin:0">A copy is kept each time the list is saved. Restoring one puts it on the website right away and keeps the current list as another copy.</p><ul class="vs" id="vL"></ul></div></dialog>
+<dialog id="ask" class="s" aria-labelledby="aT"><div class="dh"><h2 id="aT"></h2></div><div class="db"><p id="aP" style="margin:0"></p></div><div class="df"><button class="btn" type="button" id="aNo">Cancel</button><button class="btn go" type="button" id="aYes"></button></div></dialog>
+
+<script src="products-config.js"></script>
+<script>
+const BUILT_IN=[{"id":"tracer","hidden":false,"mfr":"Bruker","name":"Tracer 5g","cat":"xrf","catL":"Handheld XRF","d":"Handheld XRF for elemental analysis in the field or mounted in a benchtop stand.","long":"","specs":[["Technique","Energy-dispersive XRF"],["Use","Handheld or benchtop stand"],["Samples","Rock, cuttings, soil, powders"],["Element range","54 elements, Na to U"]],"best":["Oil & Gas","Geology","Research"],"tags":[],"shot":"img/shot-tracer.webp","img":"img/xrf-tracer-5.jpg","pos":""},{"id":"titan","hidden":false,"mfr":"Bruker","name":"S1 Titan","cat":"xrf","catL":"Handheld XRF","d":"Handheld XRF for fast elemental screening of rock, soil and alloys.","long":"","specs":[["Technique","Energy-dispersive XRF"],["Use","Handheld, point and shoot"],["Samples","Rock, soil, alloys"],["Element range","54 elements, Na to U"]],"best":["Mining","Alloys","Soil"],"tags":[],"shot":"img/shot-titan.webp","img":"img/titan-demo-5.jpg","pos":""},{"id":"vanta","hidden":false,"mfr":"Olympus","name":"Vanta M","cat":"xrf","catL":"Handheld XRF","d":"Rugged handheld XRF for mining, geochemistry and environmental work.","long":"","specs":[["Technique","Energy-dispersive XRF"],["Use","Rugged handheld"],["Samples","Ore, soil, sediment"],["Element range","Mg to Y"]],"best":["Mining","Environmental","Geochemistry"],"tags":[],"shot":"img/shot-vanta.webp","img":"img/vanta-m-in-use.jpg","pos":""},{"id":"alpha","hidden":false,"mfr":"Bruker","name":"Alpha II FT-IR","cat":"ftir","catL":"FT-IR","d":"Portable FT-IR spectrometer for lab-grade material and polymer identification.","long":"","specs":[["Technique","FT-IR spectroscopy"],["Use","Compact benchtop"],["Samples","Solids, liquids, powders"],["Spectral range","350–8,000 cm⁻¹"]],"best":["Minerals","Polymers","Organics"],"tags":[],"shot":"img/shot-alpha.webp","img":"img/ftir-demo-04.jpg","pos":""},{"id":"ctx","hidden":false,"mfr":"Bruker","name":"CTX","cat":"xrf","catL":"Benchtop XRF","d":"Benchtop XRF analyzer with safe closed-beam tech for solids, liquids and powders.","long":"","specs":[["Technique","Energy-dispersive XRF"],["Use","Benchtop, closed beam"],["Samples","Solids, liquids, powders"],["Element range","54 elements, Na to U"]],"best":["Alloys","QA","Lab screening"],"tags":[],"shot":"img/shot-ctx.webp","img":"img/ctx-lab.webp","pos":""},{"id":"niton","hidden":false,"mfr":"Thermo","name":"Niton XL3t GOLDD+","cat":"xrf","catL":"Handheld XRF","d":"High-performance handheld XRF for real-time analysis.","long":"","specs":[["Technique","Energy-dispersive XRF"],["Detector","GOLDD+"],["Samples","Alloys, ore, soil"],["Element range","Mg to U, up to 30 elements"]],"best":["Alloys","Mining","Scrap"],"tags":[],"shot":"img/shot-niton.webp","img":"img/niton-lab.webp","pos":""},{"id":"tinyperm","hidden":false,"mfr":"NER","name":"TinyPerm3","cat":"perm","catL":"Permeability","d":"Portable permeameter for field and core-sample permeability testing.","long":"","specs":[["Technique","Air permeameter"],["Use","Portable probe"],["Samples","Core, slabs, outcrop"],["Range","0.01 mD to 10 D"]],"best":["Oil & Gas","Geothermal","CCS"],"tags":[],"shot":"img/shot-tinyperm.webp","img":"img/tinyperm-lab.webp","pos":"24% 55%"},{"id":"equotip","hidden":false,"mfr":"Proceq","name":"Equotip Piccolo 2","cat":"hard","catL":"Hardness","d":"Portable hardness tester for fast, ISO-compliant metal hardness measurements.","long":"","specs":[["Technique","Rebound hardness"],["Use","Portable"],["Samples","Metals, rock"],["Scales","150–950 HLD, 250–970 HLDL"]],"best":["Metals","Rock","QA"],"tags":[],"shot":"img/shot-equotip.webp","img":"img/tiny-perm-06.jpg","pos":""},{"id":"mm400","hidden":false,"mfr":"Retsch","name":"MM 400 Mixer Mill","cat":"prep","catL":"Sample prep","d":"Benchtop ball mill for fast, repeatable grinding of samples before XRF or XRD.","long":"","specs":[["Technique","Mixer / ball mill"],["Use","Benchtop"],["Samples","Rock, soil, powders"],["Capacity","[Confirm]"]],"best":["XRF / XRD prep","Geochemistry","Mining"],"tags":[],"shot":"img/shot-mm400.webp","img":"img/mm400-lab.webp","pos":""}];
+const PAGES={"tracer":"bruker-tracer-5g.html","titan":"bruker-s1-titan.html","ctx":"bruker-ctx.html","alpha":"bruker-alpha-ii.html","vanta":"olympus-vanta-m.html","tinyperm":"ner-tinyperm3.html","niton":"thermo-niton-xl3t-goldd.html","equotip":"equotip-piccolo-2.html","mm400":"retsch-mm400.html"};
+const CATS={xrf:'XRF',ftir:'FT-IR',perm:'Permeability',hard:'Hardness',prep:'Sample prep',other:'Other'},TAGS=['New','Available for purchase'];
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const URL_=String(window.ROHMTEK_PRODUCTS_URL||''),LIVE=/^https:\/\/script\.google\.com\/|^http:\/\/localhost[:\/]/.test(URL_);
+const copy=o=>JSON.parse(JSON.stringify(o)),KEY='rtAdminToken';
+let list=[],saved='[]',base='',photos={},token='',afterSign=null;
+try{token=sessionStorage.getItem(KEY)||''}catch(e){}
+const el=(t,p={},...k)=>{const e=document.createElement(t);for(const a in p){if(a==='on')for(const v in p.on)e.addEventListener(v,p.on[v]);else if(a in e&&a!=='list')e[a]=p[a];else e.setAttribute(a,p[a])}e.append(...k.filter(x=>x!=null));return e};
+/* values are always put on the page as text, never as HTML */
+const src=v=>!v?'':v.startsWith('data:')?v:v.startsWith('photo:')?photos[v.slice(6)]||'':v;
+const dirty=()=>JSON.stringify(list)!==saved;
+
+/* ---------- talking to the Google script ---------- */
+async function call(action,data={}){
+  let r;try{r=await (await fetch(URL_,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token,...data})})).json()}
+  catch(e){throw new Error('Could not reach Google. Check the internet connection and try again.')}
+  if(r.error==='signed-out'){setToken('');throw Object.assign(new Error('Please sign in again. Your changes are still here.'),{signIn:true})}
+  if(r.error){const T={busy:'Someone else is saving right now. Try again in a moment.',conflict:'conflict',invalid:r.message,'no-password':'No password has been set yet. Set it in the Google Sheet: RohmTek admin > Set or change the password.','wrong-password':`That password is not right. ${r.left} ${r.left===1?'try':'tries'} left.`,locked:`Too many wrong passwords. Try again in ${r.minutes} minute${r.minutes===1?'':'s'}, or unlock it from the Google Sheet menu.`};
+    throw Object.assign(new Error(T[r.error]||'Something went wrong in the Google script. Try again.'),{code:r.error})}
+  return r}
+const setToken=t=>{token=t;try{t?sessionStorage.setItem(KEY,t):sessionStorage.removeItem(KEY)}catch(e){}};
+
+/* ---------- sign-in ---------- */
+function showSign(msg,next){afterSign=next||null;$('#app').hidden=$('#bar').hidden=$('#bOut').hidden=$('#bVers').hidden=true;$('#sign').hidden=false;$('#signErr').textContent=msg||'';$('#signErr').hidden=!msg;$('#pw').value='';$('#pw').focus()}
+$('#sign').addEventListener('submit',async e=>{e.preventDefault();const b=$('#signGo');if(!$('#pw').value)return;b.disabled=true;b.textContent='Signing in…';$('#signErr').hidden=true;
+  try{setToken((await call('login',{password:$('#pw').value})).token);$('#pw').value='';$('#sign').hidden=true;const n=afterSign;afterSign=null;if(n){showApp();n()}else await load()}
+  catch(x){$('#sign').hidden=false;$('#signErr').textContent=x.message;$('#signErr').hidden=false;$('#pw').select()}
+  b.disabled=false;b.textContent='Sign in'});
+$('#bOut').addEventListener('click',async()=>{if(dirty()&&!await ask('Sign out?','Your unsaved changes will be lost.','Sign out'))return;try{await call('logout')}catch(e){}setToken('');saved=JSON.stringify(list=[]);showSign('')});
+
+async function load(){const r=await call('list');take(r);showApp();
+  if(!r.products.length){list=copy(BUILT_IN);note('The Google Sheet is empty, so this is the website’s original list. Press “Save to website” to start using it.');paint()}else note('')}
+function take(r){photos=r.photos||{};base=r.version;list=copy(r.products).map(norm);saved=JSON.stringify(list)}
+const norm=p=>({id:p.id,hidden:!!p.hidden,mfr:p.mfr||'',name:p.name||'',cat:p.cat||'other',catL:p.catL||'',d:p.d||'',long:p.long||'',specs:p.specs||[],best:p.best||[],tags:p.tags||[],shot:p.shot||'',img:p.img||'',pos:p.pos||''});
+function showApp(){$('#sign').hidden=true;$('#app').hidden=false;$('#bOut').hidden=$('#bVers').hidden=!LIVE;paint()}
+function note(t,err){const n=$('#note');n.hidden=!t;n.textContent=t;n.classList.toggle('err',!!err)}
+
+/* ---------- list ---------- */
+function thumb(p){const s=src(p.shot)||src(p.img),d=el('div',{className:'th'});d.append(s?el('img',{src:s,alt:''}):'NO PHOTO');return d}
+function paint(){
+  const vis=list.filter(p=>!p.hidden).length;$('#sum').textContent=`${vis} on the website${list.length>vis?`, ${list.length-vis} hidden`:''}. The website shows them in this order.`;
+  $('#rows').replaceChildren(...list.map((p,i)=>{
+    const nm=`${p.mfr} ${p.name}`.trim(),mv=(d,ch,l)=>el('button',{className:'btn',type:'button',textContent:ch,disabled:i+d<0||i+d>=list.length,'aria-label':`Move ${nm} ${l}`,on:{click:()=>{list.splice(i+d,0,list.splice(i,1)[0]);paint();const b=$$('.row')[i+d].querySelectorAll('.mv .btn')[d<0?0:1];(b.disabled?b.parentElement.querySelector('.btn:not(:disabled)'):b).focus()}}});
+    const tg=el('div',{className:'tg'},p.hidden?el('i',{className:'hid',textContent:'Hidden'}):null,...p.tags.map(t=>el('i',{textContent:t})));
+    return el('li',{className:'row'+(p.hidden?' off':'')},el('div',{className:'mv'},mv(-1,'↑','up'),mv(1,'↓','down')),thumb(p),
+      el('div',{},el('small',{textContent:[p.mfr,p.catL||CATS[p.cat]].filter(Boolean).join(' · ')}),el('h3',{textContent:p.name}),tg),
+      el('div',{className:'acts'},el('button',{className:'btn sm',type:'button',textContent:'Edit','aria-label':`Edit ${nm}`,on:{click:()=>edit(p.id)}}),
+        el('button',{className:'btn sm',type:'button',textContent:p.hidden?'Show':'Hide','aria-label':`${p.hidden?'Show':'Hide'} ${nm}`,on:{click:()=>{p.hidden=!p.hidden;paint();$$('.row')[i].querySelectorAll('.acts .btn')[1].focus()}}}),
+        el('button',{className:'btn sm bad',type:'button',textContent:'Remove','aria-label':`Remove ${nm}`,on:{click:()=>{const was=copy(list);list.splice(i,1);paint();toast(`${nm} removed.`,()=>{list=was;paint()});$('#bAdd').focus()}}})))}));
+  const d=dirty();$('#bar').hidden=!d;$('#bSave').disabled=!vis;$('#barT').textContent=vis?(LIVE?'You have changes that are not on the website yet.':'Practice changes. Nothing is saved until the Google Sheet is connected.'):'At least one product must be shown on the website.'}
+let toastT;function toast(t,undo){const x=$('#toast');x.hidden=false;x.firstElementChild.textContent=t;const b=x.lastElementChild;b.hidden=!undo;b.onclick=()=>{x.hidden=true;undo()};clearTimeout(toastT);toastT=setTimeout(()=>x.hidden=true,undo?9000:5000)}
+function ask(t,p,yes){return new Promise(res=>{const d=$('#ask');$('#aT').textContent=t;$('#aP').textContent=p;$('#aYes').textContent=yes;let v=false;$('#aYes').onclick=()=>{v=true;d.close()};$('#aNo').onclick=()=>d.close();d.onclose=()=>res(v);d.showModal();$('#aNo').focus()})}
+
+/* ---------- save ---------- */
+async function save(){const b=$('#bSave');if(!LIVE){toast('Practice mode: this would now be on the website.');return}
+  b.disabled=$('#bDrop').disabled=true;b.textContent='Saving…';
+  try{for(const p of list)for(const k of ['shot','img'])if(p[k].startsWith('data:')){const d=p[k],r=await call('photo',{data:d});photos[r.ref.slice(6)]=d;p[k]=r.ref}
+    const r=await call('save',{base,products:list});base=r.version;saved=JSON.stringify(list);note('');toast('Saved. The website now shows this list.')}
+  catch(x){if(x.signIn)showSign(x.message,save);
+    else if(x.code==='conflict'){if(await ask('Someone else saved changes','The list changed since you opened it. Load the newest list and make your changes again. Your unsaved changes will be lost.','Load the newest list'))try{await load()}catch(y){note(y.message,1)}}
+    else{note(x.message,1);scrollTo(0,0)}}
+  b.disabled=$('#bDrop').disabled=false;b.textContent='Save to website';if(!$('#app').hidden)paint()}
+$('#bSave').addEventListener('click',save);
+$('#bDrop').addEventListener('click',async()=>{if(await ask('Discard changes?','The list goes back to what is on the website now.','Discard')){list=JSON.parse(saved);if(!list.length)list=copy(BUILT_IN);paint()}});
+addEventListener('beforeunload',e=>{if(LIVE&&dirty()&&!$('#app').hidden)e.preventDefault()});
+
+/* ---------- earlier versions ---------- */
+$('#bVers').addEventListener('click',async()=>{const u=$('#vL');u.replaceChildren(el('li',{textContent:'Loading…'}));$('#vers').showModal();
+  try{const r=await call('backups');u.replaceChildren(...(r.backups.length?r.backups.map(b=>el('li',{},el('div',{},el('b',{textContent:new Date(b.saved).toLocaleString([], {dateStyle:'medium',timeStyle:'short'})}),el('small',{textContent:`${b.count} product${b.count===1?'':'s'}: ${b.names.slice(0,4).join(', ')}${b.count>4?'…':''}`})),
+    el('button',{className:'btn sm',type:'button',textContent:'Restore','aria-label':`Restore the version from ${new Date(b.saved).toLocaleString()}`,on:{click:async e=>{const t=e.currentTarget;if(dirty()&&!await ask('Restore this version?','Your unsaved changes will be lost.','Restore'))return;t.disabled=true;t.textContent='Restoring…';
+      try{take(await call('restore',{base,saved:b.saved}));$('#vers').close();paint();toast('Restored. The website now shows this version.')}catch(x){$('#vers').close();x.signIn?showSign(x.message):note(x.code==='conflict'?'The list changed since you opened it. Reload this page and try again.':x.message,1)}}}}))):[el('li',{textContent:'No earlier versions yet.'})]))}
+  catch(x){$('#vers').close();x.signIn?showSign(x.message,()=>{}):note(x.message,1)}});
+
+/* ---------- editor ---------- */
+let cur=null,isNew=false;
+$('#eCat').append(...Object.entries(CATS).map(([v,t])=>el('option',{value:v,textContent:t})));
+$('#eSpecs').append(...[1,2,3,4].map(n=>el('div',{className:'spec'},el('input',{type:'text',maxLength:40,'aria-label':`Spec ${n} label`,placeholder:['Technique','Use','Samples','Element range'][n-1]}),el('input',{type:'text',maxLength:90,'aria-label':`Spec ${n} value`}))));
+function edit(id){isNew=!id;cur=id?copy(list.find(p=>p.id===id)):norm({cat:'xrf'});
+  $('#edT').textContent=isNew?'Add a product':'Edit product';$('#eMfr').value=cur.mfr;$('#eName').value=cur.name;$('#eCat').value=cur.cat;$('#eCatL').value=cur.catL;$('#eD').value=cur.d;$('#eLong').value=cur.long;$('#eBest').value=cur.best.join(', ');$('#eShow').checked=!cur.hidden;$('#eTagN').value='';
+  $$('.spec').forEach((r,i)=>{const s=cur.specs[i]||['',''];r.children[0].value=s[0];r.children[1].value=s[1]});
+  $('#eOwn').hidden=!PAGES[cur.id];$('#edErr').hidden=true;tags();slots();preview();$('#ed').showModal();$('#ed').scrollTop=0;$('#eMfr').focus()}
+function read(){const v=s=>$(s).value.replace(/\s+/g,' ').trim();Object.assign(cur,{mfr:v('#eMfr'),name:v('#eName'),cat:$('#eCat').value,catL:v('#eCatL'),d:v('#eD'),long:v('#eLong'),hidden:!$('#eShow').checked,best:v('#eBest').split(',').map(x=>x.trim().slice(0,40)).filter(Boolean).slice(0,5),
+  specs:$$('.spec').map(r=>[r.children[0].value.replace(/:/g,'').trim(),r.children[1].value.trim()]).filter(s=>s[0]&&s[1])})}
+function tags(){const all=[...new Set([...TAGS,...cur.tags])];$('#eTags').replaceChildren(...all.map(t=>el('button',{type:'button',textContent:t,'aria-pressed':String(cur.tags.includes(t)),on:{click:()=>{const on=cur.tags.includes(t);if(!on&&cur.tags.length>=3){err('Up to 3 tags. Turn one off first.');return}cur.tags=on?cur.tags.filter(x=>x!==t):[...cur.tags,t];$('#edErr').hidden=true;tags();preview();[...$('#eTags').children].find(b=>b.textContent===t)?.focus()}}})))}
+function addTag(){const t=$('#eTagN').value.replace(/[,\s]+/g,' ').trim();if(!t)return;if(cur.tags.length>=3){err('Up to 3 tags. Turn one off first.');return}if(!cur.tags.includes(t))cur.tags.push(t);$('#eTagN').value='';tags();preview()}
+$('#eTagAdd').addEventListener('click',addTag);$('#eTagN').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addTag()}});
+function err(t){const x=$('#edErr');x.textContent=t;x.hidden=false;x.scrollIntoView({block:'center'})}
+const SLOT={shot:['Product photo','On a white or clear background'],img:['In-use photo','The instrument at work']};
+function slots(){$$('[data-ph]').forEach(b=>{const k=b.dataset.ph,s=src(cur[k]),inp=el('input',{type:'file',accept:'image/*',hidden:true,on:{change:async()=>{const f=inp.files[0];if(!f)return;try{cur[k]=await shrink(f);if(k==='img')cur.pos='';$('#edErr').hidden=true;slots();preview()}catch(x){err('That file could not be read as a photo. Use a JPG, PNG or WebP.')}}}});
+  const t=el('div',{className:'th'});t.append(s?el('img',{src:s,alt:''}):'NO PHOTO');
+  b.replaceChildren(t,el('div',{},el('b',{textContent:SLOT[k][0]}),el('span',{className:'hint',textContent:SLOT[k][1]}),el('div',{className:'acts'},inp,el('button',{className:'btn sm',type:'button',textContent:s?'Replace':'Choose photo','aria-label':`${s?'Replace':'Choose'} ${SLOT[k][0].toLowerCase()}`,on:{click:()=>inp.click()}}),s?el('button',{className:'btn sm bad',type:'button',textContent:'Remove','aria-label':`Remove ${SLOT[k][0].toLowerCase()}`,on:{click:()=>{cur[k]='';slots();preview()}}}):null)))})}
+/* photos are made small enough for the Sheet, and for phones on slow connections */
+async function shrink(file){const im=await createImageBitmap(file,{imageOrientation:'from-image'});let max=1000,out='';
+  for(let i=0;i<9;i++){const k=Math.min(1,max/Math.max(im.width,im.height)),c=el('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));const g=c.getContext('2d'),q=[.86,.78,.7][i%3];
+    g.drawImage(im,0,0,c.width,c.height);out=c.toDataURL('image/webp',q);
+    if(!out.startsWith('data:image/webp')){g.globalCompositeOperation='destination-over';g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);out=c.toDataURL('image/jpeg',q)}
+    if(out.length<90000)break;if(i%3===2)max=Math.round(max*.8)}
+  if(out.length>400000)throw new Error('too large');return out}
+function preview(){read();const s=src(cur.shot),u=src(cur.img),p=el('div',{className:'p'},el('span',{className:'c',textContent:cur.catL||CATS[cur.cat]}),el('div',{className:'tg'},...cur.tags.map(t=>el('i',{textContent:t}))));p.append(s||u?el('img',{src:s||u,alt:'',className:s?'':'use'}):'PHOTO NEEDED');
+  $('#pv').replaceChildren(p,el('div',{className:'t'},el('small',{textContent:cur.mfr||'Maker'}),el('h3',{textContent:cur.name||'Product name'}),el('p',{textContent:cur.d||'Short description'})))}
+$('#edF').addEventListener('input',e=>{if(e.target.id!=='eTagN')preview()});
+$('#edF').addEventListener('submit',e=>{e.preventDefault();if($('#eTagN').value.trim())addTag();read();if(!cur.name){err('Add a product name.');$('#eName').focus();return}
+  if(isNew){const b=(`${cur.mfr} ${cur.name}`).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40)||'product';let id=b,n=2;while(list.some(p=>p.id===id)||PAGES[id])id=b+'-'+n++;cur.id=id;list.push(cur)}
+  else list[list.findIndex(p=>p.id===cur.id)]=cur;$('#ed').close();paint();if(isNew)$$('.row').at(-1).scrollIntoView({block:'center'})});
+$('#bAdd').addEventListener('click',()=>edit());
+$$('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
+
+/* ---------- start ---------- */
+(async()=>{
+  if(!LIVE){list=copy(BUILT_IN);saved=JSON.stringify(list);note('Practice mode. The Google Sheet is not connected yet, so no password is needed and nothing is saved. Try adding, editing or tagging a product.');showApp();return}
+  if(top!==self){document.body.textContent='Open this page in its own tab to sign in.';return}
+  if(token)try{await load();return}catch(x){if(!x.signIn){showSign(x.message);return}}
+  showSign('')})();
+</script></body></html>

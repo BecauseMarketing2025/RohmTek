@@ -78,9 +78,9 @@ function paintCmp(){
 }
 function openCmp(){
   const ps=cmp.map(id=>PRODUCTS.find(p=>p.id===id)),X=ps.map(p=>EQX[p.id]);
-  const spec=(i,label)=>X.map(x=>{const [k,v]=x.specs[i];return (k!==label?`<small>${k}</small>`:'')+v});
+  const spec=(i,label)=>X.map(x=>{const [k,v]=x.specs[i]||[label,'—'];return (k!==label?`<small>${k}</small>`:'')+v});
   const rows=[['Category',ps.map(p=>p.catL)],['Technique',spec(0,'Technique')],['Use',spec(1,'Use')],['Samples',spec(2,'Samples')],
-    ['Key spec',X.map(x=>`<small>${x.specs[3][0]}</small>${x.specs[3][1]}`)],['Best for',X.map(x=>x.best.join(', '))],
+    ['Key spec',X.map(x=>x.specs[3]?`<small>${x.specs[3][0]}</small>${x.specs[3][1]}`:'—')],['Best for',X.map(x=>x.best.join(', '))],
     ['3D model',ps.map(p=>has3d(p.id)?'<span class="b3d">3D</span> Interactive':'—')],['About',ps.map(p=>p.d)]];
   $('#cmpTable').innerHTML=`<thead><tr><th class="rowh"><span class="eyebrow">${ps.length} instruments</span></th>${ps.map(p=>{const added=quote.has(p.id);return `<th><div class="cmph">
     <button class="cmp-rm" type="button" data-cmp-rm="${p.id}" aria-label="Remove ${p.name}">×</button>
@@ -93,7 +93,7 @@ function openCmp(){
 function eqCard(p){const x=EQX[p.id],added=quote.has(p.id);
   const ph=p.shot?`<img src="${p.shot}" alt="${p.mfr} ${p.name}" loading="lazy">`:p.img?`<img class="use" src="${p.img}" alt="${p.mfr} ${p.name}" loading="lazy">`:'<span class="none">PHOTO NEEDED</span>';
   return `<article class="eqc" data-id="${p.id}">
-  <button class="eqc-ph" type="button" data-open="${p.id}" aria-label="Details: ${p.mfr} ${p.name}">${ph}<span class="cat">${p.catL}</span>${b3d(p,'corner')}</button>
+  <button class="eqc-ph" type="button" data-open="${p.id}" aria-label="Details: ${p.mfr} ${p.name}">${ph}<span class="cat">${p.catL}</span>${tagsH(p)}${b3d(p,'corner')}</button>
   <div class="eqc-body"><small>${p.mfr}</small><h3>${p.name}</h3><p>${p.d}</p>
     <div class="best">${x.best.map(b=>`<span>${b}</span>`).join('')}</div>
     <label class="cmp"><input type="checkbox" data-cmp="${p.id}"><span>Compare</span></label></div>
@@ -157,6 +157,7 @@ function paintBar(){const n=quote.size;qbar.classList.toggle('show',n>0);
   $('#qbN').textContent=`${n} instrument${n===1?'':'s'} in your request`;
   $('#qbThumbs').innerHTML=[...quote].slice(0,4).map(id=>{const p=PRODUCTS.find(x=>x.id===id);return `<span>${pimg(p)||''}</span>`}).join('')}
 const _tq=toggleQuote;toggleQuote=function(id){_tq(id);paintBar()};paintBar();
+onCatalog.push(()=>{cmp=cmp.filter(hasP);if(recIds)recIds=recIds.filter(hasP);if(recIds&&!recIds.length)recIds=null;renderGrid();paintBar()});
 $('#qbGo').addEventListener('click',()=>{const t=$('input[name="type"][value="rental"]');if(t){t.checked=true;t.dispatchEvent(new Event('change',{bubbles:true}))}$('#quote').scrollIntoView({behavior:reduce?'auto':'smooth'})});
 '''
 js = js.replace('/* ---------- Design notes toggle ---------- */', PAGE_JS + '\n/* ---------- Design notes toggle ---------- */')
