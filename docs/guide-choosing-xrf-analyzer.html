@@ -80,9 +80,52 @@ p{margin:0}
 .utility .u-left,.utility .u-right{display:flex;gap:22px;align-items:center;white-space:nowrap}
 .utility .pill{border:1px solid var(--line-d);padding:5px 10px;border-radius:99px;color:var(--white)}
 .utility .pill b{color:var(--green);font-weight:600}
-@media (max-width:760px){.utility .u-left span.hide-sm{display:none}.utility .u-right a:not(.pill):not(.u-admin){display:none}}
+@media (max-width:760px){.utility .u-left span.hide-sm{display:none}.utility .u-right a:not(.pill):not(.u-admin){display:none}.utility .u-right{gap:16px}}
 .utility .u-admin{display:inline-flex;align-items:center;gap:6px;min-height:36px}
 @media (max-width:440px){.utility .u-left a:nth-child(2){display:none}}
+.utility .u-search{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
+.utility .u-search:hover{color:var(--white)}
+/* ---------- Site search popup ---------- */
+dialog.ss{position:fixed;inset:0;margin:clamp(12px,9vh,96px) auto auto;padding:0;border:0;border-radius:14px;background:var(--white);color:var(--ink);width:min(820px,calc(100vw - 24px));max-height:min(760px,calc(100dvh - clamp(24px,18vh,192px)));overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.45)}
+dialog.ss[open]{display:flex;flex-direction:column;animation:ssIn .28s var(--ease)}
+dialog.ss::backdrop{background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);animation:ssBg .28s ease}
+@keyframes ssIn{from{opacity:0;transform:translateY(-14px)}}@keyframes ssBg{from{opacity:0}}
+html.ss-open{overflow:hidden}
+.ss-bar{display:flex;align-items:center;gap:12px;padding:0 14px 0 20px;border-bottom:1px solid var(--grey);flex:none}
+.ss-bar:focus-within{box-shadow:inset 0 -2px 0 var(--green)}
+.ss-bar>svg{flex:none;color:var(--green-ink)}
+.ss-bar input{flex:1;min-width:0;height:66px;border:0;outline:0;background:none;color:var(--ink);font:500 1.18rem var(--f-body);-webkit-appearance:none;appearance:none}
+.ss-bar input::placeholder{color:var(--mute)}.ss-bar input::-webkit-search-cancel-button{display:none}
+.ss-clr{border:0;background:none;color:var(--green-ink);font:600 .82rem var(--f-body);cursor:pointer;min-height:44px;padding:0 6px}
+.ss-x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--paper);color:var(--ink);font-size:1.4rem;line-height:1;cursor:pointer}.ss-x:hover{background:var(--grey)}
+.ss-tabs{display:flex;gap:6px;padding:12px 20px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--grey);flex:none}.ss-tabs::-webkit-scrollbar{display:none}
+.ss-tabs button{flex:none;border:1px solid var(--grey-2);background:var(--white);color:var(--ink);border-radius:99px;min-height:36px;padding:0 10px;font:600 .78rem var(--f-body);cursor:pointer}
+.ss-tabs button i{font-style:normal;font-weight:400;color:var(--mute);margin-left:4px}
+.ss-tabs button:hover:not(:disabled){border-color:var(--ink)}
+.ss-tabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--white)}.ss-tabs button[aria-pressed="true"] i{color:var(--grey-2)}
+.ss-tabs button:disabled{opacity:.45;cursor:default}
+.ss-out{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:6px 12px 16px}
+.ss-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px 8px 4px;font:600 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.ss-h button{border:0;background:none;color:var(--green-ink);font:600 .82rem var(--f-body);letter-spacing:0;text-transform:none;cursor:pointer;min-height:32px;padding:0 2px}.ss-h button:hover{text-decoration:underline}
+.ss-r{display:flex;align-items:center;gap:14px;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;color:inherit;text-align:left;text-decoration:none;font:inherit;cursor:pointer}
+.ss-r:hover,.ss-r:focus-visible{background:var(--paper)}.ss-r:focus-visible{outline:2px solid var(--green-ink);outline-offset:-2px}
+.ss-th{flex:none;width:52px;height:52px;border-radius:8px;background:var(--paper);display:grid;place-items:center;overflow:hidden;color:var(--green-ink);font:700 1.15rem var(--f-display)}
+.ss-r:hover .ss-th{background:var(--white)}.ss-th img{width:100%;height:100%;object-fit:cover}.ss-th img.shot{object-fit:contain;padding:4px}
+.ss-tx{flex:1;min-width:0}.ss-tx b{display:block;font:700 1rem/1.3 var(--f-display)}.ss-tx small{display:block;color:var(--green-ink);font:600 .76rem/1.4 var(--f-body)}
+.ss-tx p{margin:2px 0 0;color:#4a4e4c;font-size:.88rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ss mark{background:rgba(35,191,37,.24);color:inherit;border-radius:2px;padding:0 1px}
+.ss-r .go{flex:none;color:var(--mute)}.ss-r:hover .go{color:var(--green-ink)}
+.ss-el{margin:12px 8px 4px;padding:16px;border-radius:10px;background:var(--ink);color:var(--white);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.ss-sym{flex:none;width:60px;height:60px;border:1px solid var(--green);border-radius:8px;display:grid;place-content:center;text-align:center;font:700 1.4rem/1 var(--f-display);color:var(--green)}.ss-sym i{display:block;font:400 .68rem var(--f-mono);color:var(--mute-d);margin-bottom:4px}
+.ss-el div:nth-child(2){flex:1 1 260px}.ss-el b{font:700 1.05rem var(--f-display)}.ss-el p{margin:4px 0 0;font-size:.88rem;line-height:1.5;color:#d5d8d6}
+.ss-el button{border:1px solid rgba(255,255,255,.4);background:none;color:var(--white);border-radius:99px;min-height:40px;padding:0 16px;font:600 .84rem var(--f-body);cursor:pointer}.ss-el button:hover{border-color:var(--green)}
+.ss-pop{display:flex;flex-wrap:wrap;gap:8px;padding:6px 8px 4px}.ss-pop button{border:0;border-radius:99px;background:var(--paper);color:var(--ink);min-height:40px;padding:0 16px;font:500 .9rem var(--f-body);cursor:pointer}.ss-pop button:hover{background:var(--grey)}
+.ss-none{padding:26px 12px 12px;text-align:center}.ss-none b{display:block;font:700 1.2rem var(--f-display);margin-bottom:6px}.ss-none p{color:#4a4e4c;margin:0 0 16px}
+.ss-ft{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 20px;border-top:1px solid var(--grey);background:var(--paper);font-size:.82rem;color:#4a4e4c}
+.ss-ft a{color:var(--green-ink);font-weight:600;min-height:32px;display:inline-flex;align-items:center}.ss-ft kbd{font:600 .74rem var(--f-mono);background:var(--white);border:1px solid var(--grey-2);border-radius:4px;padding:1px 5px}
+@media (max-width:760px),(hover:none){.ss-keys{display:none}}
+@media (max-width:600px){dialog.ss{margin-top:10px;max-height:calc(100dvh - 20px)}.ss-bar{padding:0 8px 0 14px}.ss-bar input{height:58px;font-size:1.02rem}.ss-tabs{padding:10px 14px}.ss-tabs button{min-height:40px}.ss-out{padding:4px 6px 14px}.ss-r{gap:12px;padding:10px 8px}.ss-r .go{display:none}.ss-ft{padding:8px 14px}}
+@media (prefers-reduced-motion:reduce){dialog.ss[open],dialog.ss::backdrop{animation:none}}
 
 .hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(0,0,0,.0);transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
 .hdr.solid,.hdr.open{background:rgba(6,7,7,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line-d)}
@@ -1857,6 +1900,7 @@ section[id],[id].pg-anchor{scroll-margin-top:124px}
       <a href="#quote">info@rohmtek.com</a>
     </div>
     <div class="u-right">
+      <button class="u-search" type="button" data-search aria-haspopup="dialog" aria-label="Search the website"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.2 16.2"/></svg><span>Search</span></button>
       <a href="resources.html">Resources</a>
       <a href="index.html#about">Careers</a>
       <a class="u-admin" href="admin.html" rel="nofollow" aria-label="Admin sign-in for RohmTek staff"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Admin</a>
@@ -2705,6 +2749,128 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
   document.addEventListener('pointerleave',()=>{cur=null;sc.classList.remove('on')});
 }
 
+/* ---------- Site search: popup from the top bar (also / or Ctrl/Cmd+K). Data: search-index.js, made by tools/build_search.py, loaded on first use ---------- */
+(()=>{
+  const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'),dec=t=>String(t||'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
+  const G=[['inst','Instruments'],['lab','Lab services'],['ind','Industries'],['guide','Guides & tools'],['faq','FAQs'],['pulse','Pulse Data'],['co','Company']];
+  const BIAS={inst:5,lab:6,ind:1};
+  const IC={inst:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11l4 3v4H9l-1 8H4z"/><path d="M9 12v3h3"/></svg>',lab:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"/></svg>',ind:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l6 4v-4l6 4V4h5v17z"/><path d="M8 18h1M13 18h1"/></svg>',guide:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 8h7M8 12h5"/></svg>',faq:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 17h.01"/></svg>',pulse:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>',co:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V6l8-3 8 3v15M9 21v-5h6v5M8.5 9h.01M12 9h.01M15.5 9h.01M8.5 12.5h.01M12 12.5h.01M15.5 12.5h.01"/></svg>'};
+  const POP=['XRF rental','XRD','Clay','Permeability','Gold','FT-IR','Sample preparation','Calibration'];
+  const STOP=new Set('a an and are at be by can do does for from how i in is it me my of on or our the to we what when where which who with you your'.split(' '));
+  /* words people use for the words the site uses */
+  const SYN={hire:['rent'],lease:['rent'],rental:['rent'],renting:['rent'],price:['quote'],pricing:['quote'],cost:['cost','quote'],buy:['buy','purchas','sale'],purchase:['purchas','buy','sale'],sale:['sale','buy','purchas'],contact:['contact'],
+    ship:['ship','send'],shipping:['ship'],calibrate:['calibrat'],calibrated:['calibrat'],calibration:['calibrat'],mineral:['mineral'],gun:['handheld'],portable:['portable','handheld'],staff:['team'],people:['team'],job:['team'],infrared:['ftir','infrared'],diffraction:['xrd','diffraction'],
+    fluorescence:['xrf','fluorescence'],carbon:['carbon','toc'],porous:['porosity'],permeable:['permeab'],perm:['permeab'],lithium:['lithium','battery'],soil:['soil'],oil:['oil'],repair:['repair','service'],fix:['repair'],license:['licens','registration','radiation'],safety:['safety','radiation'],microscope:['microscop'],sem:['scanning electron','sem'],prep:['prep']};
+  const norm=t=>{t=dec(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,'').replace(/\bx[ -]ray/g,'xray');const j=t.replace(/([a-z0-9])[-–]([a-z0-9])/g,'$1$2');return (' '+(j===t?t:t+' '+j)).replace(/[^a-z0-9]+/g,' ')+' '};
+  let dlg,inp,out,tabs,live,back=null,data=null,vocab=null,tab='all',items=[],timer;
+  const load=()=>data?Promise.resolve():new Promise((ok,no)=>{if(window.RT_SEARCH)return ok();const s=document.createElement('script');s.src='search-index.js';s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.appendChild(s)}).then(()=>{data=window.RT_SEARCH;compile()});
+  /* page content plus the live product list: hidden products drop out, new ones come in */
+  function compile(){
+    const own={};data.forEach(d=>{if(d.g==='own')own[d.p]=d.x});
+    const nm=id=>{const p=PRODUCTS.find(x=>x.id===id);return p?dec(p.mfr+' '+p.name):''};
+    items=PRODUCTS.map(p=>{const e=EQX[p.id]||{specs:[],best:[]};return {g:'inst',t:dec(p.mfr+' '+p.name),c:dec(p.catL),u:PDP[p.id]||'equipment.html',i:p.shot||p.img,shot:!!p.shot,x:dec([p.long||p.d,own[p.id]].filter(Boolean).join(' ')),k:dec(['rental',p.d,p.catL,(e.best||[]).join(' '),(e.specs||[]).map(s=>s.join(' ')).join(' '),(p.tags||[]).join(' ')].join(' ')),main:1}})
+      .concat(data.filter(d=>d.g!=='own'&&(!d.p||hasP(d.p))).map(d=>({...d,t:d.sub?nm(d.p)+': '+d.t.toLowerCase():d.t,c:d.c||nm(d.p)})));
+    const seen=new Set();items.forEach(o=>{o.nt=norm(o.t);o.nk=norm((o.k||'')+' '+(o.c||''));o.nx=norm(o.x);(o.nt+o.nk+o.nx).split(' ').forEach(w=>{if(w.length>3)seen.add(w)})});vocab=[...seen]}
+  const stem=w=>w.length>3&&/[^s]s$/.test(w)?w.slice(0,-1):w;
+  const alts=w=>{const s=stem(w);return SYN[w]||SYN[s]||(s===w?[w]:[w,s+' '])};
+  function near(w){ /* one or two letters off */
+    const max=w.length>6?2:1;let best=null,bd=max+1;
+    for(const v of vocab){if(v[0]!==w[0]||Math.abs(v.length-w.length)>max)continue;
+      let p=[...Array(v.length+1).keys()];for(let i=1;i<=w.length;i++){const c=[i];for(let j=1;j<=v.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(w[i-1]!==v[j-1]));p=c}
+      const d=p[v.length];if(d<bd){bd=d;best=v}}
+    return best}
+  function score(o,toks,any){let s=0,hit=0;for(const a of toks){let b=0;
+      for(const w of a){const p=' '+w;b=Math.max(b,o.nt.includes(p+' ')?14:o.nt.includes(p)?11:o.nk.includes(p)?6:o.nx.includes(p)?3:0)}
+      if(b){hit++;s+=b}else if(!any)return 0}
+    if(!hit||(any&&hit<Math.ceil(toks.length/2)))return 0;
+    return s/toks.length+(o.main?6:0)+(o.top?1.5:0)-(o.sub?1:0)-(o.c==='Legal'?4:0)}
+  function find(q){
+    let words=norm(q).trim().split(' ').filter((w,i,a)=>w&&a.indexOf(w)===i);const keep=words.filter(w=>!STOP.has(w));if(keep.length)words=keep;if(words.some(w=>w.length>1))words=words.filter(w=>w.length>1);if(!words.length)return {res:[],toks:[]};
+    if(/[a-z0-9]-[a-z0-9]/i.test(q)){const j=norm(q.replace(/([a-z0-9])-([a-z0-9])/gi,'$1$2')).trim().split(' ').filter(w=>w&&!STOP.has(w));if(j.length)words=j}
+    let fixed='';
+    const known=w=>alts(w).some(a=>items.some(o=>o.nt.includes(' '+a)||o.nk.includes(' '+a)||o.nx.includes(' '+a)));
+    const use=words.map(w=>{if(w.length<4||known(w))return w;const n=near(w);if(n){fixed=1;return n}return w});
+    const toks=use.map(alts),run=any=>items.map(o=>({o,s:score(o,toks,any)})).filter(r=>r.s>0).sort((a,b)=>b.s-a.s).map(r=>(r.o.s=r.s,r.o));
+    let res=run(false);if(!res.length&&toks.length>1)res=run(true);
+    return {res,toks:toks.flat(),fixed:fixed?use.join(' '):''}}
+  const rx=toks=>toks.length?new RegExp('(^|[^a-z0-9])('+toks.map(t=>t.trim()).filter(Boolean).sort((a,b)=>b.length-a.length).map(t=>[...t].map(c=>c.replace(/[^a-z0-9 ]/g,'')).join('[-–]?')).join('|')+')','gi'):null;
+  const mark=(t,r)=>r?esc(t).replace(r,(m,a,b)=>a==='&'?m:`${a}<mark>${b}</mark>`):esc(t);
+  function snip(t,r){let at=0;if(r){r.lastIndex=0;const m=r.exec(t);if(m)at=m.index;r.lastIndex=0}
+    if(at<90)at=0;else{const s=Math.max(t.lastIndexOf('. ',at),t.lastIndexOf('? ',at));at=s>=0&&at-s<110?s+2:t.indexOf(' ',at-60)+1}
+    return (at?'… ':'')+mark(t.slice(at,at+210),r)+(t.length>at+210?' …':'')}
+  function row(o,r){const im=o.i;return `<a class="ss-r" href="${esc(o.u)}"${o.bio?` data-bio-id="${esc(o.bio)}"`:''}${o.g==='faq'?` data-faq="${esc(o.t)}"`:''}><span class="ss-th" aria-hidden="true">${im?`<img src="${esc(im)}" alt="" loading="lazy"${o.shot?' class="shot"':''}>`:IC[o.g]}</span><span class="ss-tx">${o.c?`<small>${esc(o.c)}</small>`:''}<b>${mark(o.t,r)}</b><p>${snip(o.x,r)}</p></span><span class="go" aria-hidden="true">→</span></a>`}
+  function element(q){const E=window.rtElements;if(!E)return'';const w=q.trim().replace(/\s+(element|xrf|scan|scanning|detection|analysis)$/i,''),l=w.toLowerCase();
+    let i=E.NAME.findIndex(n=>n.toLowerCase()===l||(l==='aluminium'&&n==='Aluminum')||(l==='sulphur'&&n==='Sulfur'));if(i<0)i=E.SYM.findIndex(s=>STOP.has(l)?s===w:s.toLowerCase()===l);if(i<0||[1,2,7,8,10,18].includes(i+1))return'';
+    const on=E.which(i+1),n=on.map(x=>x.n),list=n.length>1?n.slice(0,-1).join(', ')+' and '+n[n.length-1]:n[0],first=on.find(x=>x.list);
+    return `<div class="ss-el"><div class="ss-sym" aria-hidden="true"><i>${i+1}</i>${E.SYM[i]}</div><div><b>${E.NAME[i]} (${E.SYM[i]})</b><p>${on.length?`Within the range of the ${esc(list)}. Coverage depends on the unit, calibration and sample; a specialist confirms the setup.`:'Not on the list of elements our rental XRF analyzers scan for. A specialist can suggest another method.'}</p></div>${first?`<button type="button" data-el="${first.id}">See the element chart</button>`:'<button type="button" data-ask>Ask a specialist</button>'}</div>`}
+  function render(){
+    const q=inp.value.trim();dlg.querySelector('.ss-clr').hidden=!inp.value;
+    if(!data)return;
+    const {res,toks,fixed}=q?find(q):{res:items.map(o=>(o.s=0,o)),toks:[]},r=rx(toks),n={all:res.length},el=q?element(q):'';G.forEach(([k])=>n[k]=res.filter(o=>o.g===k).length);
+    if(tab!=='all'&&!n[tab])tab='all';
+    tabs.innerHTML=[['all','All'],...G].map(([k,l])=>`<button type="button" data-t="${k}" aria-pressed="${k===tab}"${n[k]?'':' disabled'}>${esc(l)}<i>${n[k]}</i></button>`).join('');
+    let h='';
+    if(!q&&tab==='all'){
+      h=`<div class="ss-h">Popular searches</div><div class="ss-pop">${POP.map(p=>`<button type="button" data-q="${p}">${p}</button>`).join('')}</div><div class="ss-h">Browse the site</div>`+
+        [['inst','Every rental instrument, with specs and applications'],['lab','XRD, XRF, TOC, FT-IR, microscopy and more'],['ind','How we support each industry'],['guide','Buying guides, case studies and interactive tools'],['faq','Answers on rentals, calibration, shipping and training'],['pulse','Project data delivery'],['co','Our team, story and contact details']]
+        .map(([k,d])=>`<button class="ss-r" type="button" data-t="${k}"><span class="ss-th" aria-hidden="true">${IC[k]}</span><span class="ss-tx"><b>${esc(G.find(g=>g[0]===k)[1])}</b><p>${d}</p></span><span class="go" aria-hidden="true">→</span></button>`).join('');
+      live.textContent=''}
+    else{
+      if(fixed)h+=`<div class="ss-h" style="text-transform:none;letter-spacing:0">Showing results for “${esc(fixed)}”</div>`;
+      h+=tab==='all'?el:'';
+      if(!res.length&&!el)h+=`<div class="ss-none"><b>No matches for “${esc(q)}”</b><p>Try a shorter word, an instrument name or an element. Or ask us directly.</p><button class="btn" type="button" data-ask>Ask a specialist</button></div><div class="ss-h">Popular searches</div><div class="ss-pop">${POP.map(p=>`<button type="button" data-q="${p}">${p}</button>`).join('')}</div>`;
+      /* groups in order of their best match */
+      const best={};res.forEach(o=>{best[o.g]=Math.max(best[o.g]||0,o.s+(BIAS[o.g]||0))});
+      const ord=tab==='all'?Object.keys(best).sort((a,b)=>best[b]-best[a]):[tab];
+      ord.forEach(k=>{const a=res.filter(o=>o.g===k),cap=tab==='all'?4:a.length;if(!a.length)return;
+        h+=`<div class="ss-h"><span>${esc(G.find(g=>g[0]===k)[1])}</span>${a.length>cap?`<button type="button" data-t="${k}">Show all ${a.length}</button>`:''}</div>`+a.slice(0,cap).map(o=>row(o,r)).join('')});
+      live.textContent=res.length?`${res.length} result${res.length>1?'s':''}`:el?'Element found':'No results'}
+    out.innerHTML=h;out.scrollTop=0}
+  function make(){
+    dlg=document.createElement('dialog');dlg.className='ss';dlg.setAttribute('aria-label','Search the website');dlg.setAttribute('data-uncommentable','');
+    dlg.innerHTML=`<div class="ss-bar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.2 16.2"/></svg><input type="search" placeholder="Search instruments, lab methods, guides…" aria-label="Search the website" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" autofocus><button class="ss-clr" type="button" hidden>Clear</button><button class="ss-x" type="button" aria-label="Close search">×</button></div>
+      <div class="ss-tabs" role="group" aria-label="Filter results"></div><div class="ss-out"><div class="ss-none"><p>Loading…</p></div></div><p class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)" aria-live="polite"></p>
+      <div class="ss-ft"><span class="ss-keys"><kbd>↑</kbd> <kbd>↓</kbd> to browse, <kbd>Enter</kbd> to open, <kbd>Esc</kbd> to close</span><a href="#quote" data-ask>Can’t find it? Ask a specialist</a></div>`;
+    document.body.appendChild(dlg);inp=dlg.querySelector('input');out=dlg.querySelector('.ss-out');tabs=dlg.querySelector('.ss-tabs');live=dlg.querySelector('[aria-live]');
+    inp.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(render,90)});
+    dlg.addEventListener('close',()=>{document.documentElement.classList.remove('ss-open');if(back&&back.isConnected)back.focus({preventScroll:true})});
+    dlg.addEventListener('click',e=>{
+      if(e.target===dlg){const b=dlg.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dlg.close();return}
+      const b=e.target.closest('button,a');if(!b)return;
+      if(b.matches('.ss-x'))return dlg.close();
+      if(b.matches('.ss-clr')){inp.value='';tab='all';render();return inp.focus()}
+      if(b.dataset.q){inp.value=b.dataset.q;tab='all';render();if(matchMedia('(hover:hover)').matches)inp.focus();return}
+      if(b.dataset.t){tab=b.dataset.t;render();const f=tabs.querySelector('[aria-pressed="true"]');f.focus();f.scrollIntoView({block:'nearest',inline:'nearest'});return}
+      if(b.dataset.el){dlg.close();return window.rtElements.open(b.dataset.el,back)}
+      if('ask' in b.dataset){e.preventDefault();return visit('#quote')}
+      if(b.tagName==='A'&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!/^tel:/.test(b.getAttribute('href'))){e.preventDefault();visit(b.getAttribute('href'),b.dataset.bioId?{bio:b.dataset.bioId}:b.dataset.faq?{faq:b.dataset.faq}:null)}});
+    dlg.addEventListener('keydown',e=>{const rows=[...out.querySelectorAll('.ss-el button,.ss-pop button,.ss-r,.ss-none button')],i=rows.indexOf(document.activeElement);
+      if(e.key==='ArrowDown'&&rows.length){e.preventDefault();rows[Math.min(rows.length-1,i+1)].focus()}
+      else if(e.key==='ArrowUp'&&i>=0){e.preventDefault();i?rows[i-1].focus():inp.focus()}
+      else if(e.key==='Enter'&&e.target===inp){e.preventDefault();clearTimeout(timer);render();if(!inp.value.trim())return;if(matchMedia('(hover:none)').matches)inp.blur();else{const f=out.querySelector('.ss-r');f&&f.focus()}}})}
+  const page=p=>p.replace(/\/(index\.html)?$/,'/index.html');
+  /* open a question or a bio after arriving, on this page or the next */
+  function reveal(w){
+    const same=t=>t.replace(/\s+/g,' ').trim();
+    if(w.bio){const b=document.querySelector(`[data-bio="${CSS.escape(w.bio)}"]`);if(b){goTo(b.closest('section')||b);setTimeout(()=>b.click(),reduce?50:650)}return}
+    const d=[...document.querySelectorAll('main details')].find(x=>!x.closest('[hidden]')&&same(x.querySelector('summary').textContent).includes(w.faq));
+    if(d){d.open=true;d.style.scrollMarginTop='150px';return goTo(d)}
+    const h=[...document.querySelectorAll('[role="tabpanel"] h3')].find(x=>same(x.textContent)===w.faq),t=h&&document.getElementById(h.closest('[role="tabpanel"]').getAttribute('aria-labelledby'));
+    if(t){t.click();goTo(t.closest('section'))}}
+  function visit(u,want){
+    const a=new URL(u,document.baseURI),here=u[0]==='#'||(a.origin===location.origin&&page(a.pathname)===page(location.pathname)&&a.search===location.search);
+    if(!here){try{want?sessionStorage.setItem('rt-find',JSON.stringify(want)):sessionStorage.removeItem('rt-find')}catch(e){}location.href=a.href;return}
+    back=null;dlg.close();if(want)return reveal(want);
+    const t=a.hash.length>1&&document.getElementById(a.hash.slice(1));if(t&&!t.closest('[hidden]')){goTo(t);if(t.id==='quote')return}else if(u[0]==='#')location.href='index.html'+u;else scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
+  function open(from){if(!dlg)make();if(dlg.open)return;const m=document.querySelector('dialog[open]');if(m)return;back=from||document.activeElement;document.documentElement.classList.add('ss-open');dlg.showModal();inp.focus();inp.select();
+    load().then(render,()=>{out.innerHTML='<div class="ss-none"><b>Search could not load</b><p>Check your connection and try again, or ask us directly.</p><button class="btn" type="button" data-ask>Ask a specialist</button></div>'})}
+  document.querySelectorAll('[data-search]').forEach(b=>b.addEventListener('click',()=>open(b)));
+  addEventListener('keydown',e=>{const t=e.target,typing=t.closest&&t.closest('input,textarea,select,[contenteditable="true"]');
+    if((e.key==='k'||e.key==='K')&&(e.metaKey||e.ctrlKey)||(e.key==='/'&&!typing&&!e.metaKey&&!e.ctrlKey&&!e.altKey)){e.preventDefault();open()}});
+  onCatalog.push(()=>{if(data){compile();if(dlg&&dlg.open)render()}});
+  try{const w=JSON.parse(sessionStorage.getItem('rt-find')||'null');sessionStorage.removeItem('rt-find');if(w)addEventListener('load',()=>setTimeout(()=>reveal(w),350))}catch(e){}
+})();
+
 /* ---------- Accessibility widget (settings saved on this device) ---------- */
 (function(){
   const KEY='rt-a11y',root=document.documentElement,ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="3.6" r="1.9" fill="currentColor" stroke="none"/><path d="M11 7.5v6.2h5.4l2.6 5.3"/><path d="M11 10.4h5"/><path d="M8 10.6a5.6 5.6 0 1 0 7.9 6.6"/></svg>';
@@ -2942,8 +3108,8 @@ const PT_RANGE={
   tracer:{n:'Bruker Tracer 5g',a:11,b:92,no:[53],note:'Air and helium; helium improves the light elements.'},
   titan:{n:'Bruker S1 Titan',a:11,b:92,note:'Iodine on select units.'},
   ctx:{n:'Bruker CTX',a:11,b:92,no:[35,53],note:'Closed-beam benchtop for solids, liquids and powders.'},
-  niton:{n:'Thermo Niton XL3t GOLDD+',a:12,b:92,dep:1,count:'Up to 30 elements, magnesium to uranium, depending on calibration',note:'Highlighted elements show the possible range, not one test.'},
-  vanta:{n:'Olympus Vanta M',a:12,b:92,dep:1,nolist:1}};
+  niton:{n:'Thermo Niton XL3t GOLDD+',a:12,b:92,no:[53],dep:1,count:'Up to 30 elements, magnesium to uranium, depending on calibration',note:'Highlighted elements show the possible range, not one test.'},
+  vanta:{n:'Olympus Vanta M',a:12,b:92,no:[53],dep:1,nolist:1}};
 function ptPos(z){ /* [row, column] in an 18-column table; lanthanides and actinides on rows 9 and 10 */
   if(z===1)return[1,1];if(z===2)return[1,18];
   if(z<=10)return[2,z<=4?z-2:z+8];if(z<=18)return[3,z<=12?z-10:z];
@@ -2992,6 +3158,8 @@ function openPT(id,from){
   const lab=id==='lab';ptDlg.querySelector('.pt-lab').hidden=!lab;
   ptDlg.querySelector('#ptTitle').textContent=lab?'Which elements can XRF measure?':`Elements the ${PT_RANGE[id].n} can measure`;
   ptPaint(lab?'tracer':id);ptDlg.showModal()}
+/* the site search answers element questions from the same data */
+window.rtElements={SYM:PT_SYM,NAME:PT_NAME,which:z=>Object.keys(PT_RANGE).filter(id=>hasP(id)&&covers(id,z)).map(id=>({id,n:PT_RANGE[id].n,list:!PT_RANGE[id].nolist})),open:openPT};
 /* never recommend an instrument that is no longer in the list */
 function recommend(){const r=recommendAll();if(r.lab)return r;r.ids=r.ids.filter(hasP);
   return r.ids.length?r:{lab:true,meth:['Method review with a specialist'],why:'A specialist will suggest the right instrument or a lab method for this.'}}
