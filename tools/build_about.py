@@ -142,11 +142,13 @@ rest_html = ''.join(sci_card(t, i) for i, t in enumerate(SCI))
 sci_block = (f'<h3 class="tm-sub rv">Science team</h3>\n    <div class="tm-grid tm-rest">{rest_html}</div>' if SCI else '')
 creds_html = ''.join(f'<span class="{"cr-ph" if c.startswith("[") else ""}">{c}</span>' for c in CREDS)
 f0 = CASES[0]
-cases_html = (f'<a class="case-feat rv" href="#quote"><div class="ph"><img src="{f0[0]}" alt="" loading="lazy"></div>'
+# no finished case studies yet: once one is ready, turn its card back into a link and drop SOON
+SOON = '<div class="soon-ov"><span>Coming soon</span></div>'
+cases_html = (f'<div class="case-feat soon-card rv"><div class="ph"><img src="{f0[0]}" alt="" loading="lazy"></div>'
               f'<div class="case-tx"><small>{f0[1]}</small><h3>{f0[2]}</h3><p>{f0[3]}</p><span class="case-eq">{f0[4]}</span>'
-              f'<span class="case-ph">[Full case study: results and client approval to come]</span></div></a><div class="case-side">'
-              + ''.join(f'<a class="case-sm rv d{i+1}" href="#quote"><div class="ph"><img src="{c[0]}" alt="" loading="lazy"></div>'
-                        f'<div class="case-tx"><small>{c[1]}</small><h3>{c[2]}</h3><p>{c[3]}</p><span class="case-eq">{c[4]}</span></div></a>'
+              f'</div>{SOON}</div><div class="case-side">'
+              + ''.join(f'<div class="case-sm soon-card rv d{i+1}"><div class="ph"><img src="{c[0]}" alt="" loading="lazy"></div>'
+                        f'<div class="case-tx"><small>{c[1]}</small><h3>{c[2]}</h3><p>{c[3]}</p><span class="case-eq">{c[4]}</span></div>{SOON}</div>'
                         for i, c in enumerate(CASES[1:])) + '</div>')
 
 
@@ -249,7 +251,7 @@ MAIN = f'''<main id="top">
 
 <!-- ============ CASE STUDIES ============ -->
 <section class="sec light ab-cases" id="cases" data-note>
-  <div class="note"><b>Case studies</b>Project types are taken from the example projects on rohmtek.com/industries-served. Results, client names and approvals are still needed to turn each into a full case study.</div>
+  <div class="note"><b>Case studies</b>Project types are taken from the example projects on rohmtek.com/industries-served. Results, client names and approvals are still needed to turn each into a full case study; until then the cards show “Coming soon” on hover (a badge on touch screens) and do not link anywhere.</div>
   <div class="wrap">
     <div class="sec-head"><div><span class="eyebrow rv">Case studies</span><h2 class="h2 rv d1">Problems we help solve.</h2></div><a class="txt-link rv" href="index.html#industries">All industries →</a></div>
     <div class="cases">{cases_html}</div>
@@ -416,7 +418,8 @@ section[id]{scroll-margin-top:124px}
 .cases a{text-decoration:none;color:inherit}
 .case-feat,.case-sm{display:grid;background:var(--white);border:1px solid var(--grey);border-radius:var(--r-lg);overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
 .case-feat:hover,.case-sm:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(0,0,0,.08);border-color:var(--grey-2)}
-.case-feat .ph{aspect-ratio:16/9;overflow:hidden}
+.case-feat{grid-template-rows:1fr auto}
+.case-feat .ph{position:relative;aspect-ratio:16/9;min-height:100%;overflow:hidden}.case-feat .ph img{position:absolute;inset:0}
 .case-feat img,.case-sm img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 .case-feat:hover img,.case-sm:hover img{transform:scale(1.04)}
 .case-tx{padding:22px 24px 24px;display:grid;gap:8px;align-content:start}
@@ -425,7 +428,6 @@ section[id]{scroll-margin-top:124px}
 .case-sm .case-tx h3{font-size:18px}
 .case-tx p{color:var(--mute);font-size:14.5px}
 .case-eq{font:500 12px/1.4 var(--f-mono);color:var(--ink);margin-top:4px}
-.case-ph{font:500 11.5px/1.4 var(--f-mono);color:var(--mute);border:1px dashed var(--grey-2);border-radius:4px;padding:8px 10px;justify-self:start;margin-top:6px}
 .case-side{display:grid;gap:16px}
 .case-sm{grid-template-columns:160px 1fr}
 .case-sm .ph{overflow:hidden}

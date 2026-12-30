@@ -85,6 +85,12 @@ p{margin:0}
 @media (max-width:440px){.utility .u-left a:nth-child(2){display:none}}
 .utility .u-search{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
 .utility .u-search:hover{color:var(--white)}
+/* ---------- Coming soon: veil on hover; a small badge where there is no hover ---------- */
+.soon-card{position:relative;cursor:default!important}
+.soon-ov{position:absolute;inset:0;z-index:3;display:grid;place-items:center;border-radius:inherit;background:rgba(11,13,12,.72);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .28s var(--ease);pointer-events:none}
+.soon-ov span{font:600 15px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--white);border:1px solid var(--green);border-radius:99px;padding:13px 20px;background:rgba(11,13,12,.6)}
+.soon-card:hover .soon-ov{opacity:1}
+@media (hover:none){.soon-ov,.soon-card:hover .soon-ov{inset:12px 12px auto auto;opacity:1;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}.soon-ov span{font-size:11px;letter-spacing:.06em;padding:8px 11px;background:var(--ink)}}
 /* ---------- Site search popup ---------- */
 dialog.ss{position:fixed;inset:0;margin:clamp(12px,9vh,96px) auto auto;padding:0;border:0;border-radius:14px;background:var(--white);color:var(--ink);width:min(820px,calc(100vw - 24px));max-height:min(760px,calc(100dvh - clamp(24px,18vh,192px)));overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.45)}
 dialog.ss[open]{display:flex;flex-direction:column;animation:ssIn .28s var(--ease)}
@@ -3124,7 +3130,7 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
     if(Math.abs(tx-x)+Math.abs(ty-y)>.3||cur)requestAnimationFrame(loop);else run=false};
   addEventListener('pointermove',e=>{
     if(e.pointerType!=='mouse')return;
-    tx=e.clientX;ty=e.clientY;let t=e.target.closest&&e.target.closest(SEL);if(t&&t.classList.contains('is3d'))t=null;
+    tx=e.clientX;ty=e.clientY;let t=e.target.closest&&e.target.closest(SEL);if(t&&(t.classList.contains('is3d')||t.classList.contains('soon-card')))t=null;
     if(t!==cur){cur=t;sc.classList.toggle('on',!!t);if(t){tag.textContent=label(t);sc.classList.toggle('light',t.matches('.spot-ph.studio'))}if(t&&x<-100){x=tx;y=ty}}
     if(t){const r=t.getBoundingClientRect();xy.textContent=`X ${String(Math.round((tx-r.left)/r.width*100)).padStart(2,'0')} · Y ${String(Math.round((ty-r.top)/r.height*100)).padStart(2,'0')}`}
     if(!run){run=true;requestAnimationFrame(loop)}

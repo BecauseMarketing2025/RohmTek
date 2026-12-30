@@ -32,7 +32,7 @@ class Node:
         for k in self.kids:
             if isinstance(k, str):
                 out.append(k)
-            elif k in skip or k.tag in SKIP or k.has('note') or k.has('arr') or k.a.get('aria-hidden') == 'true':
+            elif k in skip or k.tag in SKIP or k.has('note') or k.has('soon-ov') or k.has('arr') or k.a.get('aria-hidden') == 'true':
                 continue
             else:
                 t = k.text(skip)
@@ -167,7 +167,7 @@ at = rs.index('[{"t": "guide"')
 KIND = {'guide': 'Guide', 'explainer': 'Quick answer', 'tool': 'Interactive tool', 'video': 'Short clip', 'case': 'Case study'}
 for r in json.JSONDecoder().raw_decode(rs[at:])[0]:
     if r['t'] in KIND and not any(q == r['title'] for q, _ in faqs):
-        add('guide', r['title'], r['d'], r['href'], c=KIND[r['t']], i=r['img'], top=1)
+        add('guide', r['title'], r['d'], r['href'], c=KIND[r['t']] + (' · Coming soon' if r.get('soon') else ''), i=r['img'], top=1)
 
 # team: each card opens the person's bio
 at = home.index('const BIOS=') + 11

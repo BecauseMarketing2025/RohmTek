@@ -24,10 +24,10 @@ R = [
     dict(t='tool', title='XRF element coverage', d='See which elements each XRF analyzer covers on an interactive periodic table.', img='img/xrf-pressed-pellet-01.jpg', topics=['xrf'], meta='Interactive', href='equipment.html#finder'),
     dict(t='video', title='Inside the XRD lab', d='A Bruker D8 sample changer at work in our Houston lab.', img='img/xrd-d8-loaded-sample-01.jpg', topics=['lab'], meta='Short clip', href='lab.html#xrd'),
     dict(t='video', title='Pulse in action', d='Well log data reviewed on screen in the Pulse portal.', img='img/starsteer.jpg', topics=['pulse'], meta='Short clip', href='pulse.html'),
-    dict(t='case', title='Black mass recycling QA/QC', d='Verifying purity and checking for contaminants so recycled material meets strict battery specs.', img='img/ind-battery-web.jpg', topics=['xrf', 'ftir'], meta='Battery', href='about.html#cases'),
-    dict(t='case', title='Incoming materials validation', d='Non-destructive, trace-element checks on incoming materials for semiconductor manufacturing.', img='img/ind-semiconductor-web.jpg', topics=['xrf'], meta='Semiconductor', href='about.html#cases'),
-    dict(t='case', title='Provenance and geographic lineage', d='Non-destructive elemental analysis that helps museums and researchers verify authenticity and origin.', img='img/ind-art-web.jpg', topics=['xrf'], meta='Art & archaeology', href='about.html#cases'),
-    dict(t='case', title='Cuttings and core, from job site to lab', d='Elemental and mineralogical data to support geosteering, formation evaluation and completions.', img='img/ind-oil-gas-web.jpg', topics=['xrf', 'lab', 'physical'], meta='Oil & gas', href='about.html#cases'),
+    dict(t='case', title='Black mass recycling QA/QC', d='Verifying purity and checking for contaminants so recycled material meets strict battery specs.', img='img/ind-battery-web.jpg', topics=['xrf', 'ftir'], meta='Battery', href='about.html#cases', soon=True),
+    dict(t='case', title='Incoming materials validation', d='Non-destructive, trace-element checks on incoming materials for semiconductor manufacturing.', img='img/ind-semiconductor-web.jpg', topics=['xrf'], meta='Semiconductor', href='about.html#cases', soon=True),
+    dict(t='case', title='Provenance and geographic lineage', d='Non-destructive elemental analysis that helps museums and researchers verify authenticity and origin.', img='img/ind-art-web.jpg', topics=['xrf'], meta='Art & archaeology', href='about.html#cases', soon=True),
+    dict(t='case', title='Cuttings and core, from job site to lab', d='Elemental and mineralogical data to support geosteering, formation evaluation and completions.', img='img/ind-oil-gas-web.jpg', topics=['xrf', 'lab', 'physical'], meta='Oil & gas', href='about.html#cases', soon=True),
 ]
 SHOT = {'tracer': 'shot-tracer', 'titan': 'shot-titan', 'ctx': 'shot-ctx', 'alpha': 'shot-alpha', 'vanta': 'shot-vanta', 'tinyperm': 'shot-tinyperm', 'niton': 'shot-niton', 'equotip': 'shot-equotip', 'mm400': 'shot-mm400'}
 NAMES = {'tracer': 'Bruker Tracer 5g', 'titan': 'Bruker S1 Titan', 'ctx': 'Bruker CTX', 'alpha': 'Bruker Alpha II FT-IR', 'vanta': 'Olympus Vanta M', 'tinyperm': 'NER TinyPerm3', 'niton': 'Thermo Niton XL3t GOLDD+', 'equotip': 'Equotip Piccolo 2', 'mm400': 'Retsch MM 400 Mixer Mill'}
@@ -47,7 +47,7 @@ MAIN = (hero('Resources', 'Resources',
              'Explainers, tools, spec sheets, case studies and videos from RohmTek’s scientists and field team. Filter by type or topic, or search for what you need.',
              '<a class="btn" href="#library">Browse the library <span class="arr">→</span></a><a class="btn ghost" href="#quote">Ask a specialist</a>',
              'img/xrf-tracer-3.jpg',
-             stats=[(str(len(R)), 'Resources in the library'), (str(counts['spec']), 'Instrument spec sheets'), (str(counts['tool']), 'Interactive tools'), (str(counts['case']), 'Case studies')], pos='65% 45%')
+             stats=[(str(len(R)), 'Resources in the library'), (str(counts['spec']), 'Instrument spec sheets'), (str(counts['tool']), 'Interactive tools'), (str(counts['case']), 'Case studies coming soon')], pos='65% 45%')
         + f'''<section class="rs-bar" id="library" aria-label="Filter resources" data-note>
   <div class="note"><b>Resource library</b>Items link to real content already on the site (instrument specs, tools, FAQs, videos, case-study project types). The three long-form guides are full articles with cited references. Type, topic, sort and search combine; the URL keeps the type so links can point at, say, #library?type=video.</div>
   <div class="wrap rs-bar-in">
@@ -90,10 +90,10 @@ JS = r'''
   const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
   const icon=t=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[t]}</svg>`;
   const card=(r,big)=>{const tag=r.soon?'div':'a',href=r.soon?'':` href="${r.href}"`;
-    return `<${tag} class="rc rc-${r.t}${big?' big':''}${r.soon?' soon':''}"${href} data-i="${r.i}">
-      <div class="rc-ph${r.shot?' shot':''}"><img src="${r.img}" alt="" loading="lazy">${r.t==='video'?'<span class="rc-play" aria-hidden="true"></span>':''}<span class="rc-type">${icon(r.t)}${TL[r.t]}</span>${r.soon?'<span class="rc-soon">Coming soon</span>':''}</div>
+    return `<${tag} class="rc rc-${r.t}${big?' big':''}${r.soon?' soon-card':''}"${href} data-i="${r.i}">
+      <div class="rc-ph${r.shot?' shot':''}"><img src="${r.img}" alt="" loading="lazy">${r.t==='video'?'<span class="rc-play" aria-hidden="true"></span>':''}<span class="rc-type">${icon(r.t)}${TL[r.t]}</span></div>
       <div class="rc-tx"><small>${esc(r.meta)}</small><h3>${esc(r.title)}</h3><p>${esc(r.d)}</p>
-      <span class="rc-go">${r.soon?'In progress':r.t==='video'?'Watch':r.t==='tool'?'Open tool':r.t==='spec'?'View specs':'Read'} <span aria-hidden="true">→</span></span></div></${tag}>`};
+      ${r.soon?'':`<span class="rc-go">${r.t==='video'?'Watch':r.t==='tool'?'Open tool':r.t==='spec'?'View specs':'Read'} <span aria-hidden="true">→</span></span>`}</div>${r.soon?'<div class="soon-ov"><span>Coming soon</span></div>':''}</${tag}>`};
   function apply(){
     let L=R.filter(r=>(type==='all'||r.t===type)&&(topic==='all'||r.topics.includes(topic))&&(!q||(r.title+' '+r.d+' '+r.meta).toLowerCase().includes(q)));
     if(sort==='az')L=[...L].sort((a,b)=>a.title.localeCompare(b.title));
@@ -150,7 +150,6 @@ a.rc:hover .rc-ph img{transform:scale(1.05)}
 .rc-ph.shot img{object-fit:contain;padding:10% 14%;mix-blend-mode:multiply}
 .rc-type{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:6px;font:600 12px/1 var(--f-body);background:rgba(11,13,12,.82);color:var(--white);padding:7px 10px 7px 8px;border-radius:99px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .rc-type svg{width:15px;height:15px;color:var(--green)}
-.rc-soon{position:absolute;right:12px;top:12px;font:500 11px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;background:var(--white);color:var(--ink);padding:7px 9px;border-radius:99px}
 .rc-play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(35,191,37,.92);box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .3s var(--ease)}
 .rc-play::after{content:"";position:absolute;left:23px;top:18px;border-left:16px solid #04140a;border-top:11px solid transparent;border-bottom:11px solid transparent}
 a.rc:hover .rc-play{transform:scale(1.08)}
@@ -159,8 +158,6 @@ a.rc:hover .rc-play{transform:scale(1.08)}
 .rc-tx h3{font:700 19px/1.25 var(--f-display);letter-spacing:-.01em}
 .rc-tx p{font-size:14.5px;color:var(--mute);line-height:1.55}
 .rc-go{margin-top:auto;padding-top:8px;font:600 13.5px/1 var(--f-body);color:var(--green-ink)}
-.rc.soon .rc-go{color:var(--mute)}
-.rc.soon .rc-ph img{filter:grayscale(.6)}
 .rc.big{flex-direction:row}
 .rc.big .rc-ph{aspect-ratio:auto;flex:1.15;min-height:340px}
 .rc.big .rc-tx{flex:1;padding:28px;justify-content:center}

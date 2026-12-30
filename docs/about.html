@@ -85,6 +85,12 @@ p{margin:0}
 @media (max-width:440px){.utility .u-left a:nth-child(2){display:none}}
 .utility .u-search{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
 .utility .u-search:hover{color:var(--white)}
+/* ---------- Coming soon: veil on hover; a small badge where there is no hover ---------- */
+.soon-card{position:relative;cursor:default!important}
+.soon-ov{position:absolute;inset:0;z-index:3;display:grid;place-items:center;border-radius:inherit;background:rgba(11,13,12,.72);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .28s var(--ease);pointer-events:none}
+.soon-ov span{font:600 15px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--white);border:1px solid var(--green);border-radius:99px;padding:13px 20px;background:rgba(11,13,12,.6)}
+.soon-card:hover .soon-ov{opacity:1}
+@media (hover:none){.soon-ov,.soon-card:hover .soon-ov{inset:12px 12px auto auto;opacity:1;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}.soon-ov span{font-size:11px;letter-spacing:.06em;padding:8px 11px;background:var(--ink)}}
 /* ---------- Site search popup ---------- */
 dialog.ss{position:fixed;inset:0;margin:clamp(12px,9vh,96px) auto auto;padding:0;border:0;border-radius:14px;background:var(--white);color:var(--ink);width:min(820px,calc(100vw - 24px));max-height:min(760px,calc(100dvh - clamp(24px,18vh,192px)));overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.45)}
 dialog.ss[open]{display:flex;flex-direction:column;animation:ssIn .28s var(--ease)}
@@ -1826,7 +1832,8 @@ section[id]{scroll-margin-top:124px}
 .cases a{text-decoration:none;color:inherit}
 .case-feat,.case-sm{display:grid;background:var(--white);border:1px solid var(--grey);border-radius:var(--r-lg);overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
 .case-feat:hover,.case-sm:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(0,0,0,.08);border-color:var(--grey-2)}
-.case-feat .ph{aspect-ratio:16/9;overflow:hidden}
+.case-feat{grid-template-rows:1fr auto}
+.case-feat .ph{position:relative;aspect-ratio:16/9;min-height:100%;overflow:hidden}.case-feat .ph img{position:absolute;inset:0}
 .case-feat img,.case-sm img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 .case-feat:hover img,.case-sm:hover img{transform:scale(1.04)}
 .case-tx{padding:22px 24px 24px;display:grid;gap:8px;align-content:start}
@@ -1835,7 +1842,6 @@ section[id]{scroll-margin-top:124px}
 .case-sm .case-tx h3{font-size:18px}
 .case-tx p{color:var(--mute);font-size:14.5px}
 .case-eq{font:500 12px/1.4 var(--f-mono);color:var(--ink);margin-top:4px}
-.case-ph{font:500 11.5px/1.4 var(--f-mono);color:var(--mute);border:1px dashed var(--grey-2);border-radius:4px;padding:8px 10px;justify-self:start;margin-top:6px}
 .case-side{display:grid;gap:16px}
 .case-sm{grid-template-columns:160px 1fr}
 .case-sm .ph{overflow:hidden}
@@ -2155,10 +2161,10 @@ section[id]{scroll-margin-top:124px}
 
 <!-- ============ CASE STUDIES ============ -->
 <section class="sec light ab-cases" id="cases" data-note>
-  <div class="note"><b>Case studies</b>Project types are taken from the example projects on rohmtek.com/industries-served. Results, client names and approvals are still needed to turn each into a full case study.</div>
+  <div class="note"><b>Case studies</b>Project types are taken from the example projects on rohmtek.com/industries-served. Results, client names and approvals are still needed to turn each into a full case study; until then the cards show “Coming soon” on hover (a badge on touch screens) and do not link anywhere.</div>
   <div class="wrap">
     <div class="sec-head"><div><span class="eyebrow rv">Case studies</span><h2 class="h2 rv d1">Problems we help solve.</h2></div><a class="txt-link rv" href="index.html#industries">All industries →</a></div>
-    <div class="cases"><a class="case-feat rv" href="#quote"><div class="ph"><img src="img/ind-battery-web.jpg" alt="" loading="lazy" width="1400" height="788" srcset="img/m/ind-battery-web.jpg 900w, img/ind-battery-web.jpg 1400w" sizes="(max-width:700px) 300px, 1600px"></div><div class="case-tx"><small>Battery manufacturing</small><h3>Black mass recycling QA/QC</h3><p>Verifying purity and checking for contaminants so recycled material meets strict battery specs.</p><span class="case-eq">Tracer 5g · Alpha II FT-IR</span><span class="case-ph">[Full case study: results and client approval to come]</span></div></a><div class="case-side"><a class="case-sm rv d1" href="#quote"><div class="ph"><img src="img/ind-semiconductor-web.jpg" alt="" loading="lazy" width="1400" height="788" srcset="img/m/ind-semiconductor-web.jpg 900w, img/ind-semiconductor-web.jpg 1400w" sizes="(max-width:700px) 300px, 1600px"></div><div class="case-tx"><small>Semiconductor</small><h3>Incoming materials validation</h3><p>Non-destructive, trace-element checks on incoming materials for quality and compliance.</p><span class="case-eq">Niton XL3t · S1 Titan</span></div></a><a class="case-sm rv d2" href="#quote"><div class="ph"><img src="img/ind-art-web.jpg" alt="" loading="lazy" width="1400" height="788" srcset="img/m/ind-art-web.jpg 900w, img/ind-art-web.jpg 1400w" sizes="(max-width:700px) 300px, 1600px"></div><div class="case-tx"><small>Art & archaeology</small><h3>Provenance and geographic lineage</h3><p>Non-destructive elemental analysis that helps museums and researchers verify authenticity and origin.</p><span class="case-eq">Tracer 5g</span></div></a><a class="case-sm rv d3" href="#quote"><div class="ph"><img src="img/ind-oil-gas-web.jpg" alt="" loading="lazy" width="1400" height="788" srcset="img/m/ind-oil-gas-web.jpg 900w, img/ind-oil-gas-web.jpg 1400w" sizes="(max-width:700px) 300px, 1600px"></div><div class="case-tx"><small>Oil & gas</small><h3>Cuttings and core, wellsite to lab</h3><p>Elemental and mineralogical data to support geosteering, formation evaluation and completions.</p><span class="case-eq">Tracer 5g · S1 Titan · TinyPerm3</span></div></a></div></div>
+    <div class="cases"><div class="case-feat soon-card rv"><div class="ph"><img src="img/ind-battery-web.jpg" alt="" loading="lazy" width="1400" height="788" srcset="img/m/ind-battery-web.jpg 900w, img/ind-battery-web.jpg 1400w" sizes="(max-width:700px) 300px, 1600px"></div><div class="case-tx"><small>Battery manufacturing</small><h3>Black mass recycling QA/QC</h3><p>Verifying purity and checking for contaminants so recycled material meets strict battery specs.</p><span class="case-eq">Tracer 5g · Alpha II FT-IR</span></div><div class="soon-ov"><span>Coming soon</span></div></div><div class="case-side"><div class="case-sm soon-card rv d1"><div class="ph"><img src="img/ind-semiconductor-web.jpg" alt="" loading="lazy" width="1400" height="788" srcset="img/m/ind-semiconductor-web.jpg 900w, img/ind-semiconductor-web.jpg 1400w" sizes="(max-width:700px) 300px, 1600px"></div><div class="case-tx"><small>Semiconductor</small><h3>Incoming materials validation</h3><p>Non-destructive, trace-element checks on incoming materials for quality and compliance.</p><span class="case-eq">Niton XL3t · S1 Titan</span></div><div class="soon-ov"><span>Coming soon</span></div></div><div class="case-sm soon-card rv d2"><div class="ph"><img src="img/ind-art-web.jpg" alt="" loading="lazy" width="1400" height="788" srcset="img/m/ind-art-web.jpg 900w, img/ind-art-web.jpg 1400w" sizes="(max-width:700px) 300px, 1600px"></div><div class="case-tx"><small>Art & archaeology</small><h3>Provenance and geographic lineage</h3><p>Non-destructive elemental analysis that helps museums and researchers verify authenticity and origin.</p><span class="case-eq">Tracer 5g</span></div><div class="soon-ov"><span>Coming soon</span></div></div><div class="case-sm soon-card rv d3"><div class="ph"><img src="img/ind-oil-gas-web.jpg" alt="" loading="lazy" width="1400" height="788" srcset="img/m/ind-oil-gas-web.jpg 900w, img/ind-oil-gas-web.jpg 1400w" sizes="(max-width:700px) 300px, 1600px"></div><div class="case-tx"><small>Oil & gas</small><h3>Cuttings and core, wellsite to lab</h3><p>Elemental and mineralogical data to support geosteering, formation evaluation and completions.</p><span class="case-eq">Tracer 5g · S1 Titan · TinyPerm3</span></div><div class="soon-ov"><span>Coming soon</span></div></div></div></div>
   </div>
 </section>
 
@@ -2771,7 +2777,7 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
     if(Math.abs(tx-x)+Math.abs(ty-y)>.3||cur)requestAnimationFrame(loop);else run=false};
   addEventListener('pointermove',e=>{
     if(e.pointerType!=='mouse')return;
-    tx=e.clientX;ty=e.clientY;let t=e.target.closest&&e.target.closest(SEL);if(t&&t.classList.contains('is3d'))t=null;
+    tx=e.clientX;ty=e.clientY;let t=e.target.closest&&e.target.closest(SEL);if(t&&(t.classList.contains('is3d')||t.classList.contains('soon-card')))t=null;
     if(t!==cur){cur=t;sc.classList.toggle('on',!!t);if(t){tag.textContent=label(t);sc.classList.toggle('light',t.matches('.spot-ph.studio'))}if(t&&x<-100){x=tx;y=ty}}
     if(t){const r=t.getBoundingClientRect();xy.textContent=`X ${String(Math.round((tx-r.left)/r.width*100)).padStart(2,'0')} · Y ${String(Math.round((ty-r.top)/r.height*100)).padStart(2,'0')}`}
     if(!run){run=true;requestAnimationFrame(loop)}
